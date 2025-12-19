@@ -1,0 +1,85 @@
+database:
+  database: trading_db
+  host: localhost
+  password: postgres
+  port: 5432
+  user: postgres
+jvquant:
+  app_token: 2e9fe4f4d38d79a81a05f06a6b7f2fc2
+  auto_trading:
+    check_interval: 60
+    enabled: true
+    max_retries: 3
+    mode: auto
+    pause_at_lunch: false
+    retry_on_failure: true
+    trading_hours:
+      lunch_break_end: '13:00'
+      lunch_break_start: '11:30'
+      market_close: '15:00'
+      market_open: 09:30
+      post_stop: '15:05'
+      pre_start: 09:15
+    use_tushare_calendar: true
+  # 三通道独立配置
+  channels:
+    L1:
+      enabled: true
+      batch_size: 500
+      flush_interval: 0.5
+      reconnect_enabled: true
+      max_reconnect_attempts: 10
+      health_check_interval: 10
+      message_timeout: 180
+    L2:
+      enabled: true
+      batch_size: 100
+      flush_interval: 0.1  # 高频快速写入
+      reconnect_enabled: true
+      max_reconnect_attempts: 10
+      health_check_interval: 10
+      message_timeout: 180
+    L10:
+      enabled: true
+      batch_size: 500
+      flush_interval: 0.5
+      reconnect_enabled: true
+      max_reconnect_attempts: 10
+      health_check_interval: 10
+      message_timeout: 180
+  
+  # 批量写入配置（兼容旧配置）
+  data_config:
+    batch_size: 500
+    flush_interval: 0.5
+    l2_batch_size: 100
+    l2_fast_track: true
+    l2_flush_interval: 0.1
+    l2_priority: true
+    max_queue_size: 20000
+  # fixed_server: ws://120.26.177.217:21966  # 固定服务器已失效，使用动态API获取
+  parse_config:
+    date_format: '%Y-%m-%d'
+    time_format: '%H:%M:%S'
+    timezone: Asia/Shanghai
+  server_api: https://jvquant.com/query/server
+  server_timeout: 30
+  tushare_token: a42c480fb615b4b07eccc0178eaf3f624f803081ee6ac3aa9a3bd082
+  username: '13736521271'
+  ws_config:
+    max_reconnect_attempts: -1
+    ping_interval: 10
+    ping_timeout: 5
+    reconnect_delay: 5
+  # 订阅配置（自动添加标的时使用）
+  subscription:
+    max_symbols: 2  # 最多订阅的标的数量
+    hot_threshold: 0.0  # 热度阈值
+    subscription_levels:  # 默认订阅级别
+      - L1
+      - L2
+      - L10
+web:
+  debug: true
+  host: 0.0.0.0
+  port: 8002

@@ -1,0 +1,28 @@
+# Module 2.5: 流式因子计算器依赖
+
+# Web框架
+Flask==2.3.0
+Flask-CORS==4.0.0
+
+# 数据处理
+numpy==1.24.3
+pandas==2.0.2
+
+# 数据库
+psycopg2-binary==2.9.6
+
+# WebSocket客户端
+websocket-client==1.5.1
+
+# 配置文件
+PyYAML==6.0
+
+# 日志
+colorlog==6.7.0
+
+# 性能监控
+psutil==5.9.5
+
+# APScheduler (定时任务)
+APScheduler==3.10.1
+

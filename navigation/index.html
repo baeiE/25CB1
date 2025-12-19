@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可转债量化交易系统 - 统一导航</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem 0;
+        }
+        
+        .main-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s;
+        }
+        
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+        }
+        
+        .main-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            height: 100%;
+            border-left: 5px solid #667eea;
+            animation: fadeInUp 0.8s;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .module-card.offline {
+            border-left-color: #ccc;
+            opacity: 0.7;
+        }
+        
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .module-card.offline .module-icon {
+            color: #999;
+        }
+        
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .module-desc {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            min-height: 60px;
+        }
+        
+        .module-status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .status-online {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-loading {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .module-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-module {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn-access {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-access:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-access:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .system-status {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .status-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .status-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .status-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .quick-actions {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .btn-action {
+            padding: 1rem 2rem;
+            margin: 0 0.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-start {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .btn-start:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(67, 233, 123, 0.4);
+        }
+        
+        .btn-stop {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .btn-stop:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-header">
+        <h1><i class="fas fa-chart-line"></i> 可转债量化交易系统</h1>
+        <p>Convertible Bond Quantitative Trading System</p>
+    </div>
+
+    <div class="container-main">
+        <!-- 系统状态概览 -->
+        <div class="system-status">
+            <h3 class="mb-3"><i class="fas fa-tachometer-alt"></i> 系统状态概览</h3>
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="status-value" id="onlineModules">-</div>
+                    <div class="status-label">在线模块</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value" id="totalModules">8</div>
+                    <div class="status-label">总模块数</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value" id="systemUptime">-</div>
+                    <div class="status-label">系统运行时间</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value" id="lastCheck">-</div>
+                    <div class="status-label">最后检查</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速操作 -->
+        <div class="quick-actions">
+            <button class="btn-action btn-start" onclick="refreshAllStatus()">
+                <i class="fas fa-sync"></i> 刷新状态
+            </button>
+            <button class="btn-action btn-stop" onclick="window.open('docs/README.md')">
+                <i class="fas fa-book"></i> 查看文档
+            </button>
+        </div>
+
+        <!-- 模块卡片 -->
+        <div class="row g-4">
+            <!-- Module1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card" id="module1-card">
+                    <div class="module-icon">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <div class="module-title">Module1 - 订阅管理</div>
+                    <div class="module-desc">管理可转债订阅标的，从Tushare热榜自动获取和筛选标的</div>
+                    <div class="module-status">
+                        <span class="status-badge status-loading" id="module1-status">检查中...</span>
+                        <span id="module1-port">8001</span>
+                    </div>
+                    <div class="module-actions">
+                        <button class="btn-module btn-access" id="module1-btn" onclick="openModule(1, 8001)" disabled>
+                            <i class="fas fa-external-link-alt"></i> 访问
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card" id="module2-card">
+                    <div class="module-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="module-title">Module2 - 数据采集</div>
+                    <div class="module-desc">通过jvQuant WebSocket实时采集L1/L2/L10行情数据</div>
+                    <div class="module-status">
+                        <span class="status-badge status-loading" id="module2-status">检查中...</span>
+                        <span id="module2-port">8002</span>
+                    </div>
+                    <div class="module-actions">
+                        <button class="btn-module btn-access" id="module2-btn" onclick="openModule(2, 8002)" disabled>
+                            <i class="fas fa-external-link-alt"></i> 访问
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card" id="module3-card">
+                    <div class="module-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="module-title">Module3 - 因子引擎</div>
+                    <div class="module-desc">批量计算25个核心因子，支持Web界面配置和触发</div>
+                    <div class="module-status">
+                        <span class="status-badge status-loading" id="module3-status">检查中...</span>
+                        <span id="module3-port">8003</span>
+                    </div>
+                    <div class="module-actions">
+                        <button class="btn-module btn-access" id="module3-btn" onclick="openModule(3, 8003)" disabled>
+                            <i class="fas fa-external-link-alt"></i> 访问
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card" id="module4-card">
+                    <div class="module-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="module-title">Module4 - 回测系统</div>
+                    <div class="module-desc">基于历史数据进行策略回测，评估策略性能</div>
+                    <div class="module-status">
+                        <span class="status-badge status-loading" id="module4-status">检查中...</span>
+                        <span id="module4-port">8004</span>
+                    </div>
+                    <div class="module-actions">
+                        <button class="btn-module btn-access" id="module4-btn" onclick="openModule(4, 8004)" disabled>
+                            <i class="fas fa-external-link-alt"></i> 访问
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card" id="module5-card">
+                    <div class="module-icon">
+                        <i class="fas fa-chart-candlestick"></i>
+                    </div>
+                    <div class="module-title">Module5 - K线可视化</div>
+                    <div class="module-desc">实时K线图展示，支持因子叠加和L2成交流显示</div>
+                    <div class="module-status">
+                        <span class="status-badge status-loading" id="module5-status">检查中...</span>
+                        <span id="module5-port">8005</span>
+                    </div>
+                    <div class="module-actions">
+                        <button class="btn-module btn-access" id="module5-btn" onclick="openModule(5, 8005)" disabled>
+                            <i class="fas fa-external-link-alt"></i> 访问
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card" id="module6-card">
+                    <div class="module-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="module-title">Module6 - 模拟交易</div>
+                    <div class="module-desc">基于实时因子生成交易信号，模拟交易执行</div>
+                    <div class="module-status">
+                        <span class="status-badge status-loading" id="module6-status">检查中...</span>
+                        <span id="module6-port">8006</span>
+                    </div>
+                    <div class="module-actions">
+                        <button class="btn-module btn-access" id="module6-btn" onclick="openModule(6, 8006)" disabled>
+                            <i class="fas fa-external-link-alt"></i> 访问
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module8 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card" id="module8-card">
+                    <div class="module-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="module-title">Module8 - 拉升预测</div>
+                    <div class="module-desc">LSTM+Attention模型预测拉升，综合得分系统</div>
+                    <div class="module-status">
+                        <span class="status-badge status-loading" id="module8-status">检查中...</span>
+                        <span id="module8-port">8008</span>
+                    </div>
+                    <div class="module-actions">
+                        <button class="btn-module btn-access" id="module8-btn" onclick="openModule(8, 8008)" disabled>
+                            <i class="fas fa-external-link-alt"></i> 访问
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module2.5 (新增) -->
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card" id="module25-card">
+                    <div class="module-icon">
+                        <i class="fas fa-stream"></i>
+                    </div>
+                    <div class="module-title">Module2.5 - 流式因子 🆕</div>
+                    <div class="module-desc">从Module2实时数据流中计算因子，提供秒级实时性</div>
+                    <div class="module-status">
+                        <span class="status-badge status-offline" id="module25-status">未启用</span>
+                        <span id="module25-port">-</span>
+                    </div>
+                    <div class="module-actions">
+                        <button class="btn-module btn-access" id="module25-btn" onclick="alert('Module2.5正在配置中...')" disabled>
+                            <i class="fas fa-cog"></i> 配置中
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 模块配置
+        const modules = [
+            { id: 1, port: 8001, name: 'Module1' },
+            { id: 2, port: 8002, name: 'Module2' },
+            { id: 3, port: 8003, name: 'Module3' },
+            { id: 4, port: 8004, name: 'Module4' },
+            { id: 5, port: 8005, name: 'Module5' },
+            { id: 6, port: 8006, name: 'Module6' },
+            { id: 8, port: 8008, name: 'Module8' }
+        ];
+
+        // 检查模块状态
+        async function checkModuleStatus(moduleId, port) {
+            try {
+                const response = await fetch(`http://localhost:${port}/`, {
+                    method: 'GET',
+                    mode: 'no-cors',  // 避免CORS问题
+                    timeout: 3000
+                });
+                
+                // no-cors模式下无法读取响应，但如果没有报错说明服务在运行
+                updateModuleUI(moduleId, true);
+                return true;
+            } catch (error) {
+                updateModuleUI(moduleId, false);
+                return false;
+            }
+        }
+
+        // 更新模块UI
+        function updateModuleUI(moduleId, isOnline) {
+            const statusBadge = document.getElementById(`module${moduleId}-status`);
+            const btn = document.getElementById(`module${moduleId}-btn`);
+            const card = document.getElementById(`module${moduleId}-card`);
+
+            if (isOnline) {
+                statusBadge.className = 'status-badge status-online';
+                statusBadge.textContent = '在线';
+                btn.disabled = false;
+                card.classList.remove('offline');
+            } else {
+                statusBadge.className = 'status-badge status-offline';
+                statusBadge.textContent = '离线';
+                btn.disabled = true;
+                card.classList.add('offline');
+            }
+        }
+
+        // 刷新所有模块状态
+        async function refreshAllStatus() {
+            console.log('开始检查所有模块状态...');
+            
+            let onlineCount = 0;
+            
+            for (const module of modules) {
+                const isOnline = await checkModuleStatus(module.id, module.port);
+                if (isOnline) onlineCount++;
+            }
+
+            // 更新统计信息
+            document.getElementById('onlineModules').textContent = onlineCount;
+            document.getElementById('lastCheck').textContent = new Date().toLocaleTimeString('zh-CN');
+            
+            console.log(`检查完成: ${onlineCount}/${modules.length} 个模块在线`);
+        }
+
+        // 打开模块
+        function openModule(moduleId, port) {
+            window.open(`http://localhost:${port}`, `_blank`);
+        }
+
+        // 页面加载时自动检查状态
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('导航页加载完成，开始检查模块状态...');
+            refreshAllStatus();
+            
+            // 每30秒自动刷新一次状态
+            setInterval(refreshAllStatus, 30000);
+        });
+
+        // 更新系统运行时间（模拟）
+        let startTime = Date.now();
+        setInterval(() => {
+            const uptime = Math.floor((Date.now() - startTime) / 1000);
+            const hours = Math.floor(uptime / 3600);
+            const minutes = Math.floor((uptime % 3600) / 60);
+            document.getElementById('systemUptime').textContent = `${hours}h ${minutes}m`;
+        }, 1000);
+    </script>
+</body>
+</html>

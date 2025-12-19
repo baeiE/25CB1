@@ -1,0 +1,46 @@
+{
+  "level": 3,
+  "optimized_at": "2025-12-11T15:21:40.935901",
+  "intervals": {
+    "T1": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T2": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T3": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T4": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T5": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T6": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T7": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T8": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T9": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    },
+    "T10": {
+      "buy_threshold": 15,
+      "score": 75.36015406078658
+    }
+  }
+}

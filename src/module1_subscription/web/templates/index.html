@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: 订阅管理系统</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-custom {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff !important;
+            letter-spacing: 1px;
+        }
+        
+        .container-main {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1rem;
+        }
+        
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid #3498db;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            margin: 0;
+        }
+        
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .btn-custom {
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 0.6rem 1.2rem;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+        
+        .table {
+            margin-bottom: 0;
+        }
+        
+        .table thead {
+            background: linear-gradient(90deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f0f7ff;
+        }
+        
+        .badge-custom {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .modal-header {
+            background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+        
+        .modal-title {
+            font-weight: 700;
+        }
+        
+        .btn-close-white {
+            filter: brightness(0) invert(1);
+        }
+        
+        .date-selector-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .action-buttons .btn {
+            border-radius: 5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #7f8c8d;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .status-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .status-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .status-card p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <span class="navbar-brand">
+                <i class="fas fa-list-check"></i> Module 1: 订阅管理系统
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <!-- 标题 -->
+        <div class="header">
+            <h1><i class="fas fa-cog"></i> 可转债订阅管理</h1>
+            <p>智能热榜标的筛选与管理系统</p>
+        </div>
+
+        <!-- 状态概览 -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="status-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h4>{{ symbols|length }}</h4>
+                    <p>标的数量</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="status-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <h4>{{ config.max_symbols if config else 0 }}</h4>
+                    <p>最大标的数</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="status-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <h4>{{ config.subscription_levels if config else 'N/A' }}</h4>
+                    <p>订阅级别</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="status-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <h4>{{ config.hot_threshold if config else 0 }}</h4>
+                    <p>热度阈值</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 日期选择 -->
+        <div class="date-selector-card">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <label class="form-label" style="font-weight: 600; margin-bottom: 0.5rem;"><i class="fas fa-calendar"></i> 操作日期</label>
+                    <div class="input-group">
+                        <input type="date" class="form-control" id="selectedDate">
+                        <button class="btn btn-outline-secondary" type="button" id="todayBtn">
+                            <i class="fas fa-calendar-today"></i> 今天
+                        </button>
+                        <button class="btn btn-outline-secondary" type="button" id="prevTradingBtn">
+                            <i class="fas fa-arrow-left"></i> 上个交易日
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="alert alert-info mb-0" style="border-radius: 5px;">
+                        <i class="fas fa-info-circle"></i> 当前操作日期：<strong id="currentDateDisplay">未选择</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 定时任务状态 -->
+        <div class="alert alert-info alert-custom mb-4" id="schedulerStatus" style="display:none;">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5 class="mb-2"><i class="fas fa-clock"></i> 定时任务状态</h5>
+                    <p class="mb-1"><strong>状态：</strong><span id="schedulerEnabled" class="badge bg-success ms-2">已启用</span></p>
+                    <p class="mb-1"><strong>执行时间：</strong><span id="schedulerTime" class="ms-2">每天 08:10</span></p>
+                    <p class="mb-0"><strong>下次执行：</strong><span id="nextRun" class="ms-2">加载中...</span></p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-warning btn-custom" onclick="triggerSchedulerManually()">
+                        <i class="fas fa-play"></i> 立即执行
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-buttons">
+            <button class="btn btn-primary btn-custom" onclick="openAddSymbolModal()">
+                <i class="fas fa-plus"></i> 添加标的
+            </button>
+            <button class="btn btn-info btn-custom" onclick="refreshSymbols()">
+                <i class="fas fa-sync"></i> 刷新标的
+            </button>
+            <button class="btn btn-danger btn-custom" onclick="openHotRankingModal()">
+                <i class="fas fa-fire"></i> HOT热榜
+            </button>
+            <button class="btn btn-success btn-custom" onclick="addDefaultSymbols()">
+                <i class="fas fa-plus-circle"></i> 添加默认标的
+            </button>
+            <a href="/config" class="btn btn-secondary btn-custom">
+                <i class="fas fa-sliders-h"></i> 配置管理
+            </a>
+        </div>
+
+        <!-- 标的列表 -->
+        <h3 class="section-title">标的列表管理</h3>
+        <div class="table-container">
+            {% if symbols %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selectAllSymbols" onchange="toggleAllSymbols()">
+                                <button class="btn btn-sm btn-success ms-2" onclick="openBatchLevelModal()" id="batchLevelBtn" disabled>
+                                    <i class="fas fa-layer-group"></i> 批量设置级别
+                                </button>
+                                <button class="btn btn-sm btn-danger ms-2" onclick="batchDeleteSymbols()" id="batchDeleteBtn" disabled>
+                                    <i class="fas fa-trash"></i> 批量删除
+                                </button>
+                            </th>
+                            <th>证券代码</th>
+                            <th>证券名称</th>
+                            <th>热度值</th>
+                            <th>订阅级别</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for symbol in symbols %}
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="symbol-checkbox" value="{{ symbol.code }}" onchange="updateBatchDeleteButton()">
+                            </td>
+                            <td><code style="background-color: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 3px;">{{ symbol.code }}</code></td>
+                            <td><strong>{{ symbol.name }}</strong></td>
+                            <td>
+                                <span class="badge-custom badge-info">{% if symbol.hot_value %}{{ '%.2f' % symbol.hot_value }}{% else %}0.00{% endif %}</span>
+                            </td>
+                            <td>
+                                {% for level in symbol.levels %}
+                                <span class="badge bg-secondary badge-custom">{{ level }}</span>
+                                {% endfor %}
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary" onclick="editSymbol('{{ symbol.code }}', '{{ symbol.name }}', {{ symbol.hot_value or 0 }})">
+                                        <i class="fas fa-edit"></i> 编辑
+                                    </button>
+                                    <button class="btn btn-outline-success" onclick="editSymbolLevels('{{ symbol.code }}')">
+                                        <i class="fas fa-layer-group"></i> 级别
+                                    </button>
+                                    <button class="btn btn-outline-danger" onclick="deleteSymbol('{{ symbol.code }}', '{{ symbol.name }}')">
+                                        <i class="fas fa-trash"></i> 删除
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <p>暂无标的数据</p>
+                <button onclick="refreshSymbols()" class="btn btn-primary btn-custom mt-2">
+                    <i class="fas fa-sync"></i> 刷新数据
+                </button>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- 信息提示 -->
+        <div class="alert alert-custom alert-success mt-4">
+            <i class="fas fa-lightbulb"></i> <strong>提示：</strong> 
+            使用"HOT热榜"快速查看Tushare最新数据；使用"添加默认标的"一键导入热榜前N个标的；每个标的可配置订阅级别(L1/L2/L10)。
+        </div>
+    </div>
+
+    <!-- 添加标的模态框 -->
+    <div class="modal fade" id="addSymbolModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle"></i> 添加新标的</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSymbolForm">
+                        <div class="mb-3">
+                            <label for="symbol_code" class="form-label"><strong>证券代码</strong></label>
+                            <input type="text" class="form-control" id="symbol_code" placeholder="如: 113039.SH" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="symbol_name" class="form-label"><strong>证券名称</strong></label>
+                            <input type="text" class="form-control" id="symbol_name" placeholder="如: 嘉泽转债" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="hot_value" class="form-label"><strong>热度值</strong></label>
+                            <input type="number" class="form-control" id="hot_value" step="0.01" value="0" placeholder="默认为0">
+                        </div>
+                        <div class="mb-3">
+                            <label for="symbol_levels" class="form-label"><strong>订阅级别</strong></label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="level_l1" checked>
+                                <label class="form-check-label" for="level_l1">L1 (分钟行情)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="level_l2">
+                                <label class="form-check-label" for="level_l2">L2 (成交明细)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="level_l10">
+                                <label class="form-check-label" for="level_l10">L10 (十档行情)</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveSymbol()"><i class="fas fa-save"></i> 保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑标的模态框 -->
+    <div class="modal fade" id="editSymbolModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-edit"></i> 编辑标的</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editSymbolForm">
+                        <input type="hidden" id="edit_symbol_code">
+                        <div class="mb-3">
+                            <label for="edit_symbol_name" class="form-label"><strong>证券名称</strong></label>
+                            <input type="text" class="form-control" id="edit_symbol_name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit_hot_value" class="form-label"><strong>热度值</strong></label>
+                            <input type="number" class="form-control" id="edit_hot_value" step="0.01">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateSymbol()"><i class="fas fa-save"></i> 更新</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOT热榜模态框 -->
+    <div class="modal fade" id="hotRankingModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-fire"></i> HOT热榜 - 选择标的</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <button class="btn btn-primary btn-custom" onclick="loadHotRanking()">
+                                <i class="fas fa-sync"></i> 加载热榜数据
+                            </button>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <span class="badge bg-success badge-custom" id="hotRankingDate" style="font-size: 0.9rem; padding: 0.5rem 1rem; display: none;">
+                                <i class="fas fa-calendar-alt"></i> 数据日期: <span id="hotRankingDateValue">--</span>
+                            </span>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <span class="badge bg-info badge-custom" id="selectedCount">已选择: 0 个</span>
+                        </div>
+                    </div>
+                    <div id="hotRankingContent" class="empty-state">
+                        <i class="fas fa-fire"></i>
+                        <p>点击"加载热榜数据"获取最新数据</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-success" onclick="saveSelectedSymbols()" id="saveSelectedBtn" disabled>
+                        <i class="fas fa-save"></i> 保存选中标的
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 级别编辑模态框 -->
+    <div class="modal fade" id="levelModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-layer-group"></i> 编辑订阅级别</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="levelSymbolInfo"></p>
+                    <div class="form-check">
+                        <input class="form-check-input level-check" type="checkbox" id="check_l1" value="L1">
+                        <label class="form-check-label" for="check_l1">L1 - 分钟行情</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input level-check" type="checkbox" id="check_l2" value="L2">
+                        <label class="form-check-label" for="check_l2">L2 - 成交明细</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input level-check" type="checkbox" id="check_l10" value="L10">
+                        <label class="form-check-label" for="check_l10">L10 - 十档行情</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveLevels()"><i class="fas fa-save"></i> 保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量级别设置模态框 -->
+    <div class="modal fade" id="batchLevelModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-layer-group"></i> 批量设置订阅级别</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="batchLevelInfo" class="text-muted"></p>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 选择要为所有选中标的设置的订阅级别：
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input batch-level-check" type="checkbox" id="batch_check_l1" value="L1" checked>
+                        <label class="form-check-label" for="batch_check_l1">
+                            <strong>L1</strong> - 分钟行情（基础数据）
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input batch-level-check" type="checkbox" id="batch_check_l2" value="L2">
+                        <label class="form-check-label" for="batch_check_l2">
+                            <strong>L2</strong> - 成交明细（逐笔交易）
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input batch-level-check" type="checkbox" id="batch_check_l10" value="L10">
+                        <label class="form-check-label" for="batch_check_l10">
+                            <strong>L10</strong> - 十档行情（买卖盘口）
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-success" onclick="batchUpdateLevels()">
+                        <i class="fas fa-save"></i> 批量设置
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentEditingCode = null;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 直接使用后端传递的日期
+            const currentDate = '{{ current_date }}';
+            
+            document.getElementById('selectedDate').value = currentDate;
+            document.getElementById('currentDateDisplay').textContent = currentDate;
+
+            document.getElementById('todayBtn').addEventListener('click', function() {
+                // 直接重定向到根URL，后端会自动重定向到今天的日期
+                window.location.href = '/';
+            });
+
+            document.getElementById('prevTradingBtn').addEventListener('click', function() {
+                gotoPrevTradingDay();
+            });
+
+            document.getElementById('selectedDate').addEventListener('change', onDateChanged);
+            
+            // 加载调度器状态
+            loadSchedulerStatus();
+        });
+
+        function getCurrentDate() {
+            // 获取当前选中的日期
+            return document.getElementById('selectedDate').value;
+        }
+
+        function gotoPrevTradingDay() {
+            // 获取上个交易日
+            const currentDate = getCurrentDate();
+            showNotification('正在获取上个交易日...', 'info');
+            
+            fetch(`/api/get_prev_trading_day?date=${currentDate}`)
+                .then(r => r.json())
+                .then(d => {
+                    if (d.status === 'success') {
+                        const prevDate = d.prev_trading_day;
+                        document.getElementById('selectedDate').value = prevDate;
+                        onDateChanged();
+                    } else {
+                        showNotification('获取上个交易日失败', 'danger');
+                    }
+                })
+                .catch(err => {
+                    showNotification('获取上个交易日失败: ' + err.message, 'danger');
+                });
+        }
+
+        function onDateChanged() {
+            const selectedDate = document.getElementById('selectedDate').value;
+            document.getElementById('currentDateDisplay').textContent = selectedDate || '未选择';
+            // 重新加载页面，带上选中的日期
+            if (selectedDate) {
+                window.location.href = `/?date=${selectedDate}`;
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            document.body.insertBefore(alert, document.body.firstChild);
+            setTimeout(() => alert.remove(), 5000);
+        }
+        
+        // 加载调度器状态
+        function loadSchedulerStatus() {
+            fetch('/api/scheduler_status')
+                .then(r => r.json())
+                .then(d => {
+                    if (d.status === 'success' && d.scheduler) {
+                        const scheduler = d.scheduler;
+                        
+                        // 显示状态区域
+                        if (scheduler.enabled) {
+                            document.getElementById('schedulerStatus').style.display = 'block';
+                            document.getElementById('schedulerEnabled').textContent = '已启用';
+                            document.getElementById('schedulerEnabled').className = 'badge bg-success ms-2';
+                            document.getElementById('schedulerTime').textContent = `每天 ${scheduler.time}`;
+                            
+                            // 计算下次执行时间
+                            calculateNextRun(scheduler.time);
+                        } else {
+                            document.getElementById('schedulerStatus').style.display = 'block';
+                            document.getElementById('schedulerEnabled').textContent = '未启用';
+                            document.getElementById('schedulerEnabled').className = 'badge bg-secondary ms-2';
+                            document.getElementById('nextRun').textContent = '定时任务未启用';
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error('加载调度器状态失败:', err);
+                });
+        }
+        
+        // 计算下次执行时间
+        function calculateNextRun(time) {
+            const [hour, minute] = time.split(':').map(Number);
+            const now = new Date();
+            const next = new Date();
+            next.setHours(hour, minute, 0, 0);
+            
+            // 如果今天的时间已经过了，设置为明天
+            if (next <= now) {
+                next.setDate(next.getDate() + 1);
+            }
+            
+            // 格式化显示
+            const options = { 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            };
+            const nextRunText = next.toLocaleString('zh-CN', options);
+            document.getElementById('nextRun').textContent = nextRunText;
+            
+            // 计算倒计时
+            const diff = next - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            if (hours > 0) {
+                document.getElementById('nextRun').textContent += ` (${hours}小时${minutes}分钟后)`;
+            } else {
+                document.getElementById('nextRun').textContent += ` (${minutes}分钟后)`;
+            }
+        }
+        
+        // 手动触发定时任务
+        function triggerSchedulerManually() {
+            if (!confirm('确定要立即执行定时任务吗？\n\n这将从热榜获取标的并添加到数据库。')) {
+                return;
+            }
+            
+            showNotification('正在执行定时任务...', 'info');
+            
+            fetch('/api/trigger_default_symbols', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.status === 'success') {
+                    showNotification('定时任务执行成功！', 'success');
+                    // 3秒后刷新页面，显示新添加的标的
+                    setTimeout(() => location.reload(), 3000);
+                } else {
+                    showNotification('定时任务执行失败: ' + (d.message || '未知错误'), 'danger');
+                }
+            })
+            .catch(err => {
+                showNotification('定时任务执行失败: ' + err.message, 'danger');
+            });
+        }
+
+        function openAddSymbolModal() {
+            document.getElementById('addSymbolForm').reset();
+            new bootstrap.Modal(document.getElementById('addSymbolModal')).show();
+        }
+
+        function saveSymbol() {
+            const code = document.getElementById('symbol_code').value;
+            const name = document.getElementById('symbol_name').value;
+            const hot = parseFloat(document.getElementById('hot_value').value) || 0;
+
+            if (!code || !name) {
+                showNotification('请填写证券代码和名称', 'warning');
+                return;
+            }
+
+            fetch('/api/add_symbol', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({code, name, hot_value: hot, levels: ['L1', 'L2', 'L10'], date: getCurrentDate()})
+            }).then(r => r.json()).then(d => {
+                if (d.status === 'success') {
+                    showNotification('标的添加成功！', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('addSymbolModal')).hide();
+                    location.reload();
+                } else {
+                    showNotification(d.message || '添加失败', 'danger');
+                }
+            });
+        }
+
+        function editSymbol(code, name, hot) {
+            document.getElementById('edit_symbol_code').value = code;
+            document.getElementById('edit_symbol_name').value = name;
+            document.getElementById('edit_hot_value').value = hot;
+            new bootstrap.Modal(document.getElementById('editSymbolModal')).show();
+        }
+
+        function updateSymbol() {
+            const code = document.getElementById('edit_symbol_code').value;
+            const name = document.getElementById('edit_symbol_name').value;
+            const hot = parseFloat(document.getElementById('edit_hot_value').value) || 0;
+
+            fetch(`/api/update_symbol/${code}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name, hot_value: hot})
+            }).then(r => r.json()).then(d => {
+                if (d.status === 'success') {
+                    showNotification('标的更新成功！', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('editSymbolModal')).hide();
+                    location.reload();
+                } else {
+                    showNotification(d.message || '更新失败', 'danger');
+                }
+            });
+        }
+
+        function deleteSymbol(code, name) {
+            if (confirm(`确定要删除 ${code} (${name}) 吗？`)) {
+                fetch(`/api/delete_symbol/${code}?date=${getCurrentDate()}`, {method: 'DELETE'})
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d.status === 'success') {
+                            showNotification('删除成功！', 'success');
+                            location.reload();
+                        } else {
+                            showNotification(d.message || '删除失败', 'danger');
+                        }
+                    })
+                    .catch(err => {
+                        showNotification('删除请求失败: ' + err.message, 'danger');
+                    });
+            }
+        }
+
+        function editSymbolLevels(code) {
+            currentEditingCode = code;
+            document.getElementById('levelSymbolInfo').textContent = `编辑 ${code} 的订阅级别`;
+            document.querySelectorAll('.level-check').forEach(cb => cb.checked = false);
+            new bootstrap.Modal(document.getElementById('levelModal')).show();
+        }
+
+        function saveLevels() {
+            const levels = Array.from(document.querySelectorAll('.level-check:checked')).map(cb => cb.value);
+            if (levels.length === 0) {
+                showNotification('请至少选择一个级别', 'warning');
+                return;
+            }
+
+            fetch(`/api/update_symbol_levels/${currentEditingCode}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({levels})
+            }).then(r => r.json()).then(d => {
+                if (d.status === 'success') {
+                    showNotification('级别更新成功！', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('levelModal')).hide();
+                    location.reload();
+                }
+            });
+        }
+
+        function toggleAllSymbols() {
+            const checked = document.getElementById('selectAllSymbols').checked;
+            document.querySelectorAll('.symbol-checkbox').forEach(cb => cb.checked = checked);
+            updateBatchDeleteButton();
+        }
+
+        function updateBatchDeleteButton() {
+            const checked = document.querySelectorAll('.symbol-checkbox:checked').length;
+            const deleteBtn = document.getElementById('batchDeleteBtn');
+            const levelBtn = document.getElementById('batchLevelBtn');
+            
+            deleteBtn.disabled = checked === 0;
+            levelBtn.disabled = checked === 0;
+            
+            deleteBtn.innerHTML = checked > 0 ? `<i class="fas fa-trash"></i> 批量删除 (${checked})` : '<i class="fas fa-trash"></i> 批量删除';
+            levelBtn.innerHTML = checked > 0 ? `<i class="fas fa-layer-group"></i> 批量设置级别 (${checked})` : '<i class="fas fa-layer-group"></i> 批量设置级别';
+        }
+
+        function openBatchLevelModal() {
+            const codes = Array.from(document.querySelectorAll('.symbol-checkbox:checked')).map(cb => cb.value);
+            if (codes.length === 0) {
+                showNotification('请选择要设置级别的标的', 'warning');
+                return;
+            }
+            
+            document.getElementById('batchLevelInfo').textContent = `已选择 ${codes.length} 个标的`;
+            // 重置复选框状态（默认选中L1）
+            document.getElementById('batch_check_l1').checked = true;
+            document.getElementById('batch_check_l2').checked = false;
+            document.getElementById('batch_check_l10').checked = false;
+            
+            new bootstrap.Modal(document.getElementById('batchLevelModal')).show();
+        }
+
+        function batchUpdateLevels() {
+            const codes = Array.from(document.querySelectorAll('.symbol-checkbox:checked')).map(cb => cb.value);
+            const levels = Array.from(document.querySelectorAll('.batch-level-check:checked')).map(cb => cb.value);
+            
+            if (codes.length === 0) {
+                showNotification('请选择标的', 'warning');
+                return;
+            }
+            
+            if (levels.length === 0) {
+                showNotification('请至少选择一个级别', 'warning');
+                return;
+            }
+            
+            if (confirm(`确定要为 ${codes.length} 个标的设置订阅级别为 ${levels.join(', ')} 吗？`)) {
+                fetch('/api/batch_update_levels', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({codes: codes, levels: levels, date: getCurrentDate()})
+                })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.status === 'success') {
+                        showNotification(`成功为 ${d.success_count} 个标的设置级别！`, 'success');
+                        bootstrap.Modal.getInstance(document.getElementById('batchLevelModal')).hide();
+                        location.reload();
+                    } else {
+                        showNotification(d.message || '设置失败', 'danger');
+                    }
+                })
+                .catch(err => {
+                    showNotification('设置请求失败: ' + err.message, 'danger');
+                });
+            }
+        }
+
+        function batchDeleteSymbols() {
+            const codes = Array.from(document.querySelectorAll('.symbol-checkbox:checked')).map(cb => cb.value);
+            if (codes.length === 0) {
+                showNotification('请选择要删除的标的', 'warning');
+                return;
+            }
+
+            if (confirm(`确定要删除 ${codes.length} 个标的吗？`)) {
+                fetch('/api/batch_delete', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({codes: codes, date: getCurrentDate()})
+                })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.status === 'success') {
+                        showNotification(`成功删除 ${d.success_count} 个标的！`, 'success');
+                        location.reload();
+                    } else {
+                        showNotification(d.message || '删除失败', 'danger');
+                    }
+                })
+                .catch(err => {
+                    showNotification('删除请求失败: ' + err.message, 'danger');
+                });
+            }
+        }
+
+        function openHotRankingModal() {
+            document.getElementById('hotRankingContent').innerHTML = '<div class="empty-state"><i class="fas fa-fire"></i><p>点击"加载热榜数据"获取最新数据</p></div>';
+            document.getElementById('selectedCount').textContent = '已选择: 0 个';
+            document.getElementById('saveSelectedBtn').disabled = true;
+            new bootstrap.Modal(document.getElementById('hotRankingModal')).show();
+        }
+
+        function loadHotRanking() {
+            document.getElementById('hotRankingContent').innerHTML = '<div class="text-center py-4"><i class="fas fa-spinner fa-spin fa-2x"></i><p class="mt-2">正在加载...</p></div>';
+            
+            // 隐藏日期显示
+            document.getElementById('hotRankingDate').style.display = 'none';
+
+            const currentDate = getCurrentDate();
+            fetch(`/api/hot_ranking?date=${currentDate}`)
+                .then(r => r.json())
+                .then(d => {
+                    if (d.status === 'success' && d.data) {
+                        displayHotRanking(d.data);
+                        
+                        // 显示数据日期 - 使用API返回的实际日期
+                        if (d.date) {
+                            // d.date格式是YYYYMMDD，需要转换
+                            const dateStr = d.date;
+                            const year = dateStr.substring(0, 4);
+                            const month = dateStr.substring(4, 6);
+                            const day = dateStr.substring(6, 8);
+                            const dateObj = new Date(year, parseInt(month) - 1, day);
+                            
+                            const formattedDate = dateObj.toLocaleDateString('zh-CN', { 
+                                year: 'numeric', 
+                                month: '2-digit', 
+                                day: '2-digit',
+                                weekday: 'short'
+                            });
+                            document.getElementById('hotRankingDateValue').textContent = formattedDate;
+                            document.getElementById('hotRankingDate').style.display = 'inline-block';
+                        }
+                    } else {
+                        document.getElementById('hotRankingContent').innerHTML = '<div class="alert alert-warning">无法加载热榜数据</div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('加载热榜失败:', error);
+                    document.getElementById('hotRankingContent').innerHTML = '<div class="alert alert-danger">加载失败: ' + error.message + '</div>';
+                });
+        }
+
+        function displayHotRanking(symbols) {
+            // 数据去重：相同代码只保留热度最高的
+            const uniqueData = {};
+            const originalCount = symbols.length;
+            
+            symbols.forEach(item => {
+                const code = item.code;
+                if (!uniqueData[code] || uniqueData[code].hot_value < item.hot_value) {
+                    uniqueData[code] = item;
+                }
+            });
+            
+            // 转换为数组并按热度排序
+            const deduplicatedSymbols = Object.values(uniqueData);
+            deduplicatedSymbols.sort((a, b) => (b.hot_value || 0) - (a.hot_value || 0));
+            
+            console.log(`热榜数据去重: 原始 ${originalCount} 条 → 去重后 ${deduplicatedSymbols.length} 条`);
+            
+            let html = '<div class="table-responsive"><table class="table table-hover"><thead><tr><th><input type="checkbox" id="selectAll" onchange="toggleAllHot()"></th><th>排名</th><th>代码</th><th>名称</th><th>热度值</th></tr></thead><tbody>';
+
+            deduplicatedSymbols.forEach((s, i) => {
+                html += `<tr><td><input type="checkbox" class="hot-checkbox" value="${s.code}" data-name="${s.name}" data-hot="${s.hot_value}"></td><td><span class="badge bg-primary">${i+1}</span></td><td><code>${s.code}</code></td><td>${s.name}</td><td><span class="badge bg-info">${s.hot_value.toFixed(2)}</span></td></tr>`;
+            });
+
+            html += '</tbody></table></div>';
+            document.getElementById('hotRankingContent').innerHTML = html;
+
+            document.querySelectorAll('.hot-checkbox').forEach(cb => {
+                cb.addEventListener('change', updateHotCount);
+            });
+        }
+
+        function toggleAllHot() {
+            const checked = document.getElementById('selectAll').checked;
+            document.querySelectorAll('.hot-checkbox').forEach(cb => cb.checked = checked);
+            updateHotCount();
+        }
+
+        function updateHotCount() {
+            const count = document.querySelectorAll('.hot-checkbox:checked').length;
+            document.getElementById('selectedCount').textContent = `已选择: ${count} 个`;
+            document.getElementById('saveSelectedBtn').disabled = count === 0;
+        }
+
+        function saveSelectedSymbols() {
+            const symbols = Array.from(document.querySelectorAll('.hot-checkbox:checked')).map(cb => ({
+                code: cb.value,
+                name: cb.dataset.name,
+                hot_value: parseFloat(cb.dataset.hot),
+                levels: ['L1', 'L2', 'L10']
+            }));
+
+            if (symbols.length === 0) {
+                showNotification('请选择标的', 'warning');
+                return;
+            }
+
+            fetch('/api/save_symbols', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({symbols, date: getCurrentDate()})
+            }).then(r => r.json()).then(d => {
+                if (d.status === 'success') {
+                    showNotification(`成功保存 ${symbols.length} 个标的！`, 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('hotRankingModal')).hide();
+                    location.reload();
+                }
+            });
+        }
+
+        function addDefaultSymbols() {
+            showNotification('正在读取配置...', 'info');
+            
+            const currentDate = getCurrentDate();
+            
+            // 先获取配置，读取max_symbols值
+            fetch(`/api/get_config?date=${currentDate}`)
+                .then(r => r.json())
+                .then(configData => {
+                    const maxSymbols = configData.max_symbols || 10;
+                    
+                    if (confirm(`确定要添加默认热榜前${maxSymbols}个标的吗？`)) {
+                        showNotification('正在加载热榜数据...', 'info');
+                        
+                        // 获取热榜数据
+                        return fetch(`/api/hot_ranking?date=${currentDate}`)
+                            .then(r => r.json())
+                            .then(d => {
+                                if (d.status === 'success' && d.data && d.data.length > 0) {
+                                    // 数据去重：相同代码只保留热度最高的
+                                    const uniqueData = {};
+                                    d.data.forEach(item => {
+                                        const code = item.code;
+                                        if (!uniqueData[code] || uniqueData[code].hot_value < item.hot_value) {
+                                            uniqueData[code] = item;
+                                        }
+                                    });
+                                    
+                                    // 转换为数组并按热度排序
+                                    const deduplicatedData = Object.values(uniqueData);
+                                    deduplicatedData.sort((a, b) => (b.hot_value || 0) - (a.hot_value || 0));
+                                    
+                                    console.log(`添加默认标的: 原始 ${d.data.length} 条 → 去重后 ${deduplicatedData.length} 条 → 取前 ${maxSymbols} 个`);
+                                    
+                                    // 根据配置取前N个标的（去重后的数据）
+                                    const topSymbols = deduplicatedData.slice(0, maxSymbols).map(s => ({
+                                        code: s.code,
+                                        name: s.name,
+                                        hot_value: s.hot_value,
+                                        levels: ['L1', 'L2', 'L10']
+                                    }));
+                                    
+                                    // 保存到数据库
+                                    return fetch('/api/save_symbols', {
+                                        method: 'POST',
+                                        headers: {'Content-Type': 'application/json'},
+                                        body: JSON.stringify({symbols: topSymbols, date: currentDate})
+                                    });
+                                } else {
+                                    throw new Error('无法获取热榜数据');
+                                }
+                            })
+                            .then(r => r.json())
+                            .then(d => {
+                                if (d.status === 'success') {
+                                    showNotification(`成功添加 ${d.count} 个默认标的！`, 'success');
+                                    location.reload();
+                                } else {
+                                    showNotification(d.message || '添加失败', 'danger');
+                                }
+                            });
+                    }
+                })
+                .catch(err => {
+                    showNotification('添加默认标的失败: ' + err.message, 'danger');
+                });
+        }
+
+        function refreshSymbols() {
+            showNotification('正在刷新...', 'info');
+            location.reload();
+        }
+    </script>
+</body>
+</html>

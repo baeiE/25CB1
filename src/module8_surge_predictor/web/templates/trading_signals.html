@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: 信号监控与回测综合系统</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .signals-layout {
+            display: flex;
+            gap: 20px;
+            height: calc(100vh - 200px);
+        }
+        .signals-panel {
+            flex: 3;
+            overflow-y: auto;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .backtest-panel {
+            flex: 2;
+            overflow-y: auto;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .symbol-group {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .symbol-header {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .symbol-header:hover {
+            background: #e9ecef;
+        }
+        .symbol-header.active {
+            background: #d1ecf1;
+        }
+        .symbol-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+        }
+        .stat-badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+        .stat-badge.buy {
+            background: #d1f2eb;
+            color: #0a4f3a;
+        }
+        .stat-badge.sell {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .signal-details {
+            display: none;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #ddd;
+        }
+        .signal-details.show {
+            display: block;
+        }
+        .signal-item {
+            padding: 10px;
+            border-left: 3px solid #ddd;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .signal-item:hover {
+            background: #e9ecef;
+            border-left-color: #007bff;
+        }
+        .signal-item.buy {
+            border-left-color: #28a745;
+        }
+        .signal-item.sell {
+            border-left-color: #dc3545;
+        }
+        .signal-item.selected {
+            background: #fff3cd;
+            border-left-width: 5px;
+        }
+        .signal-time {
+            font-size: 0.85em;
+            color: #666;
+        }
+        .signal-prob {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .prob-buy {
+            color: #28a745;
+        }
+        .prob-sell {
+            color: #dc3545;
+        }
+        .filter-bar {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+        .filter-item {
+            flex: 1;
+            min-width: 150px;
+        }
+        .chart-container {
+            height: 300px;
+            margin: 15px 0;
+        }
+        .trade-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .trade-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .trade-item:hover {
+            background: #f8f9fa;
+        }
+        .trade-item.linked {
+            background: #fff3cd;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        .loading-spinner {
+            text-align: center;
+            padding: 20px;
+        }
+        /* 综合得分样式 */
+        .score-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.9em;
+            display: inline-block;
+            min-width: 50px;
+            text-align: center;
+        }
+        .score-badge.high {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 2px 4px rgba(102, 126, 234, 0.4);
+        }
+        .score-badge.medium {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            color: #333;
+            box-shadow: 0 2px 4px rgba(255, 193, 7, 0.4);
+        }
+        .score-badge.low {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- 页头 -->
+        <div class="header">
+            <div>
+                <h1>🎯 信号监控与回测综合系统</h1>
+                <div class="header-subtitle">实时信号追踪 & 策略回测分析</div>
+            </div>
+            <div class="header-links">
+                <a href="/">实时监控</a>
+                <a href="/training">模型训练</a>
+                <a href="/backtest">回测分析</a>
+                <a href="/signals">信号汇总</a>
+                <a href="/trading-signals" class="active">信号回测</a>
+                <a href="/signal-ranking">📊 今日排名</a>
+            </div>
+        </div>
+
+        <!-- Module6快捷交易面板 (新增) -->
+        <div class="alert alert-info mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white;">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="mb-1">
+                        <i class="fas fa-robot"></i> 模拟交易系统 (Module6)
+                    </h5>
+                    <span class="badge" id="module6StatusBadge" style="background: rgba(255,255,255,0.2);">
+                        检测中...
+                    </span>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div id="module6Connected" style="display:none;">
+                        <button class="btn btn-light btn-sm me-2" onclick="window.open('http://localhost:8006', '_blank')">
+                            <i class="fas fa-external-link-alt"></i> 打开Module6
+                        </button>
+                        <span class="small" id="module6Stats">-</span>
+                    </div>
+                    <div id="module6Disconnected" style="display:none;">
+                        <span class="small">⚠ Module6未运行，无法执行模拟交易</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 顶部筛选栏 -->
+        <div class="filter-bar">
+            <div class="filter-item">
+                <label class="form-label">开始日期</label>
+                <input type="date" class="form-control" id="startDate">
+            </div>
+            <div class="filter-item">
+                <label class="form-label">结束日期</label>
+                <input type="date" class="form-control" id="endDate">
+            </div>
+            <div class="filter-item">
+                <label class="form-label">快捷查询</label>
+                <div class="btn-group w-100" role="group">
+                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="queryToday()" title="查询今日信号">
+                        今日
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="queryYesterday()" title="查询昨日信号">
+                        昨日
+                    </button>
+                    <button type="button" class="btn btn-outline-info btn-sm" onclick="queryThisWeek()" title="查询本周信号">
+                        本周
+                    </button>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label class="form-label">信号类型</label>
+                <select class="form-select" id="signalType">
+                    <option value="">全部</option>
+                    <option value="BUY">买入信号</option>
+                    <option value="SELL">卖出信号</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label class="form-label">标的搜索</label>
+                <input type="text" class="form-control" id="symbolSearch" placeholder="输入标的代码...">
+            </div>
+            <div class="filter-item">
+                <button class="btn btn-primary w-100" onclick="loadSignals()">
+                    🔍 查询信号
+                </button>
+            </div>
+        </div>
+
+        <!-- 主布局：左侧信号列表 + 右侧回测面板 -->
+        <div class="signals-layout">
+            <!-- 左侧：信号列表 -->
+            <div class="signals-panel">
+                <h5 style="margin-bottom: 15px;">📊 信号列表（按标的分组）</h5>
+                <div id="signalsContainer">
+                    <div class="empty-state">
+                        <p>请选择日期范围并点击"查询信号"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：回测面板 -->
+            <div class="backtest-panel">
+                <h5 style="margin-bottom: 15px;">📈 策略回测</h5>
+                
+                <!-- 回测控制 -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">回测策略</label>
+                            <select class="form-select" id="strategySelect" onchange="onStrategyChange()">
+                                <option value="balanced">平衡策略 (推荐)</option>
+                                <option value="conservative">保守策略</option>
+                                <option value="aggressive">激进策略</option>
+                                <option value="custom">自定义策略</option>
+                            </select>
+                            <small class="text-muted" id="strategyDesc">
+                                拉升阈值0.70 | 结束阈值0.60 | 止损-1.5% | 最大仓位30%
+                            </small>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">拉升阈值</label>
+                                <input type="number" class="form-control" id="surgeThreshold" value="0.70" step="0.05" min="0.50" max="0.95">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">结束阈值</label>
+                                <input type="number" class="form-control" id="endThreshold" value="0.60" step="0.05" min="0.50" max="0.95">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">止损线(%)</label>
+                                <input type="number" class="form-control" id="stopLoss" value="-1.5" step="0.1" min="-5" max="-0.5">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">最大仓位(%)</label>
+                                <input type="number" class="form-control" id="maxPosition" value="30" step="5" min="10" max="50">
+                            </div>
+                        </div>
+                        <button class="btn btn-success w-100 mt-2" onclick="runBacktest()" id="backtestBtn">
+                            ▶️ 运行回测
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 回测结果 -->
+                <div id="backtestResults" style="display: none;">
+                    <!-- 关键指标 -->
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-label">总收益率</div>
+                                <div class="metric-value" id="totalReturn">-</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-label">夏普比率</div>
+                                <div class="metric-value" id="sharpeRatio">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 权益曲线 -->
+                    <div class="card mb-3">
+                        <div class="card-header">权益曲线</div>
+                        <div class="card-body">
+                            <div id="pnlChart" class="chart-container"></div>
+                        </div>
+                    </div>
+
+                    <!-- 交易明细 -->
+                    <div class="card">
+                        <div class="card-header">交易明细</div>
+                        <div class="card-body">
+                            <div id="tradeList" class="trade-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 空状态 -->
+                <div id="backtestEmpty" class="empty-state">
+                    <p>选择标的并运行回测查看结果</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 因子详情模态框 -->
+    <div class="modal fade" id="factorModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">因子详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="factorRadarChart" style="height: 400px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/common.js?v=2"></script>
+    <script src="/static/js/factor_viz.js?v=2"></script>
+    <script src="/static/js/trading_signals.js?v=20251104"></script>
+</body>
+</html>

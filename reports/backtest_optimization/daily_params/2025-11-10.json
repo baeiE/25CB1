@@ -1,0 +1,113 @@
+{
+  "date": "2025-11-10",
+  "thresholds": {
+    "watch_to_alert": {
+      "T1": {
+        "gain_pct": 0.4132564531249999,
+        "volume_ratio": 2.1689991875
+      },
+      "T2": {
+        "gain_pct": 0.6412693250000001,
+        "volume_ratio": 1.95209926875
+      },
+      "T3": {
+        "gain_pct": 1.4672641562500002,
+        "volume_ratio": 2.2008962343749996
+      },
+      "T4": {
+        "gain_pct": 0.9619039875000001,
+        "volume_ratio": 1.9074434031250003
+      },
+      "T5": {
+        "gain_pct": 1.2397693593749999,
+        "volume_ratio": 0.9918154874999999
+      },
+      "T6": {
+        "gain_pct": 0.4515354062499999,
+        "volume_ratio": 0.9918154874999997
+      }
+    },
+    "alert_to_pump": {
+      "T1": {
+        "gain_pct": 1.9851220937499998,
+        "volume_ratio": 4.40179246875,
+        "acceleration": 0.8630965625
+      },
+      "T2": {
+        "gain_pct": 1.626749390625,
+        "volume_ratio": 2.066282265625,
+        "big_order_inflow": 0.0
+      },
+      "T3": {
+        "gain_pct": 2.1689991875,
+        "volume_ratio": 1.6031733125,
+        "breakout": 0.80158665625
+      },
+      "T4": {
+        "gain_pct": 2.711248984375,
+        "volume_ratio": 1.9520992687500003
+      },
+      "T5": {
+        "gain_pct": 2.4795387187499998,
+        "volume_ratio": 1.677335015625
+      },
+      "T6": {
+        "gain_pct": 1.6530258124999997,
+        "volume_ratio": 1.409849471875
+      }
+    },
+    "hold_to_slow": {
+      "T1": {
+        "volume_drop": 0.44728933749999994,
+        "acceleration": 0.6379409375
+      },
+      "T2": {
+        "volume_drop": 0.542249796875,
+        "price_drop": 0.32534987812500005
+      },
+      "T3": {
+        "gain_speed_drop": 1.11822334375,
+        "big_order_outflow": 1.4672641562499997
+      },
+      "T4": {
+        "stagnation_sec": 44.01792468749999
+      },
+      "T5": {
+        "price_from_peak": -0.400793328125
+      },
+      "T6": {
+        "gain_speed_negative": 1.4672641562500002
+      }
+    },
+    "slow_to_sell": {
+      "T1": {
+        "price_drop": 0.400793328125,
+        "volume_crash": 0.6109008437499999
+      },
+      "T2": {
+        "price_drop": 0.6412693250000001,
+        "rsi_drop": 0.80158665625
+      },
+      "T3": {
+        "price_above_buy": 1.4672641562499997
+      },
+      "T4": {
+        "trend_negative": 0.80158665625,
+        "below_ma": 0.8015866562499999
+      },
+      "T5": {
+        "price_from_peak": -1.8327025312499998
+      },
+      "T6": {
+        "momentum_negative": 0.82651290625
+      }
+    }
+  },
+  "metrics": {
+    "score": 1.5507738463685572,
+    "total_trades": 4,
+    "total_return": 0.7708399730801321,
+    "win_rate": 0.75
+  },
+  "saved_at": "2025-12-09T19:17:10.486034"
+}

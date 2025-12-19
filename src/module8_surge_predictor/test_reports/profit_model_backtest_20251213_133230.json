@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "stats": {
+    "total_trades": 0,
+    "cumulative_return": 0
+  },
+  "daily_results": [
+    {
+      "date": "2025-11-18",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-12-04",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-12-08",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-12-09",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-12-10",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# ====================================
+# 端到端自动化测试配置
+# ====================================
+
+test:
+  # 数据配置
+  data:
+    max_symbols: 3  # 测试标的数量（少量数据快速测试）
+    days: 3  # 测试数据天数
+    min_samples: 30  # 最小样本数（降低要求）
+    
+  # 训练配置（轻量级快速训练）
+  training:
+    epochs: 10  # 快速训练
+    batch_size: 16
+    early_stopping_patience: 5
+    learning_rate: 0.001
+    
+  # 模型配置（与主配置保持一致）
+  model:
+    input_dim: 18
+    hidden_dim: 32
+    num_layers: 1
+    dropout: 0.2
+    seq_length: 30
+    
+  # 性能基准（宽松标准，适合小数据集）
+  performance:
+    max_inference_time_ms: 50  # 最大推理时间
+    max_memory_mb: 3072  # 最大内存占用
+    min_accuracy: 0.35  # 最小准确率（小数据集标准）
+    
+  # 回测配置
+  backtest:
+    enabled: true
+    initial_capital: 100000
+    
+  # 输出配置
+  output:
+    save_model: true
+    save_plots: true
+    generate_html_report: true
+    report_dir: "test_reports"
+    verbose: true
+

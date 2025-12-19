@@ -1,0 +1,272 @@
+# 多周期趋势追踪策略配置（7时间区间扩展版）
+# 创建时间: 2025-11-29
+# 更新时间: 2025-11-29
+
+# 趋势因子参数配置
+trend_factors:
+  # [微观层] 40秒周期趋势
+  Trend_40s:
+    period_seconds: 40           # 周期长度（秒）
+    surge_threshold: 0.003       # 启动涨幅 0.3%
+    hold_tolerance: 0.001        # 持有容忍回落 0.1%
+    stop_loss: 0.002            # 止损回落 0.2%
+    enabled: true
+    
+  # [微观层] 90秒周期趋势
+  Trend_90s:
+    period_seconds: 90           # 周期长度（秒）
+    surge_threshold: 0.004       # 启动涨幅 0.4%
+    hold_tolerance: 0.0015       # 持有容忍回落 0.15%
+    stop_loss: 0.0025           # 止损回落 0.25%
+    enabled: true
+    
+  # [中观层] 1分钟周期趋势
+  Trend_1m:
+    period_seconds: 60          # 周期长度（秒）
+    surge_threshold: 0.005      # 启动涨幅 0.5%
+    hold_tolerance: 0.002       # 持有容忍回落 0.2%
+    stop_loss: 0.003           # 止损回落 0.3%
+    enabled: true
+    
+  # [中观层] 5分钟周期趋势
+  Trend_5m:
+    period_seconds: 300         # 周期长度（秒）
+    surge_threshold: 0.010      # 启动涨幅 1.0%
+    hold_tolerance: 0.005       # 持有容忍回落 0.5%
+    stop_loss: 0.008           # 止损回落 0.8%
+    enabled: true
+    
+  # [中观层] 15分钟周期趋势
+  Trend_15m:
+    period_seconds: 900         # 周期长度（秒）
+    surge_threshold: 0.020      # 启动涨幅 2.0%
+    hold_tolerance: 0.010       # 持有容忍回落 1.0%
+    stop_loss: 0.015           # 止损回落 1.5%
+    enabled: true
+    
+  # [宏观层] 30分钟周期趋势
+  Trend_30m:
+    period_seconds: 1800        # 周期长度（秒）
+    surge_threshold: 0.030      # 启动涨幅 3.0%
+    hold_tolerance: 0.015       # 持有容忍回落 1.5%
+    stop_loss: 0.020           # 止损回落 2.0%
+    enabled: true
+    
+  # [宏观层] 1小时周期趋势
+  Trend_1h:
+    period_seconds: 3600        # 周期长度（秒）
+    surge_threshold: 0.040      # 启动涨幅 4.0%
+    hold_tolerance: 0.020       # 持有容忍回落 2.0%
+    stop_loss: 0.030           # 止损回落 3.0%
+    enabled: true
+    
+  # 回落幅度因子
+  Pullback_40s:
+    period_seconds: 40
+    enabled: true
+    
+  Pullback_90s:
+    period_seconds: 90
+    enabled: true
+    
+  Pullback_1m:
+    period_seconds: 60
+    enabled: true
+    
+  Pullback_5m:
+    period_seconds: 300
+    enabled: true
+    
+  Pullback_15m:
+    period_seconds: 900
+    enabled: true
+    
+  Pullback_30m:
+    period_seconds: 1800
+    enabled: true
+    
+  Pullback_1h:
+    period_seconds: 3600
+    enabled: true
+    
+  # 多周期映证因子（原3时间区间）
+  TrendConfirmation:
+    weight_1m: 0.3             # 1分钟权重
+    weight_5m: 0.4             # 5分钟权重
+    weight_15m: 0.3            # 15分钟权重
+    enabled: true
+
+# 层级联动策略配置
+hierarchical_factor:
+  # 层级权重配置
+  layer_weights:
+    micro: 0.20    # 微观层权重（40s, 90s）
+    meso: 0.50     # 中观层权重（1m, 5m, 15m）
+    macro: 0.30    # 宏观层权重（30m, 1h）
+  
+  # 微观层内部权重
+  micro_internal_weights:
+    "40s": 0.5
+    "90s": 0.5
+  
+  # 中观层内部权重
+  meso_internal_weights:
+    "1m": 0.3
+    "5m": 0.4
+    "15m": 0.3
+  
+  # 宏观层内部权重
+  macro_internal_weights:
+    "30m": 0.5
+    "1h": 0.5
+
+# 层级联动策略配置
+hierarchical_strategy:
+  # 层级权重
+  layer_weights:
+    micro: 0.20
+    meso: 0.50
+    macro: 0.30
+  
+  # 买入信号条件
+  buy_signal:
+    # 强买入：三层共振
+    strong_buy:
+      micro_min_active: 2      # 微观层最少活跃趋势数
+      meso_min_active: 2       # 中观层最少活跃趋势数
+      macro_direction: UP      # 宏观层方向
+      min_score: 0.8           # 最低层级得分
+    
+    # 普通买入：中观确认
+    normal_buy:
+      meso_min_active: 2       # 中观层最少活跃趋势数
+      macro_not_down: true     # 宏观层不反向
+      min_score: 0.6           # 最低层级得分
+  
+  # 持有信号条件
+  hold_signal:
+    meso_max_pullback: 0.005   # 中观层最大回落容忍
+    macro_direction_up: true   # 宏观层向上
+    min_score: 0.3             # 最低层级得分
+  
+  # 卖出信号条件
+  sell_signal:
+    # 止损条件
+    stop_loss:
+      micro_pullback: 0.003    # 微观层回落触发止损
+      meso_pullback: 0.010     # 中观层回落触发止损
+      macro_pullback: 0.020    # 宏观层回落触发止损
+    
+    # 趋势衰弱
+    trend_weak:
+      max_score: 0.3           # 得分低于此值卖出
+      macro_direction_down: true  # 宏观层转向下
+  
+  # 风控参数
+  risk_control:
+    max_daily_trades: 15       # 每日最大交易次数
+    max_position_pct: 0.30     # 单标的最大仓位
+    min_hold_seconds: 30       # 最小持仓时间（秒）
+    max_hold_minutes: 60       # 最大持仓时间（分钟）
+
+# 策略参数配置
+strategy:
+  # 买入信号阈值
+  buy_signal:
+    min_confirmation_score: 0.7   # 最低映证得分
+    min_active_trends: 2          # 最少活跃趋势数
+    min_1m_strength: 1.5          # 最低1分钟趋势强度
+    
+  # 持有信号阈值
+  hold_signal:
+    max_pullback_1m: 0.002        # 1分钟最大回落 0.2%
+    max_pullback_5m: 0.005        # 5分钟最大回落 0.5%
+    max_pullback_15m: 0.010       # 15分钟最大回落 1.0%
+    min_confirmation_score: 0.3   # 最低映证得分
+    
+  # 卖出信号阈值
+  sell_signal:
+    max_confirmation_score: 0.3   # 最大映证得分（低于此值卖出）
+    stop_loss_1m: 0.003          # 1分钟止损 0.3%
+    stop_loss_5m: 0.008          # 5分钟止损 0.8%
+    stop_loss_15m: 0.015         # 15分钟止损 1.5%
+    
+  # 风控参数
+  risk_control:
+    max_daily_trades: 10         # 每日最大交易次数
+    max_position_pct: 0.30       # 单标的最大仓位 30%
+    min_hold_minutes: 1          # 最小持仓时间（分钟）
+    max_hold_minutes: 30         # 最大持仓时间（分钟）
+    
+  # 性能优化
+  performance:
+    cache_window: 15             # 缓存窗口（分钟）
+    update_interval: 1           # 更新间隔（秒）
+    enable_incremental: true     # 启用增量计算
+
+# 回测配置
+backtest:
+  initial_capital: 100000        # 初始资金
+  commission_rate: 0.0003        # 佣金费率
+  slippage: 0.0001              # 滑点
+  
+  # 性能目标
+  targets:
+    min_win_rate: 0.65           # 最低胜率 65%
+    min_profit_ratio: 1.8        # 最低盈亏比 1.8:1
+    max_drawdown: 0.03           # 最大回撤 3%
+    min_daily_trades: 5          # 最少日均交易次数
+    max_daily_trades: 10         # 最多日均交易次数
+    
+  # 参数优化范围
+  optimization_ranges:
+    surge_threshold_1m: [0.003, 0.010]    # 0.3%-1.0%
+    surge_threshold_5m: [0.008, 0.015]    # 0.8%-1.5%
+    surge_threshold_15m: [0.015, 0.030]   # 1.5%-3.0%
+    confirmation_weight: [0.6, 0.9]       # 映证得分阈值
+
+# 可视化配置
+visualization:
+  # 因子显示组
+  factor_groups:
+    - name: "1分钟趋势"
+      factors: ["Trend_1m", "Pullback_1m"]
+      color: "#ff6b6b"
+      
+    - name: "5分钟趋势"
+      factors: ["Trend_5m", "Pullback_5m"]
+      color: "#51cf66"
+      
+    - name: "15分钟趋势"
+      factors: ["Trend_15m", "Pullback_15m"]
+      color: "#339af0"
+      
+    - name: "映证信号"
+      factors: ["TrendConfirmation"]
+      color: "#f59f00"
+      
+  # 图表配置
+  chart:
+    default_period: "1d"         # 默认显示周期
+    show_zones: true             # 显示区间
+    show_signals: true           # 显示信号
+    
+  # 信号标注
+  signal_markers:
+    buy:
+      color: "#2ecc71"
+      symbol: "▲"
+    sell:
+      color: "#e74c3c"
+      symbol: "▼"
+    hold:
+      color: "#f39c12"
+      symbol: "●"
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/trend_strategy.log"
+  max_bytes: 10485760           # 10MB
+  backup_count: 5

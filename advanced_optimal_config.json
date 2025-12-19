@@ -1,0 +1,56 @@
+{
+  "optimized_weights": {
+    "prob_surge": 0.1,
+    "signal_strength": 0.1,
+    "composite_score": 0.8
+  },
+  "min_score_threshold": 90,
+  "best_trading_period": "afternoon",
+  "performance": {
+    "grid_search": {
+      "trades": 42,
+      "avg_gain": 3.8652095238633657,
+      "capture_rate": 0.6363732060666195,
+      "win_rate": 100.0,
+      "score": 76.58239236399717
+    },
+    "with_threshold": {
+      "trades": 37,
+      "avg_gain": 4.012866127137053,
+      "capture_rate": 0.6791160889738161,
+      "win_rate": 100.0,
+      "score": 78.14696533842897
+    },
+    "by_period": {
+      "all_day": {
+        "trades": 37,
+        "avg_gain": 4.012866127137053,
+        "capture_rate": 0.6791160889738161,
+        "win_rate": 100.0,
+        "score": 78.14696533842897
+      },
+      "morning": {
+        "trades": 31,
+        "avg_gain": 4.568344496137046,
+        "capture_rate": 0.7293055782533377,
+        "win_rate": 100.0,
+        "score": 79.95833469520026
+      },
+      "midday": {
+        "trades": 25,
+        "avg_gain": 3.8929300360285635,
+        "capture_rate": 0.9941975255186342,
+        "win_rate": 100.0,
+        "score": 94.65185153111804
+      },
+      "afternoon": {
+        "trades": 16,
+        "avg_gain": 5.469053599835773,
+        "capture_rate": 1.2144542550162085,
+        "win_rate": 100.0,
+        "score": 106.06725530097252
+      }
+    }
+  },
+  "optimization_date": "2025-11-27T16:23:23.709262"
+}

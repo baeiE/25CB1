@@ -1,0 +1,51 @@
+{
+  "环境检查": {
+    "passed": true,
+    "details": {
+      "database": "✓ 连接成功",
+      "symbols": "找到 3 个标的",
+      "factors": "无法检查"
+    }
+  },
+  "数据准备测试": {
+    "passed": false,
+    "details": {},
+    "error": "No module named 'torch'"
+  },
+  "小规模训练测试": {
+    "passed": false,
+    "details": {},
+    "message": "数据准备未通过，跳过训练"
+  },
+  "模型性能测试": {
+    "passed": false,
+    "details": {},
+    "message": "训练未通过，跳过性能测试"
+  },
+  "回测验证": {
+    "passed": true,
+    "details": {},
+    "message": "回测器已创建"
+  },
+  "实时预测模拟": {
+    "passed": true,
+    "details": {},
+    "message": "StreamProcessor和SignalEmitter已创建"
+  },
+  "集成测试": {
+    "passed": false,
+    "details": {
+      "imports": {
+        "db_manager": "✓",
+        "feature_builder": "✓",
+        "label_generator": "✓",
+        "model": "✗ No module named 'torch'",
+        "trainer": "✗ No module named 'torch'",
+        "predictor": "✗ No module named 'torch'",
+        "backtester": "✓",
+        "stream_processor": "✓",
+        "signal_emitter": "✓"
+      }
+    }
+  }
+}

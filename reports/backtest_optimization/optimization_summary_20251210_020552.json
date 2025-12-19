@@ -1,0 +1,400 @@
+{
+  "generated_at": "2025-12-10T02:05:52.041276",
+  "total_days": 32,
+  "successful_days": 32,
+  "improved_days": 18,
+  "daily_results": [
+    {
+      "date": "2025-10-09",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-10-14",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-10-15",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-10-17",
+      "base_score": -0.00821982809517957,
+      "best_score": 0.008296053485843098,
+      "improvement": 0.016515881581022667,
+      "total_trades": 1,
+      "total_return": 0.007979116815316956,
+      "win_rate": 1.0
+    },
+    {
+      "date": "2025-10-23",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-10-27",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-10-28",
+      "base_score": 2.0248735451082203,
+      "best_score": 2.0248735451082203,
+      "improvement": 0.0,
+      "total_trades": 6,
+      "total_return": 0.7804343687546061,
+      "win_rate": 0.8333333333333334
+    },
+    {
+      "date": "2025-10-29",
+      "base_score": -0.03718458718801723,
+      "best_score": -0.03718458718801723,
+      "improvement": 0.0,
+      "total_trades": 2,
+      "total_return": -0.06769373976891802,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2025-10-30",
+      "base_score": 0.1066453290127685,
+      "best_score": 0.1066453290127685,
+      "improvement": 0.0,
+      "total_trades": 1,
+      "total_return": 0.10257112486712867,
+      "win_rate": 1.0
+    },
+    {
+      "date": "2025-10-31",
+      "base_score": 0.15086261739286239,
+      "best_score": 0.1754843683886285,
+      "improvement": 0.024621750995766106,
+      "total_trades": 3,
+      "total_return": 0.12658521401390316,
+      "win_rate": 0.5
+    },
+    {
+      "date": "2025-11-03",
+      "base_score": 2.2985119111261922,
+      "best_score": 2.2985119111261922,
+      "improvement": 0.0,
+      "total_trades": 5,
+      "total_return": 0.986787632964726,
+      "win_rate": 0.8
+    },
+    {
+      "date": "2025-11-04",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-11-06",
+      "base_score": 0.30126051580634533,
+      "best_score": 0.33925076544853683,
+      "improvement": 0.0379902496421915,
+      "total_trades": 11,
+      "total_return": 0.13373833599251528,
+      "win_rate": 0.5208333333333333
+    },
+    {
+      "date": "2025-11-07",
+      "base_score": -0.013892791106451944,
+      "best_score": -0.013892791106451944,
+      "improvement": 0.0,
+      "total_trades": 1,
+      "total_return": -0.04008612166676903,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2025-11-10",
+      "base_score": -2.0809218400421297,
+      "best_score": 1.5507738463685572,
+      "improvement": 3.631695686410687,
+      "total_trades": 4,
+      "total_return": 0.7708399730801321,
+      "win_rate": 0.75
+    },
+    {
+      "date": "2025-11-11",
+      "base_score": 8.77339380939109,
+      "best_score": 13.427770388858773,
+      "improvement": 4.654376579467684,
+      "total_trades": 21,
+      "total_return": 3.1593390706385254,
+      "win_rate": 0.875
+    },
+    {
+      "date": "2025-11-12",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-11-13",
+      "base_score": -6.548017572943414,
+      "best_score": -4.763154545318807,
+      "improvement": 1.7848630276246071,
+      "total_trades": 9,
+      "total_return": -2.3641276976964,
+      "win_rate": 0.375
+    },
+    {
+      "date": "2025-11-14",
+      "base_score": -2.0678600616758813,
+      "best_score": -0.008724246843664768,
+      "improvement": 2.0591358148322167,
+      "total_trades": 1,
+      "total_return": -0.025172855313692705,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2025-11-18",
+      "base_score": 0,
+      "best_score": 0.08582220952996521,
+      "improvement": 0.08582220952996521,
+      "total_trades": 1,
+      "total_return": 0.0825435173913429,
+      "win_rate": 1.0
+    },
+    {
+      "date": "2025-11-19",
+      "base_score": -0.0054091304454897135,
+      "best_score": 6.218226500774518,
+      "improvement": 6.223635631220008,
+      "total_trades": 22,
+      "total_return": 2.2511690002164104,
+      "win_rate": 0.38095238095238093
+    },
+    {
+      "date": "2025-11-21",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-11-24",
+      "base_score": -0.20402065093231858,
+      "best_score": 1.600316522334265,
+      "improvement": 1.8043371732665836,
+      "total_trades": 12,
+      "total_return": 0.6239173953586579,
+      "win_rate": 0.5
+    },
+    {
+      "date": "2025-11-25",
+      "base_score": -9.783502343676558,
+      "best_score": -3.148060886469547,
+      "improvement": 6.63544145720701,
+      "total_trades": 34,
+      "total_return": -0.959388781959191,
+      "win_rate": 0.42292490118577075
+    },
+    {
+      "date": "2025-11-27",
+      "base_score": 0,
+      "best_score": -Infinity,
+      "improvement": -Infinity,
+      "total_trades": 0,
+      "total_return": 0,
+      "win_rate": 0
+    },
+    {
+      "date": "2025-12-01",
+      "base_score": -0.9737860212558648,
+      "best_score": -0.5834707194546255,
+      "improvement": 0.3903153018012393,
+      "total_trades": 9,
+      "total_return": -0.24006137097909233,
+      "win_rate": 0.5555555555555556
+    },
+    {
+      "date": "2025-12-02",
+      "base_score": -0.024886628169983938,
+      "best_score": 0.23124938633687672,
+      "improvement": 0.25613601450686063,
+      "total_trades": 3,
+      "total_return": 0.2224148952512187,
+      "win_rate": 0.25
+    },
+    {
+      "date": "2025-12-03",
+      "base_score": 18.338905780356438,
+      "best_score": 24.47764802498066,
+      "improvement": 6.138742244624222,
+      "total_trades": 30,
+      "total_return": 6.1097610197457835,
+      "win_rate": 0.6666666666666666
+    },
+    {
+      "date": "2025-12-04",
+      "base_score": -6.246333310925607,
+      "best_score": 9.599870507277249,
+      "improvement": 15.846203818202856,
+      "total_trades": 84,
+      "total_return": 1.9834813639302156,
+      "win_rate": 0.5894192064404831
+    },
+    {
+      "date": "2025-12-05",
+      "base_score": -0.3165804887291332,
+      "best_score": -0.19818487149656075,
+      "improvement": 0.11839561723257244,
+      "total_trades": 4,
+      "total_return": -0.0923543881215155,
+      "win_rate": 0.8333333333333333
+    },
+    {
+      "date": "2025-12-08",
+      "base_score": 6.8656915133643395,
+      "best_score": 6.8825886593622325,
+      "improvement": 0.01689714599789305,
+      "total_trades": 20,
+      "total_return": 2.4272203349667105,
+      "win_rate": 0.43137254901960786
+    },
+    {
+      "date": "2025-12-09",
+      "base_score": -6.620954579010992,
+      "best_score": -6.509411302426548,
+      "improvement": 0.1115432765844444,
+      "total_trades": 16,
+      "total_return": -3.112791498120307,
+      "win_rate": 0.23809523809523808
+    }
+  ],
+  "global_best_score": 24.47764802498066,
+  "final_thresholds": {
+    "watch_to_alert": {
+      "T1": {
+        "gain_pct": 0.23483318992372249,
+        "volume_ratio": 2.4653445023621416
+      },
+      "T2": {
+        "gain_pct": 0.34431768038222516,
+        "volume_ratio": 0.5
+      },
+      "T3": {
+        "gain_pct": 0.6694014155568043,
+        "volume_ratio": 1.5215049158014287
+      },
+      "T4": {
+        "gain_pct": 0.4632727551473636,
+        "volume_ratio": 1.2036788551064406
+      },
+      "T5": {
+        "gain_pct": 1.7391640818295757,
+        "volume_ratio": 0.8920455060382978
+      },
+      "T6": {
+        "gain_pct": 0.6012751157797783,
+        "volume_ratio": 0.5
+      }
+    },
+    "alert_to_pump": {
+      "T1": {
+        "gain_pct": 0.4820431287677598,
+        "volume_ratio": 2.5709382079219822,
+        "acceleration": 1.1424511607796293
+      },
+      "T2": {
+        "gain_pct": 1.5505942861573725,
+        "volume_ratio": 1.9326016918769984,
+        "big_order_inflow": 0.0
+      },
+      "T3": {
+        "gain_pct": 1.2325348927788444,
+        "volume_ratio": 1.0116713367042647,
+        "breakout": 0.42736380053404066
+      },
+      "T4": {
+        "gain_pct": 2.264151846736251,
+        "volume_ratio": 4.587106504628589
+      },
+      "T5": {
+        "gain_pct": 1.3645383590886233,
+        "volume_ratio": 0.575
+      },
+      "T6": {
+        "gain_pct": 0.9881250037431382,
+        "volume_ratio": 0.75051875
+      }
+    },
+    "hold_to_slow": {
+      "T1": {
+        "volume_drop": 0.36444223078396887,
+        "acceleration": 0.5282252984112012
+      },
+      "T2": {
+        "volume_drop": 0.18395092050645587,
+        "price_drop": 0.23542562685171722
+      },
+      "T3": {
+        "gain_speed_drop": 1.3688843451896322,
+        "big_order_outflow": 1.444145043266258
+      },
+      "T4": {
+        "stagnation_sec": 26.939490218971244
+      },
+      "T5": {
+        "price_from_peak": -0.3338584495409874
+      },
+      "T6": {
+        "gain_speed_negative": 1.2253057052925589
+      }
+    },
+    "slow_to_sell": {
+      "T1": {
+        "price_drop": 0.33186328530616765,
+        "volume_crash": 0.15177991147436326
+      },
+      "T2": {
+        "price_drop": 0.2476042912840662,
+        "rsi_drop": 1.12447586358052
+      },
+      "T3": {
+        "price_above_buy": 1.8436069049779271
+      },
+      "T4": {
+        "trend_negative": 1.526180749077977,
+        "below_ma": 1.1244758635805197
+      },
+      "T5": {
+        "price_from_peak": -0.5213793756835721
+      },
+      "T6": {
+        "momentum_negative": 0.667716899081975
+      }
+    }
+  }
+}

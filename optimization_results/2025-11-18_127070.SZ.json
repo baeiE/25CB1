@@ -1,0 +1,17 @@
+{
+  "symbol": "127070.SZ",
+  "trade_date": "2025-11-18",
+  "timestamp": "2025-11-23T11:39:59.049524",
+  "best_weights": {
+    "model_confidence": 0.5,
+    "price_momentum": 0.15,
+    "volume": 0.15,
+    "order_flow": 0.12,
+    "surge_factors": 0.06,
+    "sentiment": 0.02
+  },
+  "best_score": 0.105,
+  "initial_score": 0.105,
+  "improvement": 0.0,
+  "iterations": 2
+}

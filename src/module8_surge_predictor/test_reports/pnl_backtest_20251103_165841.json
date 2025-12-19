@@ -1,0 +1,384 @@
+{
+  "symbol": "127070.SZ",
+  "date": "2025-11-03",
+  "initial_cash": 100000,
+  "final_value": 98949.0,
+  "total_pnl": -1051.0,
+  "total_return_pct": -1.051,
+  "trades": [
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 181.776,
+      "quantity": 500,
+      "amount": 90888.0,
+      "confidence": 0.6642085313796997
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 180.606,
+      "quantity": 500,
+      "amount": 90303.0,
+      "pnl": -585.0,
+      "pnl_pct": -0.6436493266437902,
+      "reason": "loss"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 181.523,
+      "quantity": 500,
+      "amount": 90761.5,
+      "confidence": 0.6753993034362793
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 179.773,
+      "quantity": 500,
+      "amount": 89886.5,
+      "pnl": -875.0,
+      "pnl_pct": -0.9640651597869141,
+      "reason": "loss"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 179.471,
+      "quantity": 500,
+      "amount": 89735.5,
+      "confidence": 0.6756371259689331
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 177.754,
+      "quantity": 500,
+      "amount": 88877.0,
+      "pnl": -858.5,
+      "pnl_pct": -0.9567005254330855,
+      "reason": "loss"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 178.804,
+      "quantity": 500,
+      "amount": 89402.0,
+      "confidence": 0.6756808161735535
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 181.765,
+      "quantity": 500,
+      "amount": 90882.5,
+      "pnl": 1480.5,
+      "pnl_pct": 1.656003221404434,
+      "reason": "profit"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 181.636,
+      "quantity": 500,
+      "amount": 90818.0,
+      "confidence": 0.675809383392334
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 180.015,
+      "quantity": 500,
+      "amount": 90007.5,
+      "pnl": -810.5,
+      "pnl_pct": -0.892444229117581,
+      "reason": "loss"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 179.235,
+      "quantity": 500,
+      "amount": 89617.5,
+      "confidence": 0.6759056448936462
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 178.258,
+      "quantity": 500,
+      "amount": 89129.0,
+      "pnl": -488.5,
+      "pnl_pct": -0.5450944291014611,
+      "reason": "loss"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 178.213,
+      "quantity": 500,
+      "amount": 89106.5,
+      "confidence": 0.6582965850830078
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 180.385,
+      "quantity": 500,
+      "amount": 90192.5,
+      "pnl": 1086.0,
+      "pnl_pct": 1.2187663077328796,
+      "reason": "profit"
+    }
+  ],
+  "statistics": {
+    "buy_count": 7,
+    "sell_count": 7,
+    "profitable_count": 2,
+    "win_rate": 0.2857142857142857
+  },
+  "equity_curve_sample": [
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 100000.0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 8804.5,
+      "position_value": 89878.5,
+      "total_value": 98683.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 99162.0,
+      "position_value": 0.0,
+      "total_value": 99162.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 8756.5,
+      "position_value": 89106.5,
+      "total_value": 97863.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "cash": 98949.0,
+      "position_value": 0.0,
+      "total_value": 98949.0
+    }
+  ]
+}

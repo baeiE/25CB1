@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据流监控仪表盘</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { margin-bottom: 30px; color: #4CAF50; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #444;
+        }
+        .card h2 { color: #4CAF50; margin-bottom: 15px; font-size: 18px; }
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #444;
+        }
+        .stat-item:last-child { border-bottom: none; }
+        .stat-label { color: #aaa; }
+        .stat-value {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .status-ok { color: #4CAF50; }
+        .status-delayed { color: #ff9800; }
+        .status-error { color: #f44336; }
+        .status-offline { color: #888; }
+        .refresh-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .refresh-btn:hover { background: #45a049; }
+        .timestamp { color: #888; font-size: 12px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 数据流监控仪表盘</h1>
+        <button class="refresh-btn" onclick="refresh()">🔄 刷新</button>
+        
+        <div class="grid">
+            <!-- 模块状态 -->
+            <div class="card">
+                <h2>模块状态</h2>
+                <div id="modules-status">加载中...</div>
+            </div>
+            
+            <!-- 数据采集 -->
+            <div class="card">
+                <h2>数据采集 (Module 2)</h2>
+                <div id="data-collection">加载中...</div>
+            </div>
+            
+            <!-- 因子计算 -->
+            <div class="card">
+                <h2>因子计算</h2>
+                <div id="factor-calculation">加载中...</div>
+            </div>
+            
+            <!-- 信号生成 -->
+            <div class="card">
+                <h2>信号生成 (Module 8)</h2>
+                <div id="signal-generation">加载中...</div>
+            </div>
+            
+            <!-- 端到端延迟 -->
+            <div class="card">
+                <h2>端到端延迟</h2>
+                <div id="end-to-end">加载中...</div>
+            </div>
+        </div>
+        
+        <div class="timestamp" id="last-update"></div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:8003';
+        
+        async function refresh() {
+            try {
+                // 获取模块状态
+                const modulesResp = await fetch(`${API_BASE}/api/monitoring/modules`);
+                const modules = await modulesResp.json();
+                renderModules(modules);
+                
+                // 获取管道统计
+                const pipelineResp = await fetch(`${API_BASE}/api/monitoring/pipeline`);
+                const pipeline = await pipelineResp.json();
+                renderPipeline(pipeline);
+                
+                document.getElementById('last-update').textContent = 
+                    `最后更新: ${new Date().toLocaleString()}`;
+            } catch (e) {
+                console.error('Failed to refresh:', e);
+            }
+        }
+        
+        function renderModules(modules) {
+            const html = Object.entries(modules).map(([name, info]) => {
+                const statusClass = info.status === 'running' ? 'status-ok' : 
+                                  info.status === 'offline' ? 'status-offline' : 'status-error';
+                return `
+                    <div class="stat-item">
+                        <span class="stat-label">${name}</span>
+                        <span class="stat-value ${statusClass}">${info.status}</span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('modules-status').innerHTML = html;
+        }
+        
+        function renderPipeline(pipeline) {
+            // 数据采集
+            const dc = pipeline.data_collection || {};
+            document.getElementById('data-collection').innerHTML = `
+                <div class="stat-item">
+                    <span class="stat-label">状态</span>
+                    <span class="stat-value ${dc.status === 'ok' ? 'status-ok' : 'status-delayed'}">${dc.status || 'unknown'}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">延迟</span>
+                    <span class="stat-value">${dc.delay_seconds !== null ? dc.delay_seconds.toFixed(2) + 's' : 'N/A'}</span>
+                </div>
+            `;
+            
+            // 因子计算
+            const fc = pipeline.factor_calculation || {};
+            const streaming = fc.streaming || {};
+            const batch = fc.batch || {};
+            document.getElementById('factor-calculation').innerHTML = `
+                <div class="stat-item">
+                    <span class="stat-label">流式计算</span>
+                    <span class="stat-value">${streaming.count || 0} 条</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">流式延迟</span>
+                    <span class="stat-value ${streaming.avg_delay < 1 ? 'status-ok' : 'status-delayed'}">${streaming.avg_delay ? streaming.avg_delay.toFixed(2) + 's' : 'N/A'}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">批量计算</span>
+                    <span class="stat-value">${batch.count || 0} 条</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">批量延迟</span>
+                    <span class="stat-value">${batch.avg_delay ? batch.avg_delay.toFixed(0) + 's' : 'N/A'}</span>
+                </div>
+            `;
+            
+            // 信号生成
+            const sg = pipeline.signal_generation || {};
+            document.getElementById('signal-generation').innerHTML = `
+                <div class="stat-item">
+                    <span class="stat-label">信号数量</span>
+                    <span class="stat-value">${sg.count || 0}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">平均延迟</span>
+                    <span class="stat-value">${sg.avg_delay ? sg.avg_delay.toFixed(2) + 's' : 'N/A'}</span>
+                </div>
+            `;
+            
+            // 端到端
+            const e2e = pipeline.end_to_end || {};
+            const e2eClass = e2e.total_delay !== null && e2e.total_delay < 3 ? 'status-ok' : 'status-delayed';
+            document.getElementById('end-to-end').innerHTML = `
+                <div class="stat-item">
+                    <span class="stat-label">总延迟</span>
+                    <span class="stat-value ${e2eClass}">${e2e.total_delay !== null ? e2e.total_delay.toFixed(2) + 's' : 'N/A'}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">状态</span>
+                    <span class="stat-value ${e2e.status === 'ok' ? 'status-ok' : 'status-delayed'}">${e2e.status || 'unknown'}</span>
+                </div>
+            `;
+        }
+        
+        // 初始加载
+        refresh();
+        
+        // 每5秒自动刷新
+        setInterval(refresh, 5000);
+    </script>
+</body>
+</html>
+

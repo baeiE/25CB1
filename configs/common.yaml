@@ -1,0 +1,170 @@
+# ====================================
+# 可转债量化交易系统 - 共享配置文件
+# ====================================
+# 创建时间: 2025-11-09
+# 说明: 所有模块共享的配置项
+
+# 数据库配置（PostgreSQL）
+database:
+  postgresql:
+    host: localhost
+    port: 5432
+    database: trading_db
+    user: postgres
+    password: postgres
+    # 连接池配置
+    pool:
+      min_size: 1
+      max_size: 10
+      timeout: 30
+
+# 日志配置
+logging:
+  level: INFO
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  # 日志文件配置
+  file:
+    enabled: true
+    path: logs
+    max_bytes: 10485760  # 10MB
+    backup_count: 5
+    encoding: utf-8
+
+# 系统级配置
+system:
+  # 时区
+  timezone: Asia/Shanghai
+  # 交易时间
+  trading_hours:
+    start: "09:30"
+    end: "15:00"
+    lunch_start: "11:30"
+    lunch_end: "13:00"
+  # 交易日历
+  calendar:
+    exchange: SSE  # 上海证券交易所
+    
+# Redis配置（可选，用于实时数据缓存）
+redis:
+  enabled: false
+  host: localhost
+  port: 6379
+  db: 0
+  password: null
+  # 连接池
+  pool:
+    max_connections: 10
+    timeout: 30
+
+# API配置
+api:
+  # CORS设置
+  cors:
+    enabled: true
+    origins: "*"
+  # 请求限制
+  rate_limit:
+    enabled: false
+    requests_per_minute: 60
+  # 超时设置
+  timeout:
+    default: 30
+    long_running: 300
+
+# WebSocket配置
+websocket:
+  # 心跳间隔（秒）
+  heartbeat_interval: 30
+  # 重连配置
+  reconnect:
+    max_attempts: 10
+    initial_delay: 1
+    max_delay: 60
+    backoff_factor: 2
+
+# 性能配置
+performance:
+  # 批量处理大小
+  batch_size:
+    default: 100
+    small: 10
+    large: 1000
+  # 并发限制
+  concurrency:
+    max_workers: 4
+    max_threads: 10
+  # 缓存配置
+  cache:
+    enabled: true
+    ttl: 300  # 5分钟
+
+# 数据质量配置
+data_quality:
+  # 数据验证
+  validation:
+    enabled: true
+    strict_mode: false
+  # 异常值处理
+  outlier:
+    enabled: true
+    method: percentile
+    threshold: 99
+
+# 备份配置
+backup:
+  enabled: false
+  path: backups
+  schedule: "0 2 * * *"  # 每天凌晨2点
+  retention_days: 30
+
+# 通知配置（可选）
+notification:
+  enabled: false
+  # 钉钉
+  dingtalk:
+    enabled: false
+    webhook_url: null
+    secret: null
+  # 企业微信
+  wechat:
+    enabled: false
+    webhook_url: null
+  # 邮件
+  email:
+    enabled: false
+    smtp_host: null
+    smtp_port: 587
+    username: null
+    password: null
+    from_addr: null
+    to_addrs: []
+
+# 监控配置
+monitoring:
+  enabled: true
+  # 健康检查间隔
+  health_check_interval: 60
+  # 指标收集
+  metrics:
+    enabled: false
+    port: 9090
+
+# 安全配置
+security:
+  # API密钥验证
+  api_key:
+    enabled: false
+    required_for:
+      - /api/admin/*
+  # JWT认证
+  jwt:
+    enabled: false
+    secret_key: change_me_in_production
+    algorithm: HS256
+    expire_minutes: 60
+  # HTTPS
+  https:
+    enabled: false
+    cert_file: null
+    key_file: null
+

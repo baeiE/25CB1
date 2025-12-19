@@ -1,0 +1,418 @@
+{
+  "symbol": "127070.SZ",
+  "date": "2025-11-03",
+  "strategy": "均线交叉+动量确认",
+  "parameters": {
+    "stop_profit": "2%",
+    "stop_loss": "1%",
+    "min_hold_minutes": 5
+  },
+  "initial_cash": 100000,
+  "final_value": 100890.0,
+  "total_pnl": 890.0,
+  "total_return_pct": 0.89,
+  "trades": [
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 182.634,
+      "quantity": 400,
+      "cost": 73053.59999999999,
+      "reason": "golden_cross"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 180.606,
+      "quantity": 400,
+      "revenue": 72242.4,
+      "pnl": -811.1999999999971,
+      "pnl_pct": -1.1104175564243195,
+      "hold_minutes": 0.0,
+      "reason": "stop_loss"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 181.765,
+      "quantity": 400,
+      "cost": 72706.0,
+      "reason": "golden_cross"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 179.235,
+      "quantity": 400,
+      "revenue": 71694.0,
+      "pnl": -1012.0,
+      "pnl_pct": -1.3919071328363397,
+      "hold_minutes": 0.0,
+      "reason": "stop_loss"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "BUY",
+      "price": 179.991,
+      "quantity": 400,
+      "cost": 71996.40000000001,
+      "reason": "golden_cross"
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "action": "SELL",
+      "price": 178.026,
+      "quantity": 400,
+      "revenue": 71210.40000000001,
+      "pnl": -786.0,
+      "pnl_pct": -1.091721252729305,
+      "hold_minutes": 0.0,
+      "reason": "stop_loss"
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "action": "BUY",
+      "price": 176.25,
+      "quantity": 400,
+      "cost": 70500.0,
+      "reason": "golden_cross"
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "action": "SELL",
+      "price": 184.998,
+      "quantity": 400,
+      "revenue": 73999.2,
+      "pnl": 3499.199999999997,
+      "pnl_pct": 4.963404255319143,
+      "reason": "force_close"
+    }
+  ],
+  "statistics": {
+    "total_trades": 4,
+    "profitable_trades": 1,
+    "win_rate": 0.25
+  },
+  "equity_curve": [
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 0.0,
+      "cash": 100000.0,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 100000.0
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 179.757,
+      "cash": 99188.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 99188.8
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 181.765,
+      "cash": 99188.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 99188.8
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 178.213,
+      "cash": 98176.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 98176.8
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 180.276,
+      "cash": 26180.399999999994,
+      "position": 400,
+      "position_value": 72110.40000000001,
+      "total_value": 98290.8
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 178.772,
+      "cash": 26180.399999999994,
+      "position": 400,
+      "position_value": 71508.8,
+      "total_value": 97689.2
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 177.444,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 173.319,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 171.817,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 10:49:01.756308",
+      "price": 172.378,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 177.365,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 178.833,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 177.612,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 175.378,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 175.419,
+      "cash": 97390.8,
+      "position": 0,
+      "position_value": 0.0,
+      "total_value": 97390.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 177.614,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 71045.6,
+      "total_value": 97936.40000000001
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 178.38,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 71352.0,
+      "total_value": 98242.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 178.197,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 71278.8,
+      "total_value": 98169.6
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 178.575,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 71430.0,
+      "total_value": 98320.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 182.039,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 72815.59999999999,
+      "total_value": 99706.4
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 183.4,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 73360.0,
+      "total_value": 100250.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 184.493,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 73797.2,
+      "total_value": 100688.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 184.099,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 73639.59999999999,
+      "total_value": 100530.4
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 183.653,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 73461.2,
+      "total_value": 100352.0
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 182.142,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 72856.8,
+      "total_value": 99747.6
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 182.445,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 72978.0,
+      "total_value": 99868.8
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 184.117,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 73646.8,
+      "total_value": 100537.6
+    },
+    {
+      "time": "2025-11-03 15:06:07.969535",
+      "price": 184.132,
+      "cash": 26890.800000000003,
+      "position": 400,
+      "position_value": 73652.8,
+      "total_value": 100543.6
+    }
+  ]
+}

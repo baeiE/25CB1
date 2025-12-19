@@ -1,0 +1,33 @@
+{
+  "symbol": "123234.SZ",
+  "trade_date": "2025-11-06",
+  "timestamp": "2025-11-23T11:41:00.114084",
+  "best_weights": {
+    "model_confidence": 0.3982300884955753,
+    "price_momentum": 0.17256637168141595,
+    "volume": 0.19911504424778761,
+    "order_flow": 0.10619469026548674,
+    "surge_factors": 0.10619469026548674,
+    "sentiment": 0.01769911504424779
+  },
+  "best_score": 0.3346369507232837,
+  "initial_weights": {
+    "model_confidence": 0.5,
+    "price_momentum": 0.15,
+    "volume": 0.15,
+    "order_flow": 0.12,
+    "surge_factors": 0.06,
+    "sentiment": 0.02
+  },
+  "initial_score": 0.267709560578627,
+  "improvement": 0.06692739014465675,
+  "iterations": 1,
+  "metrics": {
+    "max_gain": 0.13716073637488174,
+    "return_pct": -0.05496887418258732,
+    "volatility": 0.03373668157189285,
+    "volume_ratio": 2438.0,
+    "price_changes": 2150,
+    "data_points": 2438
+  }
+}

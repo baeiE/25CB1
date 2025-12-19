@@ -1,0 +1,9 @@
+{
+  "level": 4,
+  "optimized_at": "2025-12-11T15:27:43.190306",
+  "composite_params": {
+    "min_buy_intervals": 1,
+    "min_buy_total_score": 50
+  },
+  "score": 26.710727626885106
+}

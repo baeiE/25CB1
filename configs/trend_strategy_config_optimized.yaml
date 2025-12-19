@@ -1,0 +1,150 @@
+# 层级趋势策略 - 优化后配置
+# 优化时间: 2025-11-29
+# 版本: 2.0
+
+# =============================================
+# 趋势因子参数配置 - 7个时间区间
+# =============================================
+trend_factors:
+  # 微观层 (40秒、90秒)
+  Trend_40s:
+    period_seconds: 40
+    surge_threshold: 0.003      # 0.3%
+    hold_tolerance: 0.001       # 0.1%
+    stop_loss: 0.002            # 0.2%
+    layer: micro
+    weight: 0.10
+    enabled: true
+    
+  Trend_90s:
+    period_seconds: 90
+    surge_threshold: 0.004      # 0.4%
+    hold_tolerance: 0.0015      # 0.15%
+    stop_loss: 0.0025           # 0.25%
+    layer: micro
+    weight: 0.10
+    enabled: true
+    
+  # 中观层 (1分钟、5分钟、15分钟)
+  Trend_1m:
+    period_seconds: 60
+    surge_threshold: 0.005      # 0.5%
+    hold_tolerance: 0.002       # 0.2%
+    stop_loss: 0.003            # 0.3%
+    layer: meso
+    weight: 0.15
+    enabled: true
+    
+  Trend_5m:
+    period_seconds: 300
+    surge_threshold: 0.010      # 1.0%
+    hold_tolerance: 0.005       # 0.5%
+    stop_loss: 0.008            # 0.8%
+    layer: meso
+    weight: 0.20
+    enabled: true
+    
+  Trend_15m:
+    period_seconds: 900
+    surge_threshold: 0.020      # 2.0%
+    hold_tolerance: 0.010       # 1.0%
+    stop_loss: 0.015            # 1.5%
+    layer: meso
+    weight: 0.15
+    enabled: true
+    
+  # 宏观层 (30分钟、1小时)
+  Trend_30m:
+    period_seconds: 1800
+    surge_threshold: 0.030      # 3.0%
+    hold_tolerance: 0.015       # 1.5%
+    stop_loss: 0.020            # 2.0%
+    layer: macro
+    weight: 0.15
+    enabled: true
+    
+  Trend_1h:
+    period_seconds: 3600
+    surge_threshold: 0.040      # 4.0%
+    hold_tolerance: 0.020       # 2.0%
+    stop_loss: 0.030            # 3.0%
+    layer: macro
+    weight: 0.15
+    enabled: true
+
+# =============================================
+# 层级联动策略参数 (优化后)
+# =============================================
+hierarchical_strategy:
+  # 层级权重 (优化推荐值)
+  layer_weights:
+    micro: 0.200               # 微观层权重
+    meso: 0.500                # 中观层权重
+    macro: 0.300               # 宏观层权重
+  
+  # 买入信号条件
+  buy_signal:
+    strong_buy:
+      micro_min_active: 2
+      meso_min_active: 2
+      macro_direction: "UP"
+      min_score: 0.80
+    normal_buy:
+      meso_min_active: 2
+      macro_not_down: true
+      min_score: 0.60          # 优化值
+      
+  # 持有信号条件
+  hold_signal:
+    meso_max_pullback: 0.005
+    macro_direction_up: true
+    min_score: 0.30
+    
+  # 卖出信号条件
+  sell_signal:
+    stop_loss:
+      micro_pullback: 0.003
+      meso_pullback: 0.010
+      macro_pullback: 0.020
+    trend_weak:
+      max_score: 0.30          # 优化值
+      micro_active: 0
+    direction_reverse:
+      macro_direction: "DOWN"
+      
+  # 风控参数
+  risk_control:
+    max_daily_trades: 15
+    max_position_pct: 0.30
+    min_hold_seconds: 30
+    max_hold_minutes: 60
+    daily_loss_limit: 0.03
+    
+  # 可转债特化
+  convertible_bond:
+    enabled: true
+    high_volatility_boost: 1.2
+    t0_quick_stop: true
+    bond_floor_check: true
+
+# =============================================
+# 回测配置
+# =============================================
+backtest:
+  initial_capital: 100000
+  commission_rate: 0.0003
+  slippage: 0.0001
+  
+  targets:
+    min_win_rate: 0.60
+    min_profit_ratio: 1.5
+    max_drawdown: 0.05
+    min_sharpe: 1.5
+
+# =============================================
+# 日志配置
+# =============================================
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/hierarchical_trend_strategy.log"

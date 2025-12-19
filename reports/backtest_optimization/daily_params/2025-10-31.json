@@ -1,0 +1,113 @@
+{
+  "date": "2025-10-31",
+  "thresholds": {
+    "watch_to_alert": {
+      "T1": {
+        "gain_pct": 0.6612499999999999,
+        "volume_ratio": 1.4449999999999998
+      },
+      "T2": {
+        "gain_pct": 0.5780000000000001,
+        "volume_ratio": 1.3005
+      },
+      "T3": {
+        "gain_pct": 0.9774999999999999,
+        "volume_ratio": 1.4662499999999998
+      },
+      "T4": {
+        "gain_pct": 0.867,
+        "volume_ratio": 1.7192500000000002
+      },
+      "T5": {
+        "gain_pct": 1.46625,
+        "volume_ratio": 0.867
+      },
+      "T6": {
+        "gain_pct": 0.7224999999999999,
+        "volume_ratio": 1.1729999999999998
+      }
+    },
+    "alert_to_pump": {
+      "T1": {
+        "gain_pct": 1.3224999999999998,
+        "volume_ratio": 2.9325,
+        "acceleration": 0.575
+      },
+      "T2": {
+        "gain_pct": 1.4662499999999998,
+        "volume_ratio": 2.44375,
+        "big_order_inflow": 0.0
+      },
+      "T3": {
+        "gain_pct": 1.4449999999999998,
+        "volume_ratio": 1.4449999999999998,
+        "breakout": 0.9774999999999999
+      },
+      "T4": {
+        "gain_pct": 2.44375,
+        "volume_ratio": 1.7595000000000003
+      },
+      "T5": {
+        "gain_pct": 2.1675,
+        "volume_ratio": 1.46625
+      },
+      "T6": {
+        "gain_pct": 2.6449999999999996,
+        "volume_ratio": 1.27075
+      }
+    },
+    "hold_to_slow": {
+      "T1": {
+        "volume_drop": 0.391,
+        "acceleration": 0.575
+      },
+      "T2": {
+        "volume_drop": 0.6612499999999999,
+        "price_drop": 0.39675
+      },
+      "T3": {
+        "gain_speed_drop": 0.9774999999999999,
+        "big_order_outflow": 1.3224999999999998
+      },
+      "T4": {
+        "stagnation_sec": 39.675
+      },
+      "T5": {
+        "price_from_peak": -0.36124999999999996
+      },
+      "T6": {
+        "gain_speed_negative": 0.9774999999999999
+      }
+    },
+    "slow_to_sell": {
+      "T1": {
+        "price_drop": 0.48875,
+        "volume_crash": 0.7224999999999999
+      },
+      "T2": {
+        "price_drop": 0.782,
+        "rsi_drop": 0.7224999999999999
+      },
+      "T3": {
+        "price_above_buy": 1.3224999999999998
+      },
+      "T4": {
+        "trend_negative": 0.7224999999999999,
+        "below_ma": 0.7224999999999999
+      },
+      "T5": {
+        "price_from_peak": -2.1675
+      },
+      "T6": {
+        "momentum_negative": 0.9774999999999999
+      }
+    }
+  },
+  "metrics": {
+    "score": 0.1754843683886285,
+    "total_trades": 3,
+    "total_return": 0.12658521401390316,
+    "win_rate": 0.5
+  },
+  "saved_at": "2025-12-09T17:26:18.391995"
+}

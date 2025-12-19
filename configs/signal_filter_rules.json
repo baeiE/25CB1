@@ -1,0 +1,24 @@
+{
+  "filter_rules": {
+    "min_composite_score": 70,
+    "min_weighted_score": 90,
+    "min_prob_surge": 0.6,
+    "preferred_period": "afternoon",
+    "period_weights": {
+      "morning": 1.0,
+      "midday": 1.2,
+      "afternoon": 1.5
+    }
+  },
+  "scoring_formula": {
+    "composite_score_weight": 0.8,
+    "prob_surge_weight": 0.1,
+    "signal_strength_weight": 0.1
+  },
+  "trading_rules": {
+    "max_positions": 3,
+    "position_size_pct": 30,
+    "stop_loss_pct": -2,
+    "take_profit_pct": 5
+  }
+}

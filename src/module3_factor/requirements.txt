@@ -1,0 +1,10 @@
+Flask==2.3.0
+psycopg2-binary==2.9.6
+pandas==2.0.0
+numpy==1.24.0
+PyYAML==6.0
+
+# Used by app.py integration endpoints and test_api.py
+requests==2.31.0
+
+

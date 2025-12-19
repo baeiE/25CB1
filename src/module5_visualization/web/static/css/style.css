@@ -1,0 +1,582 @@
+/* Module 4 样式文件 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    overflow: hidden;
+}
+
+/* 顶部控制栏 */
+.top-control-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 15px;
+    background: #2a2a2a;
+    border-bottom: 1px solid #3a3a3a;
+    height: 60px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-group label {
+    font-size: 14px;
+    color: #b0b0b0;
+    margin: 0;
+}
+
+/* 状态指示器 */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.status-dot.online { background: #4caf50; }
+.status-dot.offline { background: #9e9e9e; }
+
+/* 主内容区布局 */
+.main-content {
+    display: flex;
+    height: calc(100vh - 60px);
+}
+
+/* 左侧因子面板 */
+.left-panel {
+    width: 200px;
+    background: #242424;
+    border-right: 1px solid #3a3a3a;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s;
+}
+
+.left-panel.collapsed {
+    width: 0;
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.panel-header h6 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.btn-collapse {
+    background: none;
+    border: none;
+    color: #b0b0b0;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.factor-categories {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.factor-category {
+    margin-bottom: 15px;
+}
+
+.category-header {
+    font-size: 13px;
+    font-weight: bold;
+    color: #00bcd4;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.factor-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 12px;
+}
+
+.factor-item input {
+    margin-right: 6px;
+}
+
+.panel-footer {
+    padding: 10px;
+    border-top: 1px solid #3a3a3a;
+}
+
+/* 中间图表区 */
+.center-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #1a1a1a;
+}
+
+.chart-container {
+    flex: 1;
+    position: relative;
+}
+
+.sub-charts {
+    display: flex;
+    flex-direction: column;
+}
+
+.sub-chart {
+    height: 120px;
+    border-top: 1px solid #3a3a3a;
+}
+
+/* 右侧面板 */
+.right-panel {
+    width: 280px;
+    background: #242424;
+    border-left: 1px solid #3a3a3a;
+    display: flex;
+    flex-direction: column;
+}
+
+/* L2逐笔成交流 */
+.l2-trade-flow {
+    height: 250px;
+    border-bottom: 1px solid #3a3a3a;
+    display: flex;
+    flex-direction: column;
+}
+
+.l2-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.l2-title {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.l2-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: #b0b0b0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-icon:hover {
+    color: #fff;
+}
+
+.l2-table-header {
+    display: grid;
+    grid-template-columns: 50px 40px 1fr 55px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: #808080;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.l2-trades-list {
+    flex: 1;
+    overflow: hidden;
+}
+
+.l2-trade-item {
+    display: grid;
+    grid-template-columns: 50px 40px 1fr 55px;
+    align-items: center;
+    height: 22px;
+    font-size: 11px;
+    padding: 2px 10px;
+    margin-bottom: 1px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.l2-trade-item.buy-side {
+    background: linear-gradient(to right, rgba(239, 83, 80, 0.1) 0%, transparent 100%);
+}
+
+.l2-trade-item.sell-side {
+    background: linear-gradient(to right, rgba(38, 166, 154, 0.1) 0%, transparent 100%);
+}
+
+.trade-bar {
+    position: relative;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.trade-arrow {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.trade-arrow.buy { color: #ef5350; }
+.trade-arrow.sell { color: #26a69a; }
+
+.bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.2s;
+}
+
+.buy-bar .bar-fill { background: #ef5350; }
+.sell-bar .bar-fill { background: #26a69a; }
+
+.l2-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: bold;
+    border-top: 1px solid #3a3a3a;
+    background: #2a2a2a;
+}
+
+.stat-buy { color: #ef5350; }
+.stat-sell { color: #26a69a; }
+.stat-ratio { color: #b0b0b0; }
+
+/* 订单簿切换 */
+.orderbook-switch {
+    display: flex;
+    padding: 8px 10px;
+    gap: 5px;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.switch-btn {
+    flex: 1;
+    padding: 6px;
+    background: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    color: #b0b0b0;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.switch-btn.active {
+    background: #00bcd4;
+    color: #fff;
+    border-color: #00bcd4;
+}
+
+/* 订单簿显示 */
+.orderbook-display {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.orderbook-row {
+    display: grid;
+    grid-template-columns: 60px 50px 1fr;
+    align-items: center;
+    padding: 3px 0;
+    font-size: 12px;
+}
+
+.orderbook-row.current-price {
+    padding: 8px 0;
+    margin: 5px 0;
+    font-weight: bold;
+    border-top: 1px solid #3a3a3a;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.price-label {
+    font-size: 13px;
+}
+
+.price-value {
+    font-size: 15px;
+}
+
+.price-change {
+    font-size: 12px;
+}
+
+.price-change.up { color: #ef5350; }
+.price-change.down { color: #26a69a; }
+
+.order-bar {
+    height: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.order-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+}
+
+.order-bar-fill.bid { background: rgba(239, 83, 80, 0.5); }
+.order-bar-fill.ask { background: rgba(38, 166, 154, 0.5); }
+
+/* 自定义Tooltip */
+.custom-tooltip {
+    position: absolute;
+    background: rgba(42, 42, 42, 0.95);
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    padding: 12px;
+    min-width: 250px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.tooltip-time {
+    font-size: 13px;
+    color: #00bcd4;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #3a3a3a;
+    padding-bottom: 4px;
+}
+
+.tooltip-kline {
+    margin-bottom: 8px;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+
+.tooltip-label {
+    color: #808080;
+}
+
+.tooltip-value {
+    color: #e0e0e0;
+    font-weight: bold;
+}
+
+.tooltip-factors {
+    border-top: 1px solid #3a3a3a;
+    padding-top: 8px;
+}
+
+.empty-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #606060;
+    font-size: 13px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+}
+
+/* ============================================
+   订单簿样式（新增）
+   参考同花顺/通达信盘口显示
+   ============================================ */
+
+.orderbook-header {
+    display: grid;
+    grid-template-columns: 45px 70px 60px;
+    gap: 5px;
+    padding: 8px 10px;
+    background: #2a2a2a;
+    border-bottom: 1px solid #3a3a3a;
+    font-size: 11px;
+    font-weight: bold;
+    color: #808080;
+    text-align: center;
+}
+
+.orderbook-row {
+    display: grid;
+    grid-template-columns: 45px 70px 60px;
+    gap: 5px;
+    align-items: center;
+    padding: 4px 10px;
+    font-size: 12px;
+    position: relative;
+    transition: background 0.2s;
+}
+
+.orderbook-row:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* 档位标签 */
+.ob-level {
+    font-size: 11px;
+    color: #808080;
+    text-align: left;
+}
+
+/* 价格 */
+.ob-price {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.ask-row .ob-price {
+    color: #26a69a;  /* 卖盘-绿色 */
+}
+
+.bid-row .ob-price {
+    color: #ef5350;  /* 买盘-红色 */
+}
+
+/* 挂单量 */
+.ob-volume {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+    text-align: right;
+    color: #b0b0b0;
+}
+
+/* 进度条背景 */
+.ob-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    opacity: 0.15;
+    transition: width 0.3s;
+    z-index: -1;
+}
+
+.ask-bar {
+    background: #26a69a;  /* 卖盘进度条 */
+}
+
+.bid-bar {
+    background: #ef5350;  /* 买盘进度条 */
+}
+
+/* 最新价中间栏 */
+.orderbook-mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 10px;
+    margin: 8px 0;
+    background: #2a2a2a;
+    border-top: 2px solid #00bcd4;
+    border-bottom: 2px solid #00bcd4;
+}
+
+.mid-price {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00bcd4;
+    line-height: 1.2;
+}
+
+.mid-label {
+    font-size: 11px;
+    color: #808080;
+    margin-top: 4px;
+}
+
+/* 订单簿统计信息 */
+.orderbook-stats {
+    padding: 12px 10px;
+    border-top: 1px solid #3a3a3a;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ob-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.ob-stat-label {
+    color: #808080;
+}
+
+.ob-stat-value {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-weight: bold;
+    color: #e0e0e0;
+}
+
+.bid-color {
+    color: #ef5350 !important;  /* 买盘红色 */
+}
+
+.ask-color {
+    color: #26a69a !important;  /* 卖盘绿色 */
+}
+

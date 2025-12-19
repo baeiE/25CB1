@@ -1,0 +1,33 @@
+{
+  "symbol": "127019.SZ",
+  "trade_date": "2025-11-11",
+  "timestamp": "2025-11-23T11:41:00.053446",
+  "best_weights": {
+    "model_confidence": 0.3982300884955753,
+    "price_momentum": 0.17256637168141595,
+    "volume": 0.19911504424778761,
+    "order_flow": 0.10619469026548674,
+    "surge_factors": 0.10619469026548674,
+    "sentiment": 0.01769911504424779
+  },
+  "best_score": 0.38050771469179256,
+  "initial_weights": {
+    "model_confidence": 0.5,
+    "price_momentum": 0.15,
+    "volume": 0.15,
+    "order_flow": 0.12,
+    "surge_factors": 0.06,
+    "sentiment": 0.02
+  },
+  "initial_score": 0.3044061717534341,
+  "improvement": 0.07610154293835852,
+  "iterations": 1,
+  "metrics": {
+    "max_gain": 0.19360993059589696,
+    "return_pct": 0.09592201649651033,
+    "volatility": 0.05571286249551935,
+    "volume_ratio": 4487.0,
+    "price_changes": 4110,
+    "data_points": 4487
+  }
+}

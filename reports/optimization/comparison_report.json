@@ -1,0 +1,33 @@
+{
+  "test_date": "2025-12-10",
+  "results": [
+    {
+      "label": "2025-12-09 params",
+      "metrics": {
+        "total_return": -0.03680747457699734,
+        "trade_count": 12.0,
+        "win_rate": 0.4166666666666667,
+        "score": 3.4525858756335994
+      }
+    },
+    {
+      "label": "Full params",
+      "metrics": {
+        "total_return": -0.038147657482753436,
+        "trade_count": 14.0,
+        "win_rate": 0.5,
+        "score": 4.785234251724656
+      }
+    },
+    {
+      "label": "Default params",
+      "metrics": {
+        "total_return": -0.020885011332492324,
+        "trade_count": 12.0,
+        "win_rate": 0.3333333333333333,
+        "score": 3.378165533417433
+      }
+    }
+  ],
+  "best": "Full params"
+}

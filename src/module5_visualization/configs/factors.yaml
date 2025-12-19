@@ -1,0 +1,398 @@
+# 因子配置文件（重构版）
+# Module 8 的18个核心因子
+#
+# 重构说明：
+# - 所有因子输出滚动Z-score，值域约[-3, +3]
+# - normalize_method: none（因子本身已标准化）
+# - 阈值基于标准差倍数
+
+factors:
+  # 价格动能（3个）
+  - name: InstantReturn
+    display_name: 瞬时收益率
+    group: price_momentum
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#ff6b6b'
+    description: 对数收益率的滚动Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: Acceleration
+    display_name: 加速度
+    group: price_momentum
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.0
+    color: '#ff8787'
+    description: 收益率二阶导数的滚动Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: PriceBreakout
+    display_name: 价格突破
+    group: price_momentum
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#ffa8a8'
+    description: 相对滚动高点位置的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  # 量能特征（3个）
+  - name: BigOrderInflow
+    display_name: 大单流入
+    group: volume
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#4dabf7'
+    description: 大单占比logit变换的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: VolumeConcentration
+    display_name: 成交量集中度
+    group: volume
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#74c0fc'
+    description: 成交量变异系数的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: VPDivergence
+    display_name: 量价背离
+    group: volume
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#339af0'
+    description: 量价相关性反转后的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  # 订单流（3个）
+  - name: OrderEatingSpeed
+    display_name: 吃单速度
+    group: order_flow
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#51cf66'
+    description: 成交频率的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: OrderWallStability
+    display_name: 订单墙稳定性
+    group: order_flow
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.0
+    color: '#69db7c'
+    description: 价格稳定性的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: BigOrderRatio
+    display_name: 大单比例
+    group: order_flow
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#40c057'
+    description: 大单占比logit变换的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  # 拉升专用（3个）
+  - name: PulseIntensity
+    display_name: 脉冲强度
+    group: surge_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#ffd43b'
+    description: 大单脉冲强度的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: VolumeImpulse
+    display_name: 量能冲击
+    group: surge_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 2.0
+    color: '#ffec8c'
+    description: 量能倍数的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: ExhaustionCounter
+    display_name: 衰竭程度
+    group: surge_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#ffc947'
+    description: 量价衰竭程度的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  # 市场情绪（2个）
+  - name: FollowStrength
+    display_name: 跟随强度
+    group: sentiment
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#845ef7'
+    description: 量价同向程度的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: ChaseRisk
+    display_name: 追涨风险
+    group: sentiment
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#9775fa'
+    description: 追涨风险程度的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  # 技术指标（4个）
+  - name: VWAP
+    display_name: VWAP偏离度
+    group: technical
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#ff922b'
+    description: 价格相对VWAP偏离的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: BigOrderWithdraw
+    display_name: 大单撤单
+    group: technical
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#ffab47'
+    description: 成交量萎缩程度的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: RSI14
+    display_name: RSI相对强弱
+    group: technical
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 2.0
+    color: '#ffa94d'
+    description: RSI线性变换到[-3,+3]
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: Momentum
+    display_name: 动量
+    group: technical
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#ffb84d'
+    description: 累计收益率的Z-score
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  # 区间趋势因子（9个新增）
+  - name: Trend_40s
+    display_name: 40秒趋势
+    group: trend_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.0
+    color: '#e64980'
+    description: 40秒周期趋势强度
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: Trend_90s
+    display_name: 90秒趋势
+    group: trend_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.0
+    color: '#d6336c'
+    description: 90秒周期趋势强度
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: Trend_1m
+    display_name: 1分钟趋势
+    group: trend_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.0
+    color: '#c2255c'
+    description: 1分钟周期趋势强度
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: Trend_5m
+    display_name: 5分钟趋势
+    group: trend_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.0
+    color: '#a61e4d'
+    description: 5分钟周期趋势强度（核心确认）
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: Trend_15m
+    display_name: 15分钟趋势
+    group: trend_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.0
+    color: '#862e9c'
+    description: 15分钟周期趋势强度
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: Trend_30m
+    display_name: 30分钟趋势
+    group: trend_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#5f3dc4'
+    description: 30分钟周期趋势强度（大方向）
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: Trend_1h
+    display_name: 1小时趋势
+    group: trend_factors
+    unit: 'σ'
+    range: [-3, 3]
+    default_threshold: 1.5
+    color: '#364fc7'
+    description: 1小时周期趋势强度（超长周期）
+    format: decimal
+    precision: 2
+    normalize_method: none
+    
+  - name: HierarchicalTrend
+    display_name: 层级联动
+    group: trend_factors
+    unit: ''
+    range: [0, 1]
+    default_threshold: 0.7
+    color: '#1864ab'
+    description: 多层级趋势联动得分（0-1）
+    format: decimal
+    precision: 3
+    normalize_method: none
+    
+  - name: Pullback_1m
+    display_name: 1分钟回落
+    group: trend_factors
+    unit: '%'
+    range: [0, 5]
+    default_threshold: 0.5
+    color: '#0b7285'
+    description: 1分钟周期回落幅度
+    format: percent
+    precision: 2
+    normalize_method: none
+
+# 因子分组
+groups:
+  price_momentum:
+    name: 价格动能
+    color: '#ff6b6b'
+    description: 价格变化相关因子
+    
+  volume:
+    name: 量能特征
+    color: '#4dabf7'
+    description: 成交量相关因子
+    
+  order_flow:
+    name: 订单流
+    color: '#51cf66'
+    description: 订单流动性因子
+    
+  surge_factors:
+    name: 拉升专用
+    color: '#ffd43b'
+    description: 拉升预测专用因子
+    
+  sentiment:
+    name: 市场情绪
+    color: '#845ef7'
+    description: 市场情绪因子
+    
+  technical:
+    name: 技术指标
+    color: '#ff922b'
+    description: 传统技术指标
+    
+  trend_factors:
+    name: 区间趋势
+    color: '#e64980'
+    description: 多时间周期趋势追踪因子
+
+# 默认信号规则（基于Z-score阈值）
+default_rules:
+  buy_conditions:
+    - factor: InstantReturn
+      operator: '>'
+      threshold: 1.5
+      
+    - factor: BigOrderInflow
+      operator: '>'
+      threshold: 1.5
+      
+  sell_conditions:
+    - factor: InstantReturn
+      operator: '<'
+      threshold: -1.0
+      
+    - factor: ExhaustionCounter
+      operator: '>'
+      threshold: 1.5
+      
+  combine_logic: AND

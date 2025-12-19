@@ -1,0 +1,23 @@
+{
+  "factor_weights": {
+    "prob_surge": 0.1,
+    "signal_strength": 0.1,
+    "composite_score": 0.8
+  },
+  "trading_rules": {
+    "min_score": 90,
+    "preferred_period": "afternoon",
+    "max_positions": 3,
+    "position_size_pct": 30,
+    "stop_loss_pct": -2,
+    "take_profit_pct": 5
+  },
+  "performance": {
+    "trades": 37,
+    "avg_gain": 4.012866127137053,
+    "capture_rate": 0.6791160889738161,
+    "win_rate": 100.0,
+    "score": 78.14696533842897
+  },
+  "generated_at": "2025-11-27T16:24:29.655498"
+}

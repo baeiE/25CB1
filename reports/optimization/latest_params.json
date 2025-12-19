@@ -1,0 +1,36 @@
+{
+  "type": "full",
+  "optimized_at": "2025-12-11T08:30:32.623009",
+  "grid_tested": 72,
+  "best_score": 4.0212900882667295,
+  "params": {
+    "min_buy_score": 40,
+    "min_buy_intervals": 1,
+    "buy_gain_threshold": 0.001,
+    "buy_volume_ratio": 1.5,
+    "min_sell_score": 50.0,
+    "min_sell_intervals": 2,
+    "sell_drop_threshold": 0.002,
+    "stop_loss_pct": 0.02,
+    "trailing_stop_pct": 0.015,
+    "take_profit_pct": 0.05,
+    "interval_weights": {
+      "T1": 0.08,
+      "T2": 0.1,
+      "T3": 0.12,
+      "T4": 0.12,
+      "T5": 0.12,
+      "T6": 0.12,
+      "T7": 0.1,
+      "T8": 0.1,
+      "T9": 0.08,
+      "T10": 0.06
+    }
+  },
+  "metrics": {
+    "avg_return": -0.03542812475835835,
+    "total_trades": 156,
+    "win_rate": 0.3782051282051282,
+    "score": 4.0212900882667295
+  }
+}

@@ -1,0 +1,101 @@
+# Module 3: 因子计算引擎配置文件
+
+# 数据库配置
+database:
+  host: "localhost"
+  port: 5432
+  database: "trading_db"   # 与Module5保持一致
+  user: "postgres"
+  password: "postgres"
+
+# 因子配置
+factors:
+  # 价格类因子
+  price:
+    - MA5
+    - MA10
+    - MA20
+    - PriceBreakout      # 突破强度
+    - InstantReturn      # 瞬时涨幅
+    - Acceleration       # 加速度
+  
+  # 量能类因子
+  volume:
+    - VPR                # 量价比（核心）
+    - VolumeRatio        # 量比
+    - BigOrderInflow     # 大单流入率
+    - VolumeConcentration # 量能聚集度
+    - VPDivergence       # 量价背离度
+  
+  # 技术类因子
+  technical:
+    - RSI14              # 相对强弱指标
+    - MACD               # 指数平滑移动平均
+    - BB20               # 布林带
+    - KDJ                # 随机指标
+  
+  # 订单流因子（需要L2/L10数据）
+  orderflow:
+    - OrderEatingSpeed   # 吃单速度
+    - OrderWallStability # 挂单墙稳定性
+    - BigOrderWithdraw   # 大单撤离率
+  
+  # 复合因子
+  composite:
+    - Momentum           # 动量
+    - BidAskRatio        # 买卖比
+    - MoneyFlow          # 资金流向
+    - FollowStrength     # 跟风盘强度
+    - ChaseRisk          # 追涨风险值
+
+# VPR因子专项配置
+vpr_config:
+  time_window: 30          # 时间窗口（秒）
+  min_volume: 100          # 最小成交量阈值
+  min_price_change: 0.001  # 最小价格变动（避免除0）
+  quantile_clip: 0.99      # 异常值截断分位数
+  big_order_threshold: 500000  # 大单阈值（元）
+
+# 计算配置
+calculation:
+  batch_size: 100          # 批量计算标的数
+  time_window: "30S"       # 重采样时间窗口
+  parallel: true           # 是否并行计算
+  workers: 4               # 并行工作进程数
+  cache_enabled: true      # 是否启用结果缓存
+  
+# 数据查询配置
+data_query:
+  max_days: 30             # 最大查询天数
+  default_days: 1          # 默认查询天数
+  chunk_size: 10000        # 分块读取大小
+
+# Web服务配置
+web:
+  host: "0.0.0.0"
+  port: 8003
+  debug: true
+  auto_reload: true
+
+# 标的查询配置（仅从共用DB读取）
+symbols:
+  source_table: "market_data"           # 共用库视图/表名
+  symbol_col: "level2_symbol"
+  date_col: "level1_date"
+  time_col: "push_time"
+  type_col: "level3_type"
+  l1_type_value: "L1"
+  module2_fallback_enabled: true
+  # 可选：独立行情源数据库（不填则复用上面的 database 连接）
+  market_source:
+    host: "localhost"
+    port: 5432
+    database: "trading_db"
+    user: "postgres"
+    password: "postgres"
+
+integrations:
+  module2_base_url: "http://127.0.0.1:8002"
+  module5_base_url: "http://127.0.0.1:8005"
+
+

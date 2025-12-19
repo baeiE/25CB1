@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统控制台 - 一键启动</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .console-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .console-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            margin-top: 50px;
+        }
+        .console-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .console-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .main-button {
+            width: 100%;
+            height: 80px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+        }
+        .main-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.6);
+        }
+        .main-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .status-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        .status-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .status-success {
+            background: #d1f2eb;
+            color: #0a4f3a;
+        }
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .log-section {
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+        }
+        .log-success {
+            color: #4ec9b0;
+        }
+        .log-error {
+            color: #f48771;
+        }
+        .log-warn {
+            color: #dcdcaa;
+        }
+        .log-info {
+            color: #9cdcfe;
+        }
+        .progress-container {
+            margin-top: 20px;
+            display: none;
+        }
+        .quick-links {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .quick-link {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .quick-link:hover {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="console-container">
+        <div class="console-card">
+            <h1 class="console-title">
+                <i class="fas fa-rocket"></i> 系统控制台
+            </h1>
+            <p class="console-subtitle">一键启动 Module8 + Module6 完整系统</p>
+
+            <!-- 主按钮 -->
+            <button id="oneClickBtn" class="main-button" onclick="oneClickStart()">
+                <i class="fas fa-play-circle"></i> 一键启动系统
+            </button>
+
+            <!-- 进度条 -->
+            <div id="progressContainer" class="progress-container">
+                <div class="progress" style="height: 30px;">
+                    <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" 
+                         role="progressbar" style="width: 0%">0%</div>
+                </div>
+                <div id="progressText" class="text-center mt-2 text-muted">准备中...</div>
+            </div>
+
+            <!-- 系统状态 -->
+            <div class="status-section">
+                <h5 class="mb-3"><i class="fas fa-chart-line"></i> 系统状态</h5>
+                
+                <div class="status-item">
+                    <span class="status-label">数据库</span>
+                    <span id="dbStatus" class="status-badge status-info">检查中...</span>
+                </div>
+                
+                <div class="status-item">
+                    <span class="status-label">模型文件</span>
+                    <span id="modelStatus" class="status-badge status-info">检查中...</span>
+                </div>
+                
+                <div class="status-item">
+                    <span class="status-label">得分引擎</span>
+                    <span id="scoreEngineStatus" class="status-badge status-info">检查中...</span>
+                </div>
+                
+                <div class="status-item">
+                    <span class="status-label">信号数据</span>
+                    <span id="signalStatus" class="status-badge status-info">检查中...</span>
+                </div>
+                
+                <div class="status-item">
+                    <span class="status-label">Module6</span>
+                    <span id="module6Status" class="status-badge status-info">检查中...</span>
+                </div>
+            </div>
+
+            <!-- 操作日志 -->
+            <div class="log-section" id="logSection">
+                <div class="log-entry log-info">🚀 系统控制台已就绪</div>
+                <div class="log-entry log-info">💡 点击上方按钮开始一键启动</div>
+            </div>
+
+            <!-- 快捷链接 -->
+            <div class="quick-links" id="quickLinks" style="display: none;">
+                <a href="http://localhost:8006" class="quick-link" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> 打开Module6
+                </a>
+                <a href="/signal-ranking" class="quick-link">
+                    <i class="fas fa-chart-bar"></i> 信号排名
+                </a>
+                <a href="/" class="quick-link">
+                    <i class="fas fa-home"></i> 返回主页
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/console.js"></script>
+</body>
+</html>
+

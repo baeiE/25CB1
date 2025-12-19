@@ -1,0 +1,171 @@
+# Module 5: K线图可视化交互模块配置文件
+
+# 数据库配置
+database:
+  host: "localhost"
+  port: 5432
+  database: "trading_db"
+  user: "postgres"
+  password: "postgres"
+
+# 缓存配置
+cache:
+  enabled: false
+  host: "localhost"
+  port: 6379
+  db: 0
+  password: ""
+  ttl_seconds: 120
+
+# 模块集成配置
+integrations:
+  # 模块2.5（流式因子计算）配置
+  module25:
+    enabled: true  # 是否启用模块2.5集成
+    url: "http://127.0.0.1:8025"  # 模块2.5的URL
+    timeout: 5  # API请求超时时间（秒）
+    auto_calculate: true  # 因子数据不可用时是否自动触发计算
+  
+  # 模块3（因子计算引擎）配置
+  module3:
+    enabled: true  # 是否启用模块3集成
+    url: "http://127.0.0.1:8003"  # 模块3的URL
+    timeout: 30  # API请求超时时间（秒），计算因子需要更长时间
+    use_module3_factors: true  # 是否优先使用模块3的因子列表
+    auto_calculate: true  # 因子数据不可用时是否自动触发计算
+
+# K线配置
+kline:
+  supported_intervals:
+    - "1m"    # 1分钟
+    - "5m"    # 5分钟
+    - "15m"   # 15分钟
+    - "30m"   # 30分钟
+    - "1h"    # 1小时
+    - "1d"    # 日K
+  
+  default_interval: "1m"
+  max_data_points: 5000  # 单次最多返回K线数量
+  
+# L2成交流配置
+l2_config:
+  display_count: 6          # 固定显示条数
+  big_order_threshold: 500  # 大单阈值（股）
+  max_buffer: 100           # 最大缓存条数
+  
+# L1/L10订单簿配置
+orderbook_config:
+  default_level: "L1"       # 默认档位
+  refresh_rate: 50          # 刷新率（Hz）
+  
+# 因子配置
+factors:
+  # 可叠加在主图的因子
+  main_chart_factors:
+    - MA5
+    - MA10
+    - MA20
+  
+  # 需要独立副图的因子
+  sub_chart_factors:
+    RSI14:
+      chart_height: 100
+      y_range: [0, 100]
+      color: "#9c27b0"
+    
+    VPR:
+      chart_height: 120
+      color: "#ff9800"
+    
+    MACD:
+      chart_height: 100
+      color: "#2196f3"
+  
+  # 仅在Tooltip显示的因子
+  tooltip_only_factors:
+    - BigOrderInflow
+    - VolumeConcentration
+    - BidAskRatio
+    - MoneyFlow
+
+# 图表配置
+chart:
+  theme: "dark"  # dark / light
+  colors:
+    dark:
+      background: "#1a1a1a"
+      text: "#e0e0e0"
+      grid: "#2a2a2a"
+      candle_up: "#ef5350"      # 涨（红）
+      candle_down: "#26a69a"    # 跌（绿）
+      volume_up: "#ef535080"
+      volume_down: "#26a69a80"
+      ma5: "#ffeb3b"
+      ma10: "#00bcd4"
+      ma20: "#ff4081"
+    
+    light:
+      background: "#ffffff"
+      text: "#424242"
+      grid: "#e0e0e0"
+      candle_up: "#f44336"
+      candle_down: "#4caf50"
+      volume_up: "#f4433680"
+      volume_down: "#4caf5080"
+      ma5: "#ff9800"
+      ma10: "#2196f3"
+      ma20: "#e91e63"
+
+# WebSocket配置（实时数据推送）
+websocket:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8015  # WebSocket单独端口
+  ping_interval: 30
+  
+  # 数据推送配置
+  push_interval: 500  # 推送间隔（毫秒）
+  max_clients: 50     # 最大客户端连接数
+
+# Web服务配置
+web:
+  host: "0.0.0.0"
+  port: 8005
+  debug: true
+  auto_reload: true
+
+# 仪表盘配置
+dashboard:
+  default_layout: "trading"  # trading/analysis/multi
+  grid_columns: 12
+  grid_row_height: 50
+  enable_drag: true
+  enable_resize: true
+  
+# 资金流向配置
+money_flow:
+  big_order_threshold: 500      # 大单阈值（手）
+  super_order_threshold: 5000   # 超大单阈值（手）
+  small_order_max: 100          # 小单上限（手）
+  time_window: 60               # 分析时间窗口（分钟）
+  
+# 预警配置
+alerts:
+  enabled: true
+  sound_enabled: true
+  notification_enabled: true
+  max_history: 100              # 最大历史预警记录数
+  
+  # 预警阈值
+  thresholds:
+    price_change_pct: 2.0       # 价格变动百分比（%）
+    volume_spike: 3.0           # 成交量突增倍数
+    big_order_amount: 500       # 大单金额阈值（手）
+    
+# 多标的监控
+multi_symbol:
+  max_symbols: 9                # 最大同时监控标的数
+  auto_refresh: true
+  refresh_interval: 3000        # 自动刷新间隔（毫秒）
+  mini_chart_height: 150        # 迷你图表高度（像素）
+

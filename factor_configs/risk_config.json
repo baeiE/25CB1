@@ -1,0 +1,39 @@
+{
+  "config": {
+    "stop_loss": {
+      "fixed_stop_pct": 1.5,
+      "trailing_stop_pct": 0.5,
+      "max_hold_seconds": 600,
+      "interval_stop_enabled": true
+    },
+    "profit_maximize": {
+      "trailing_profit_enabled": true,
+      "trailing_profit_start": 0.5,
+      "trailing_profit_ratio": 0.3,
+      "partial_sell_enabled": true,
+      "partial_sell_levels": [
+        {
+          "gain_pct": 0.5,
+          "sell_ratio": 0.5
+        },
+        {
+          "gain_pct": 1.0,
+          "sell_ratio": 0.5
+        }
+      ],
+      "momentum_protection": true,
+      "momentum_threshold": 0.001,
+      "interval_confirm_sell": true
+    },
+    "interval_stop_weights": {
+      "T1": 0.35,
+      "T2": 0.3,
+      "T3": 0.2,
+      "T4": 0.1,
+      "T5": 0.05,
+      "T6": 0.0
+    }
+  },
+  "score": 22.469101889620994,
+  "updated_at": "2025-12-09T17:55:40.082362"
+}

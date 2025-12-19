@@ -1,0 +1,74 @@
+# ====================================
+# Module 2.5: 流式因子计算器配置
+# ====================================
+
+# 数据库配置（使用trading_db数据库）
+database:
+  host: "localhost"
+  port: 5432
+  database: "trading_db"  # 使用trading_db数据库
+  user: "postgres"
+  password: "postgres"
+
+# Module2数据流订阅配置
+data_stream:
+  enabled: true                      # 启用数据流订阅
+  module2_host: "localhost"
+  module2_port: 8002
+  auto_subscribe: true               # 自动订阅
+  subscribe_symbols: null            # null表示订阅所有标的
+  subscribe_data_types: ["L2", "L10"]  # 订阅L2和L10数据
+  poll_interval: 0.1                 # 轮询间隔（秒）
+  reconnect_interval: 5              # 重连间隔（秒）
+  max_reconnect_attempts: 10
+
+# 滑动窗口配置
+sliding_window:
+  default_size: 30  # 默认窗口大小（秒）
+  max_size: 60      # 最大窗口大小（秒）
+  cleanup_interval: 300  # 清理过期窗口的间隔（秒）
+
+# 实时因子计算配置（6个高频因子）
+realtime_factors:
+  enabled: true
+  # 高频因子列表（边采边算）- 使用factor_parameters.yaml中的参数
+  factors:
+    - name: "InstantReturn"
+      enabled: true
+    - name: "BigOrderInflow"
+      enabled: true
+    - name: "PulseIntensity"
+      enabled: true
+    - name: "VWAP"
+      enabled: true
+    - name: "BigOrderRatio"
+      enabled: false  # 暂时禁用，与BigOrderWithdraw重复
+    - name: "VolumeImpulse"
+      enabled: true
+
+# 因子保存配置
+factor_storage:
+  batch_size: 50  # 批量写入大小
+  flush_interval: 1  # 强制刷新间隔（秒）- 确保及时写入
+  calculation_method: "streaming"  # 标记为流式计算
+
+# 性能监控配置
+monitoring:
+  enabled: true
+  log_interval: 60  # 日志输出间隔（秒）
+  metrics_port: 9091  # Prometheus metrics端口
+
+# Web服务配置
+web:
+  host: "0.0.0.0"
+  port: 8025
+  debug: false
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/module2.5.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+

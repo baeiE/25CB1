@@ -1,0 +1,113 @@
+{
+  "date": "2025-10-23",
+  "thresholds": {
+    "watch_to_alert": {
+      "T1": {
+        "gain_pct": 0.575,
+        "volume_ratio": 1.7
+      },
+      "T2": {
+        "gain_pct": 0.68,
+        "volume_ratio": 1.53
+      },
+      "T3": {
+        "gain_pct": 1.15,
+        "volume_ratio": 1.275
+      },
+      "T4": {
+        "gain_pct": 1.02,
+        "volume_ratio": 1.495
+      },
+      "T5": {
+        "gain_pct": 1.725,
+        "volume_ratio": 1.02
+      },
+      "T6": {
+        "gain_pct": 0.85,
+        "volume_ratio": 1.38
+      }
+    },
+    "alert_to_pump": {
+      "T1": {
+        "gain_pct": 1.15,
+        "volume_ratio": 3.45,
+        "acceleration": 0.5
+      },
+      "T2": {
+        "gain_pct": 1.275,
+        "volume_ratio": 2.125,
+        "big_order_inflow": 0.0
+      },
+      "T3": {
+        "gain_pct": 1.7,
+        "volume_ratio": 1.7,
+        "breakout": 1.15
+      },
+      "T4": {
+        "gain_pct": 2.125,
+        "volume_ratio": 2.0700000000000003
+      },
+      "T5": {
+        "gain_pct": 2.55,
+        "volume_ratio": 1.725
+      },
+      "T6": {
+        "gain_pct": 2.3,
+        "volume_ratio": 1.105
+      }
+    },
+    "hold_to_slow": {
+      "T1": {
+        "volume_drop": 0.46,
+        "acceleration": 0.5
+      },
+      "T2": {
+        "volume_drop": 0.575,
+        "price_drop": 0.345
+      },
+      "T3": {
+        "gain_speed_drop": 1.15,
+        "big_order_outflow": 1.15
+      },
+      "T4": {
+        "stagnation_sec": 34.5
+      },
+      "T5": {
+        "price_from_peak": -0.425
+      },
+      "T6": {
+        "gain_speed_negative": 1.15
+      }
+    },
+    "slow_to_sell": {
+      "T1": {
+        "price_drop": 0.425,
+        "volume_crash": 0.85
+      },
+      "T2": {
+        "price_drop": 0.68,
+        "rsi_drop": 0.85
+      },
+      "T3": {
+        "price_above_buy": 1.15
+      },
+      "T4": {
+        "trend_negative": 0.85,
+        "below_ma": 0.85
+      },
+      "T5": {
+        "price_from_peak": -2.55
+      },
+      "T6": {
+        "momentum_negative": 1.15
+      }
+    }
+  },
+  "metrics": {
+    "score": 0,
+    "total_trades": 0,
+    "total_return": 0,
+    "win_rate": 0
+  },
+  "saved_at": "2025-12-09T16:56:43.006030"
+}

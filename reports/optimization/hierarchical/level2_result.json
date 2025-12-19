@@ -1,0 +1,10 @@
+{
+  "level": 2,
+  "optimized_at": "2025-12-11T15:21:07.849261",
+  "group_weights": {
+    "momentum": 0.4,
+    "volume": 0.35,
+    "price": 0.25
+  },
+  "score": 75.36472912666876
+}

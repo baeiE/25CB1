@@ -1,0 +1,33 @@
+{
+  "symbol": "113575.SH",
+  "trade_date": "2025-11-12",
+  "timestamp": "2025-11-23T11:40:59.990362",
+  "best_weights": {
+    "model_confidence": 0.3982300884955753,
+    "price_momentum": 0.17256637168141595,
+    "volume": 0.19911504424778761,
+    "order_flow": 0.10619469026548674,
+    "surge_factors": 0.10619469026548674,
+    "sentiment": 0.01769911504424779
+  },
+  "best_score": 0.3268775483653611,
+  "initial_weights": {
+    "model_confidence": 0.5,
+    "price_momentum": 0.15,
+    "volume": 0.15,
+    "order_flow": 0.12,
+    "surge_factors": 0.06,
+    "sentiment": 0.02
+  },
+  "initial_score": 0.2615020386922889,
+  "improvement": 0.06537550967307222,
+  "iterations": 1,
+  "metrics": {
+    "max_gain": 0.15384712041884815,
+    "return_pct": -0.08725795956830971,
+    "volatility": 0.03848391193168533,
+    "volume_ratio": 1310.0,
+    "price_changes": 579,
+    "data_points": 1310
+  }
+}

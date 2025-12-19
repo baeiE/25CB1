@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: 专业金融图表可视化</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <!-- 顶部控制栏 -->
+        <div class="top-control-bar">
+            <div class="control-group">
+                <label>标的:</label>
+                <select id="symbolSelect" class="form-select form-select-sm" style="width: 150px;">
+                    <option value="">加载中...</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>日期:</label>
+                <select id="dateSelect" class="form-select form-select-sm" style="width: 130px;" title="请先选择日期，然后系统会自动加载该日期的标的列表">
+                    <option value="">选择日期...</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>周期:</label>
+                <div class="btn-group btn-group-sm" role="group" id="intervalButtons">
+                    <button type="button" class="btn btn-outline-primary" data-interval="timeline">分时</button>
+                    <button type="button" class="btn btn-outline-primary" data-interval="tick">Tick</button>
+                    <button type="button" class="btn btn-outline-primary active" data-interval="l10_timeline">L10</button>
+                    <button type="button" class="btn btn-outline-primary" data-interval="1m">1分</button>
+                    <button type="button" class="btn btn-outline-primary" data-interval="5m">5分</button>
+                    <button type="button" class="btn btn-outline-primary" data-interval="10m">10分</button>
+                    <button type="button" class="btn btn-outline-primary" data-interval="30m">30分</button>
+                    <button type="button" class="btn btn-outline-primary" data-interval="1h">1小时</button>
+                    <button type="button" class="btn btn-outline-primary" data-interval="1d">日K</button>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>范围:</label>
+                <select id="timeRange" class="form-select form-select-sm" style="width: 120px;">
+                    <option value="1d" selected>1天</option>
+                    <option value="5d">5天</option>
+                    <option value="15d">15天</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <button class="btn btn-sm btn-success" id="loadBtn">
+                    <span class="spinner-border spinner-border-sm d-none" id="loadingSpinner"></span>
+                    加载数据
+                </button>
+            </div>
+            
+            <div class="control-group">
+                <button class="btn btn-sm btn-info" id="checkFactorsBtn" title="检查因子数据可用性">
+                    🔍 检查因子
+                </button>
+            </div>
+            
+            <div class="control-group ms-auto">
+                <span class="status-indicator">
+                    <span class="status-dot offline"></span>
+                    <span id="statusText">离线</span>
+                </span>
+            </div>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧因子面板 -->
+            <div class="left-panel" id="leftPanel">
+                <div class="panel-header">
+                    <h6>📊 因子选择</h6>
+                    <button class="btn-collapse" onclick="toggleLeftPanel()">◀</button>
+                </div>
+                
+                <div class="factor-categories" id="factorCategories">
+                    <!-- 动态加载因子列表 -->
+                </div>
+                
+                <!-- 数值模式选择器 -->
+                <div class="panel-section mt-3 p-2" style="border-top: 1px solid #444;">
+                    <label class="form-label small mb-2">数值模式</label>
+                    <select class="form-select form-select-sm" id="valueModeSelect">
+                        <option value="raw">原始值</option>
+                        <option value="normalized">归一化值 (Min-Max)</option>
+                        <option value="normalized-zscore">归一化值 (Z-Score)</option>
+                        <option value="normalized-sigmoid">归一化值 (Sigmoid)</option>
+                    </select>
+                </div>
+                
+                <!-- 当前因子值显示区域 -->
+                <div class="hover-info-card mt-3" style="margin-top: 12px; padding: 12px; border: 1px solid #30363d; border-radius: 6px; background: rgba(13, 17, 23, 0.65);">
+                    <div class="hover-info-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.85rem; color: #8b949e;">
+                        <span>当前因子值</span>
+                        <small id="hoverFactorTime">--</small>
+                    </div>
+                    <div id="hoverFactorValues" class="hover-factor-values hover-placeholder" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: #c9d1d9; text-align: center; color: #6e7681; padding: 6px 0;">
+                        悬停图表即可查看因子值
+                    </div>
+                </div>
+                
+                <!-- 因子计算按钮（当因子数据缺失时显示） -->
+                <div id="calculateFactorsPanel" class="mt-3 p-2" style="display: none; border: 1px solid #f85149; border-radius: 6px; background: rgba(248, 81, 73, 0.1);">
+                    <div style="font-size: 0.85rem; color: #f85149; margin-bottom: 8px;">
+                        ⚠️ 当前选中的因子数据不存在
+                    </div>
+                    <button id="calculateFactorsBtn" class="btn btn-sm btn-warning w-100" style="font-size: 0.85rem;">
+                        <span class="spinner-border spinner-border-sm d-none" id="calculateSpinner"></span>
+                        <span id="calculateBtnText">📊 计算当天因子值</span>
+                    </button>
+                    <div id="calculateStatus" class="mt-2" style="font-size: 0.75rem; color: #8b949e; display: none;"></div>
+                </div>
+                
+                <div class="panel-footer">
+                    <button class="btn btn-sm btn-outline-primary w-100" onclick="selectAllFactors()">全选</button>
+                </div>
+            </div>
+            
+            <!-- 中间图表区 -->
+            <div class="center-panel">
+                <!-- K线主图 -->
+                <div class="chart-container" id="mainChartContainer"></div>
+                
+                <!-- 副图容器 -->
+                <div class="sub-charts" id="subChartsContainer"></div>
+            </div>
+            
+            <!-- 右侧面板 -->
+            <div class="right-panel" id="rightPanel">
+                <!-- L2逐笔成交流 -->
+                <div class="l2-trade-flow">
+                    <div class="l2-header">
+                        <span class="l2-title">💹 L2逐笔成交</span>
+                        <div class="l2-controls">
+                            <button class="btn-icon" id="pauseL2Btn" title="暂停">⏸</button>
+                            <button class="btn-icon" id="clearL2Btn" title="清空">🗑</button>
+                        </div>
+                    </div>
+                    
+                    <div class="l2-table-header">
+                        <span class="col-price">价格</span>
+                        <span class="col-volume">量</span>
+                        <span class="col-type">类型</span>
+                        <span class="col-time">时间</span>
+                    </div>
+                    
+                    <div class="l2-trades-list" id="l2TradesList">
+                        <div class="empty-message">等待数据...</div>
+                    </div>
+                    
+                    <div class="l2-stats" id="l2Stats">
+                        <span class="stat-buy">买: 0笔</span>
+                        <span class="stat-sell">卖: 0笔</span>
+                        <span class="stat-ratio">比: -</span>
+                    </div>
+                </div>
+                
+                <!-- L1/L10切换 -->
+                <div class="orderbook-switch">
+                    <button class="switch-btn active" data-level="L1">L1五档</button>
+                    <button class="switch-btn" data-level="L10">L10十档</button>
+                </div>
+                
+                <!-- 订单簿显示 -->
+                <div class="orderbook-display" id="orderbookDisplay">
+                    <div class="empty-message">等待数据...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tooltip模态框 -->
+        <div id="customTooltip" class="custom-tooltip" style="display: none;">
+            <div class="tooltip-time"></div>
+            <div class="tooltip-kline"></div>
+            <div class="tooltip-factors"></div>
+        </div>
+        
+        <!-- 因子数据检查结果模态框 -->
+        <div class="modal fade" id="factorCheckModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content" style="background-color: #2a2a2a; color: #e0e0e0;">
+                    <div class="modal-header" style="border-bottom: 1px solid #3a3a3a;">
+                        <h5 class="modal-title">因子数据检查结果</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="factorCheckResult">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">检查中...</span>
+                            </div>
+                            <p class="mt-2">正在检查因子数据...</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border-top: 1px solid #3a3a3a;">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/echarts-manager.js"></script>
+    <script src="/static/js/l2-flow.js"></script>
+    <script src="/static/js/orderbook.js"></script>
+    <!-- 因子格式化工具 -->
+    <script src="/static/js/utils/factor-formatter.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
+

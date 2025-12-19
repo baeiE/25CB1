@@ -1,0 +1,13 @@
+{
+  "iteration_count": 1,
+  "adjustment_rate": 0.1275,
+  "best_score": -Infinity,
+  "best_params": {},
+  "history": [
+    {
+      "iteration": 1,
+      "timestamp": "2025-12-09T18:17:30.932818",
+      "current_score": -276.64004543348125,
+      "candidate_score": -379.1446604039506,
+      "adjustment_rate": 0.15,
+      "improved": 

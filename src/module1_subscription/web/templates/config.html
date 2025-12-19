@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>配置管理 - Module 1</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem 0;
+        }
+        
+        .navbar-custom {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff !important;
+            letter-spacing: 1px;
+        }
+        
+        .container-main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid #3498db;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            margin: 0;
+        }
+        
+        .config-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .config-section {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ecf0f1;
+            padding-bottom: 1.5rem;
+        }
+        
+        .config-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .config-section h3 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .config-section h3 i {
+            margin-right: 0.5rem;
+            color: #3498db;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-control, .form-range {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .range-display {
+            display: inline-block;
+            background: #ecf0f1;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-left: 1rem;
+            font-weight: 600;
+            color: #3498db;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .btn-custom {
+            border-radius: 5px;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-group-custom {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .back-link:hover {
+            color: #2980b9;
+            transform: translateX(-5px);
+        }
+        
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        .info-box {
+            background: #ecf8ff;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 2rem;
+        }
+        
+        .info-box h5 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-box p {
+            color: #7f8c8d;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-main">
+            <span class="navbar-brand">
+                <i class="fas fa-cog"></i> Module 1: 订阅管理系统
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <!-- 返回链接 -->
+        <a href="/" class="back-link">
+            <i class="fas fa-arrow-left"></i> 返回订阅管理
+        </a>
+
+        <!-- 标题 -->
+        <div class="header">
+            <h1><i class="fas fa-sliders-h"></i> 系统配置管理</h1>
+            <p>配置订阅参数和热度阈值</p>
+        </div>
+
+        <!-- 配置卡片 -->
+        <div class="config-card">
+            <!-- 基础配置 -->
+            <div class="config-section">
+                <h3><i class="fas fa-cogs"></i> 基础配置</h3>
+                
+                <div class="form-group">
+                    <label for="max_symbols" class="form-label">最大标的数量</label>
+                    <input type="number" class="form-control" id="max_symbols" min="1" max="100" value="{{ config.max_symbols or 2 }}">
+                    <small class="text-muted">系统将订阅不超过此数量的标的</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="hot_threshold" class="form-label">热度阈值</label>
+                    <input type="number" class="form-control" id="hot_threshold" min="0" max="100" step="0.1" value="{{ config.hot_threshold or 0 }}">
+                    <small class="text-muted">只订阅热度值高于此阈值的标的</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="subscription_levels" class="form-label">订阅级别</label>
+                    <input type="text" class="form-control" id="subscription_levels" value="{{ config.subscription_levels or 'L1,L2,L10' }}" disabled>
+                    <small class="text-muted">可订阅的数据级别：L1(分钟行情)、L2(成交明细)、L10(十档行情)</small>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1;">
+                <div class="btn-group-custom">
+                    <button class="btn btn-primary btn-custom" onclick="saveConfig()">
+                        <i class="fas fa-save"></i> 保存配置
+                    </button>
+                    <button class="btn btn-secondary btn-custom" onclick="resetConfig()">
+                        <i class="fas fa-redo"></i> 重置为默认值
+                    </button>
+                    <a href="/" class="btn btn-outline-secondary btn-custom">
+                        <i class="fas fa-times"></i> 取消
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 成功提示 -->
+        <div id="success-alert" class="alert alert-custom alert-success alert-dismissible fade" style="display: none; margin-top: 1rem;">
+            <i class="fas fa-check-circle"></i> <strong>成功！</strong> 配置已保存。
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- 错误提示 -->
+        <div id="error-alert" class="alert alert-custom alert-danger alert-dismissible fade" style="display: none; margin-top: 1rem;">
+            <i class="fas fa-exclamation-circle"></i> <strong>错误！</strong> <span id="error-message"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function saveConfig() {
+            const config = {
+                max_symbols: parseInt(document.getElementById('max_symbols').value),
+                hot_threshold: parseFloat(document.getElementById('hot_threshold').value)
+            };
+
+            fetch('/api/config', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(config)
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.status === 'success') {
+                    showSuccess('配置已保存！');
+                    setTimeout(() => window.location.href = '/', 1500);
+                } else {
+                    showError(d.message || '保存失败');
+                }
+            })
+            .catch(e => showError(e.message));
+        }
+
+        function resetConfig() {
+            if (confirm('确定要重置为默认值吗？')) {
+                document.getElementById('max_symbols').value = 2;
+                document.getElementById('hot_threshold').value = 0;
+                showSuccess('已重置为默认值，点击保存配置生效。');
+            }
+        }
+
+        function showSuccess(msg) {
+            const alert = document.getElementById('success-alert');
+            alert.textContent = msg;
+            alert.style.display = 'block';
+            alert.classList.add('show');
+            setTimeout(() => alert.style.display = 'none', 3000);
+        }
+
+        function showError(msg) {
+            document.getElementById('error-message').textContent = msg;
+            const alert = document.getElementById('error-alert');
+            alert.style.display = 'block';
+            alert.classList.add('show');
+            setTimeout(() => alert.style.display = 'none', 3000);
+        }
+    </script>
+</body>
+</html>

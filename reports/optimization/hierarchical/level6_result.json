@@ -1,0 +1,155 @@
+{
+  "level": 6,
+  "validated_at": "2025-12-11T15:42:45.828505",
+  "metrics": {
+    "total_return": 0.26074038635730934,
+    "trade_count": 1364,
+    "win_rate": 0.36730205278592376,
+    "score": 25.784516564729948,
+    "return_vol": 0.019911489890457122,
+    "max_drawdown": 0.08131756238780408,
+    "max_loss_streak": 7
+  },
+  "final_config": {
+    "factors": {
+      "return_1m": {
+        "name": "return_1m",
+        "category": "momentum",
+        "buy_threshold": 0.005,
+        "buy_weight": 1.0,
+        "sell_threshold": -0.001,
+        "sell_weight": 1.0,
+        "window": 6
+      },
+      "return_5m": {
+        "name": "return_5m",
+        "category": "momentum",
+        "buy_threshold": 0.0015,
+        "buy_weight": 1.0,
+        "sell_threshold": -0.002,
+        "sell_weight": 1.0,
+        "window": 30
+      },
+      "acceleration": {
+        "name": "acceleration",
+        "category": "momentum",
+        "buy_threshold": 5e-05,
+        "buy_weight": 1.0,
+        "sell_threshold": -0.0001,
+        "sell_weight": 1.0,
+        "window": 12
+      },
+      "trend_slope": {
+        "name": "trend_slope",
+        "category": "momentum",
+        "buy_threshold": 0.0001,
+        "buy_weight": 1.0,
+        "sell_threshold": -0.0003,
+        "sell_weight": 1.0,
+        "window": 30
+      },
+      "volume_ratio": {
+        "name": "volume_ratio",
+        "category": "volume",
+        "buy_threshold": 1.5,
+        "buy_weight": 1.0,
+        "sell_threshold": 0.5,
+        "sell_weight": 1.0,
+        "window": 30
+      },
+      "volume_surge": {
+        "name": "volume_surge",
+        "category": "volume",
+        "buy_threshold": 2.0,
+        "buy_weight": 1.0,
+        "sell_threshold": 0.3,
+        "sell_weight": 1.0,
+        "window": 10
+      },
+      "price_position": {
+        "name": "price_position",
+        "category": "price",
+        "buy_threshold": 0.6,
+        "buy_weight": 1.0,
+        "sell_threshold": 0.3,
+        "sell_weight": 1.0,
+        "window": 60
+      },
+      "high_break": {
+        "name": "high_break",
+        "category": "price",
+        "buy_threshold": 1.0,
+        "buy_weight": 1.0,
+        "sell_threshold": 0.0,
+        "sell_weight": 1.0,
+        "window": 60
+      }
+    },
+    "groups": {
+      "momentum": {
+        "name": "momentum",
+        "factors": [
+          "return_1m",
+          "return_5m",
+          "acceleration",
+          "trend_slope"
+        ],
+        "weights": {
+          "return_1m": 0.25,
+          "return_5m": 0.25,
+          "acceleration": 0.25,
+          "trend_slope": 0.25
+        },
+        "group_weight": 0.4
+      },
+      "volume": {
+        "name": "volume",
+        "factors": [
+          "volume_ratio",
+          "volume_surge"
+        ],
+        "weights": {
+          "volume_ratio": 0.5,
+          "volume_surge": 0.5
+        },
+        "group_weight": 0.35
+      },
+      "price": {
+        "name": "price",
+        "factors": [
+          "price_position",
+          "high_break"
+        ],
+        "weights": {
+          "price_position": 0.5,
+          "high_break": 0.5
+        },
+        "group_weight": 0.25
+      }
+    },
+    "composite": {
+      "interval_weights": {
+        "T1": 0.08,
+        "T2": 0.1,
+        "T3": 0.12,
+        "T4": 0.12,
+        "T5": 0.12,
+        "T6": 0.12,
+        "T7": 0.1,
+        "T8": 0.1,
+        "T9": 0.08,
+        "T10": 0.06
+      },
+      "min_buy_intervals": 1,
+      "min_buy_total_score": 50,
+      "min_sell_intervals": 1,
+      "min_sell_total_score": 20.0
+    },
+    "risk": {
+      "stop_loss_pct": 0.015,
+      "trailing_stop_pct": 0.01,
+      "take_profit_pct": 0.03,
+      "max_hold_minutes": 60
+    }
+  }
+}

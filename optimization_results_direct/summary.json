@@ -1,0 +1,1197 @@
+{
+  "timestamp": "2025-11-23T11:41:00.412582",
+  "total": 36,
+  "success": 36,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "symbol": "113575.SH",
+      "trade_date": "2025-11-21",
+      "timestamp": "2025-11-23T11:40:59.844940",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.35682802443668804,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2854624195493504,
+      "improvement": 0.0713656048873376,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.05296610169491525,
+        "return_pct": 0.03137500000000001,
+        "volatility": 0.0037709162412780882,
+        "volume_ratio": 2236.0,
+        "price_changes": 1288,
+        "data_points": 2236
+      }
+    },
+    {
+      "symbol": "127070.SZ",
+      "trade_date": "2025-11-21",
+      "timestamp": "2025-11-23T11:40:59.855897",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.34036775807247827,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.27229420645798263,
+      "improvement": 0.06807355161449566,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.09699388524770242,
+        "return_pct": -0.07760347129506008,
+        "volatility": 0.005148754638084712,
+        "volume_ratio": 2133.0,
+        "price_changes": 1232,
+        "data_points": 2133
+      }
+    },
+    {
+      "symbol": "113575.SH",
+      "trade_date": "2025-11-19",
+      "timestamp": "2025-11-23T11:40:59.875963",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.36952367235468786,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2956189378837503,
+      "improvement": 0.07390473447093758,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.17460827563372197,
+        "return_pct": 0.00728378378378374,
+        "volatility": 0.032504773033936084,
+        "volume_ratio": 4508.0,
+        "price_changes": 4029,
+        "data_points": 4508
+      }
+    },
+    {
+      "symbol": "118058.SH",
+      "trade_date": "2025-11-19",
+      "timestamp": "2025-11-23T11:40:59.894814",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.3528566797362248,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.28228534378897985,
+      "improvement": 0.07057133594724496,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.05786576888163717,
+        "return_pct": 0.020395580085722606,
+        "volatility": 0.006408301842146831,
+        "volume_ratio": 4522.0,
+        "price_changes": 3627,
+        "data_points": 4522
+      }
+    },
+    {
+      "symbol": "127019.SZ",
+      "trade_date": "2025-11-18",
+      "timestamp": "2025-11-23T11:40:59.899873",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.33550829876850347,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2684066390148028,
+      "improvement": 0.0671016597537007,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.1671936566619643,
+        "return_pct": -0.1149245644744519,
+        "volatility": 0.026891794553946732,
+        "volume_ratio": 675.0,
+        "price_changes": 658,
+        "data_points": 675
+      }
+    },
+    {
+      "symbol": "127070.SZ",
+      "trade_date": "2025-11-18",
+      "timestamp": "2025-11-23T11:40:59.904490",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.33717265875358166,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2697381270028653,
+      "improvement": 0.06743453175071633,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.10132946199340641,
+        "return_pct": -0.07791558441558438,
+        "volatility": 0.009984450719105621,
+        "volume_ratio": 677.0,
+        "price_changes": 652,
+        "data_points": 677
+      }
+    },
+    {
+      "symbol": "113575.SH",
+      "trade_date": "2025-11-14",
+      "timestamp": "2025-11-23T11:40:59.924753",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.34791228108813615,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.27832982487050895,
+      "improvement": 0.06958245621762724,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.21215332044184268,
+        "return_pct": -0.15249562937062944,
+        "volatility": 0.021200358277412144,
+        "volume_ratio": 4422.0,
+        "price_changes": 3510,
+        "data_points": 4422
+      }
+    },
+    {
+      "symbol": "127073.SZ",
+      "trade_date": "2025-11-14",
+      "timestamp": "2025-11-23T11:40:59.942182",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3312790072668894,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2650232058135115,
+      "improvement": 0.06625580145337788,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.05514008396470068,
+        "return_pct": -0.03551176470588239,
+        "volatility": 0.010123496907226151,
+        "volume_ratio": 4329.0,
+        "price_changes": 3882,
+        "data_points": 4329
+      }
+    },
+    {
+      "symbol": "113575.SH",
+      "trade_date": "2025-11-13",
+      "timestamp": "2025-11-23T11:40:59.962625",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3337124241228861,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.26696993929830887,
+      "improvement": 0.06674248482457722,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.1446064894718675,
+        "return_pct": -0.11752834829757902,
+        "volatility": 0.018871667176587194,
+        "volume_ratio": 2403.0,
+        "price_changes": 2114,
+        "data_points": 2403
+      }
+    },
+    {
+      "symbol": "113593.SH",
+      "trade_date": "2025-11-13",
+      "timestamp": "2025-11-23T11:40:59.978810",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3431124375379505,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2744899500303604,
+      "improvement": 0.0686224875075901,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.06853696492473618,
+        "return_pct": 0.008478571428571512,
+        "volatility": 0.016845919860515483,
+        "volume_ratio": 2408.0,
+        "price_changes": 2191,
+        "data_points": 2408
+      }
+    },
+    {
+      "symbol": "113575.SH",
+      "trade_date": "2025-11-12",
+      "timestamp": "2025-11-23T11:40:59.990362",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3268775483653611,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2615020386922889,
+      "improvement": 0.06537550967307222,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.15384712041884815,
+        "return_pct": -0.08725795956830971,
+        "volatility": 0.03848391193168533,
+        "volume_ratio": 1310.0,
+        "price_changes": 579,
+        "data_points": 1310
+      }
+    },
+    {
+      "symbol": "127019.SZ",
+      "trade_date": "2025-11-12",
+      "timestamp": "2025-11-23T11:40:59.997589",
+      "best_weights": {
+        "model_confidence": 0.45248868778280543,
+        "price_momentum": 0.13574660633484162,
+        "volume": 0.20361990950226241,
+        "order_flow": 0.1085972850678733,
+        "surge_factors": 0.08144796380090498,
+        "sentiment": 0.01809954751131222
+      },
+      "best_score": 0.33239614385738714,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2659169150859097,
+      "improvement": 0.06647922877147742,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.006911262798634669,
+        "return_pct": 0.0034338472733888973,
+        "volatility": 0.0013985154440834576,
+        "volume_ratio": 1223.0,
+        "price_changes": 534,
+        "data_points": 1223
+      }
+    },
+    {
+      "symbol": "113575.SH",
+      "trade_date": "2025-11-11",
+      "timestamp": "2025-11-23T11:41:00.027536",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.39656269415583145,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.31725015532466516,
+      "improvement": 0.07931253883116629,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.12079227053140092,
+        "return_pct": 0.12079227053140092,
+        "volatility": 0.017991895216149228,
+        "volume_ratio": 4536.0,
+        "price_changes": 3824,
+        "data_points": 4536
+      }
+    },
+    {
+      "symbol": "127019.SZ",
+      "trade_date": "2025-11-11",
+      "timestamp": "2025-11-23T11:41:00.053446",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.38050771469179256,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.3044061717534341,
+      "improvement": 0.07610154293835852,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.19360993059589696,
+        "return_pct": 0.09592201649651033,
+        "volatility": 0.05571286249551935,
+        "volume_ratio": 4487.0,
+        "price_changes": 4110,
+        "data_points": 4487
+      }
+    },
+    {
+      "symbol": "123234.SZ",
+      "trade_date": "2025-11-10",
+      "timestamp": "2025-11-23T11:41:00.056787",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3487916252731161,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2790333002184929,
+      "improvement": 0.06975832505462322,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.08665615141955836,
+        "return_pct": -0.0068254964676809065,
+        "volatility": 0.013823186354403036,
+        "volume_ratio": 295.0,
+        "price_changes": 259,
+        "data_points": 295
+      }
+    },
+    {
+      "symbol": "123259.SZ",
+      "trade_date": "2025-11-10",
+      "timestamp": "2025-11-23T11:41:00.059763",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.33234536829443,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.265876294635544,
+      "improvement": 0.066469073658886,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.022686061705021333,
+        "return_pct": -0.008993480220264543,
+        "volatility": 0.0040310123214991785,
+        "volume_ratio": 282.0,
+        "price_changes": 236,
+        "data_points": 282
+      }
+    },
+    {
+      "symbol": "113687.SH",
+      "trade_date": "2025-11-07",
+      "timestamp": "2025-11-23T11:41:00.080439",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.34831762453619874,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.278654099628959,
+      "improvement": 0.06966352490723975,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.0905499120922055,
+        "return_pct": -0.03168045977011496,
+        "volatility": 0.00839820236964896,
+        "volume_ratio": 4166.0,
+        "price_changes": 3951,
+        "data_points": 4166
+      }
+    },
+    {
+      "symbol": "123259.SZ",
+      "trade_date": "2025-11-07",
+      "timestamp": "2025-11-23T11:41:00.099115",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3547582914710234,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2838066331768187,
+      "improvement": 0.07095165829420468,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.06537340366463064,
+        "return_pct": 0.037068314452454516,
+        "volatility": 0.012511564330565241,
+        "volume_ratio": 4184.0,
+        "price_changes": 3415,
+        "data_points": 4184
+      }
+    },
+    {
+      "symbol": "123234.SZ",
+      "trade_date": "2025-11-06",
+      "timestamp": "2025-11-23T11:41:00.114084",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3346369507232837,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.267709560578627,
+      "improvement": 0.06692739014465675,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.13716073637488174,
+        "return_pct": -0.05496887418258732,
+        "volatility": 0.03373668157189285,
+        "volume_ratio": 2438.0,
+        "price_changes": 2150,
+        "data_points": 2438
+      }
+    },
+    {
+      "symbol": "127070.SZ",
+      "trade_date": "2025-11-06",
+      "timestamp": "2025-11-23T11:41:00.128880",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.4059630455055567,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.32477043640444536,
+      "improvement": 0.08119260910111134,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.1479793028322441,
+        "return_pct": 0.1356318082788672,
+        "volatility": 0.02391821811100113,
+        "volume_ratio": 2427.0,
+        "price_changes": 2154,
+        "data_points": 2427
+      }
+    },
+    {
+      "symbol": "127070.SZ",
+      "trade_date": "2025-11-04",
+      "timestamp": "2025-11-23T11:41:00.133948",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.3324388771948903,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.26595110175591224,
+      "improvement": 0.06648777543897806,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.07024968746057417,
+        "return_pct": -0.0575476348672224,
+        "volatility": 0.008396707329172646,
+        "volume_ratio": 476.0,
+        "price_changes": 443,
+        "data_points": 476
+      }
+    },
+    {
+      "symbol": "127096.SZ",
+      "trade_date": "2025-11-04",
+      "timestamp": "2025-11-23T11:41:00.136876",
+      "best_weights": {
+        "model_confidence": 0.45248868778280543,
+        "price_momentum": 0.13574660633484162,
+        "volume": 0.20361990950226241,
+        "order_flow": 0.1085972850678733,
+        "surge_factors": 0.08144796380090498,
+        "sentiment": 0.01809954751131222
+      },
+      "best_score": 0.33394772822355223,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2671581825788418,
+      "improvement": 0.06678954564471044,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.019858737466103303,
+        "return_pct": 0.000764312212217751,
+        "volatility": 0.004225060426554449,
+        "volume_ratio": 247.0,
+        "price_changes": 227,
+        "data_points": 247
+      }
+    },
+    {
+      "symbol": "127070.SZ",
+      "trade_date": "2025-11-03",
+      "timestamp": "2025-11-23T11:41:00.140028",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3454754976756653,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2763803981405323,
+      "improvement": 0.06909509953513307,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.07719809013625237,
+        "return_pct": 0.012943920628141554,
+        "volatility": 0.019286914567278067,
+        "volume_ratio": 273.0,
+        "price_changes": 264,
+        "data_points": 273
+      }
+    },
+    {
+      "symbol": "127096.SZ",
+      "trade_date": "2025-11-03",
+      "timestamp": "2025-11-23T11:41:00.142769",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3322266230249724,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.26578129841997794,
+      "improvement": 0.06644532460499449,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.11662531017369734,
+        "return_pct": -0.1,
+        "volatility": 0.014423501044506551,
+        "volume_ratio": 250.0,
+        "price_changes": 238,
+        "data_points": 250
+      }
+    },
+    {
+      "symbol": "110099.SH",
+      "trade_date": "2025-10-31",
+      "timestamp": "2025-11-23T11:41:00.163429",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.35256599319684456,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2820527945574757,
+      "improvement": 0.07051319863936892,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.042299999999999977,
+        "return_pct": 0.0338060286467612,
+        "volatility": 0.004495815397183848,
+        "volume_ratio": 4948.0,
+        "price_changes": 4080,
+        "data_points": 4948
+      }
+    },
+    {
+      "symbol": "127096.SZ",
+      "trade_date": "2025-10-31",
+      "timestamp": "2025-11-23T11:41:00.183707",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.35234392496593503,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.28187513997274805,
+      "improvement": 0.07046878499318701,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.07717638702803913,
+        "return_pct": 0.029391534391534427,
+        "volatility": 0.017344090162740987,
+        "volume_ratio": 4893.0,
+        "price_changes": 4395,
+        "data_points": 4893
+      }
+    },
+    {
+      "symbol": "113697.SH",
+      "trade_date": "2025-10-30",
+      "timestamp": "2025-11-23T11:41:00.204300",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.3537115636341486,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2829692509073189,
+      "improvement": 0.07074231272682972,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.05512311358220809,
+        "return_pct": 0.034876769795490356,
+        "volatility": 0.008800712737381804,
+        "volume_ratio": 4833.0,
+        "price_changes": 4205,
+        "data_points": 4833
+      }
+    },
+    {
+      "symbol": "113699.SH",
+      "trade_date": "2025-10-30",
+      "timestamp": "2025-11-23T11:41:00.223946",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.3416112159390452,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.27328897275123615,
+      "improvement": 0.06832224318780904,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.031481098412370095,
+        "return_pct": 0.01877892030848327,
+        "volatility": 0.006614899518447832,
+        "volume_ratio": 4824.0,
+        "price_changes": 3910,
+        "data_points": 4824
+      }
+    },
+    {
+      "symbol": "113697.SH",
+      "trade_date": "2025-10-29",
+      "timestamp": "2025-11-23T11:41:00.237400",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3570588191006171,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.28564705528049367,
+      "improvement": 0.07141176382012342,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.1225523255813954,
+        "return_pct": 0.0,
+        "volatility": 0.021962111131941017,
+        "volume_ratio": 2846.0,
+        "price_changes": 2660,
+        "data_points": 2846
+      }
+    },
+    {
+      "symbol": "113699.SH",
+      "trade_date": "2025-10-29",
+      "timestamp": "2025-11-23T11:41:00.253516",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3536222175626881,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2828977740501505,
+      "improvement": 0.07072444351253762,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.05499999999999995,
+        "return_pct": 0.04674496644295304,
+        "volatility": 0.012401272370197832,
+        "volume_ratio": 3694.0,
+        "price_changes": 3140,
+        "data_points": 3694
+      }
+    },
+    {
+      "symbol": "123034.SZ",
+      "trade_date": "2025-10-29",
+      "timestamp": "2025-11-23T11:41:00.268449",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.3418125561147054,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.27345004489176433,
+      "improvement": 0.06836251122294108,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.1053856382978724,
+        "return_pct": -0.07371735791090618,
+        "volatility": 0.008226491831171688,
+        "volume_ratio": 3456.0,
+        "price_changes": 1839,
+        "data_points": 3456
+      }
+    },
+    {
+      "symbol": "123207.SZ",
+      "trade_date": "2025-10-29",
+      "timestamp": "2025-11-23T11:41:00.281472",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.34478194022063463,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2758255521765077,
+      "improvement": 0.06895638804412693,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.06091919191919198,
+        "return_pct": -0.00990099009900985,
+        "volatility": 0.006615439517339199,
+        "volume_ratio": 2825.9999999999995,
+        "price_changes": 2434,
+        "data_points": 2826
+      }
+    },
+    {
+      "symbol": "113697.SH",
+      "trade_date": "2025-10-28",
+      "timestamp": "2025-11-23T11:41:00.324188",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.341226877440538,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.27298150195243037,
+      "improvement": 0.06824537548810759,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.03982300884955752,
+        "return_pct": 0.009156069364161868,
+        "volatility": 0.0074491469085336,
+        "volume_ratio": 10587.0,
+        "price_changes": 3971,
+        "data_points": 10587
+      }
+    },
+    {
+      "symbol": "123207.SZ",
+      "trade_date": "2025-10-28",
+      "timestamp": "2025-11-23T11:41:00.365938",
+      "best_weights": {
+        "model_confidence": 0.3982300884955753,
+        "price_momentum": 0.17256637168141595,
+        "volume": 0.19911504424778761,
+        "order_flow": 0.10619469026548674,
+        "surge_factors": 0.10619469026548674,
+        "sentiment": 0.01769911504424779
+      },
+      "best_score": 0.3468200344725588,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.27745602757804705,
+      "improvement": 0.06936400689451176,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.06614432989690719,
+        "return_pct": 0.01278772378516624,
+        "volatility": 0.013474014621753959,
+        "volume_ratio": 10535.0,
+        "price_changes": 4114,
+        "data_points": 10535
+      }
+    },
+    {
+      "symbol": "113628.SH",
+      "trade_date": "2025-10-27",
+      "timestamp": "2025-11-23T11:41:00.388654",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.3383352048960026,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2706681639168021,
+      "improvement": 0.06766704097920052,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.05372903596915397,
+        "return_pct": -0.02302312138728326,
+        "volatility": 0.006249473075474023,
+        "volume_ratio": 5054.0,
+        "price_changes": 3278,
+        "data_points": 5054
+      }
+    },
+    {
+      "symbol": "113697.SH",
+      "trade_date": "2025-10-27",
+      "timestamp": "2025-11-23T11:41:00.411389",
+      "best_weights": {
+        "model_confidence": 0.42372881355932207,
+        "price_momentum": 0.1652542372881356,
+        "volume": 0.1906779661016949,
+        "order_flow": 0.1016949152542373,
+        "surge_factors": 0.1016949152542373,
+        "sentiment": 0.01694915254237288
+      },
+      "best_score": 0.3394267783126047,
+      "initial_weights": {
+        "model_confidence": 0.5,
+        "price_momentum": 0.15,
+        "volume": 0.15,
+        "order_flow": 0.12,
+        "surge_factors": 0.06,
+        "sentiment": 0.02
+      },
+      "initial_score": 0.2715414226500838,
+      "improvement": 0.06788535566252095,
+      "iterations": 1,
+      "metrics": {
+        "max_gain": 0.06724502876904268,
+        "return_pct": -0.027196367763904664,
+        "volatility": 0.009312322865840958,
+        "volume_ratio": 5094.0,
+        "price_changes": 4172,
+        "data_points": 5094
+      }
+    }
+  ]
+}

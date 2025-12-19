@@ -1,0 +1,34 @@
+{
+  "level": 1,
+  "optimized_at": "2025-12-11T15:21:05.432481",
+  "factors": {
+    "return_1m": {
+      "threshold": 0.005,
+      "score": 55.55063925790347
+    },
+    "return_5m": {
+      "threshold": 0.0015,
+      "score": 64.62628401792887
+    },
+    "acceleration": {
+      "threshold": 5e-05,
+      "score": 64.62628401792887
+    },
+    "trend_slope": {
+      "threshold": 0.0001,
+      "score": 74.57278386964055
+    },
+    "volume_ratio": {
+      "threshold": 1.5,
+      "score": 74.57278386964055
+    },
+    "volume_surge": {
+      "threshold": 2.0,
+      "score": 74.57278386964055
+    },
+    "price_position": {
+      "threshold": 0.6,
+      "score": 75.36472912666876
+    }
+  }
+}

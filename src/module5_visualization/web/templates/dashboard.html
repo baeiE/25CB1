@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专业交易分析系统 - Module 5</title>
+    
+    <!-- CSS -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@8.4.0/dist/gridstack.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@8.4.0/dist/gridstack-extra.min.css" />
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/factor-panel.css">
+    
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gridstack@8.4.0/dist/gridstack-all.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- 顶部导航栏 -->
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <span class="brand-icon">📊</span>
+                专业交易分析系统
+            </a>
+            
+            <!-- 控制区 -->
+            <div class="navbar-controls">
+                <!-- 标的选择 -->
+                <div class="control-group">
+                    <label class="control-label">标的</label>
+                    <select id="symbolSelect" class="form-select form-select-sm">
+                        <option value="">选择标的...</option>
+                    </select>
+                </div>
+                
+                <!-- 日期选择 -->
+                <div class="control-group">
+                    <label class="control-label">日期</label>
+                    <select id="dateSelect" class="form-select form-select-sm">
+                        <option value="">选择日期...</option>
+                    </select>
+                </div>
+                
+                <!-- 周期选择 -->
+                <div class="control-group">
+                    <label class="control-label">周期</label>
+                    <div class="btn-group btn-group-sm" role="group" id="intervalButtons">
+                        <button type="button" class="btn btn-outline-light" data-interval="1m">1分</button>
+                        <button type="button" class="btn btn-outline-light" data-interval="5m">5分</button>
+                        <button type="button" class="btn btn-outline-light" data-interval="10m">10分</button>
+                        <button type="button" class="btn btn-outline-light" data-interval="30m">30分</button>
+                        <button type="button" class="btn btn-outline-light" data-interval="1h">1时</button>
+                        <button type="button" class="btn btn-outline-light" data-interval="1d">日K</button>
+                    </div>
+                </div>
+                
+                <!-- 布局切换 -->
+                <div class="control-group">
+                    <label class="control-label">布局</label>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button type="button" class="btn btn-outline-light layout-btn active" data-layout="trading">实盘</button>
+                        <button type="button" class="btn btn-outline-light layout-btn" data-layout="analysis">分析</button>
+                        <button type="button" class="btn btn-outline-light layout-btn" data-layout="multi">多标的</button>
+                        <button type="button" class="btn btn-outline-light layout-btn" data-layout="factor">因子</button>
+                    </div>
+                </div>
+                
+                <!-- 主题切换 -->
+                <div class="control-group">
+                    <button id="themeToggle" class="btn btn-sm btn-outline-light" title="切换主题">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </div>
+                
+                <!-- 全屏 -->
+                <div class="control-group">
+                    <button id="fullscreenBtn" class="btn btn-sm btn-outline-light" title="全屏">
+                        <span>⛶</span>
+                    </button>
+                </div>
+                
+                <!-- 状态指示 -->
+                <div class="control-group">
+                    <span class="status-indicator">
+                        <span class="status-dot offline" id="statusDot"></span>
+                        <span id="statusText">离线</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 主内容区 - GridStack容器 -->
+    <div class="dashboard-container">
+        <div class="grid-stack" id="dashboardGrid">
+            <!-- 组件将动态添加到这里 -->
+        </div>
+    </div>
+    
+    <!-- 预警通知容器 -->
+    <div id="alertContainer" class="alert-container"></div>
+    
+    <!-- 音频文件（预加载） -->
+    <audio id="alertSound" preload="auto">
+        <source src="/static/audio/alert.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- 加载指示器 -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">加载中...</span>
+        </div>
+        <div class="loading-text">加载中...</div>
+    </div>
+    
+    <!-- JavaScript - 按依赖顺序加载 -->
+    <!-- 工具函数 -->
+    <script src="/static/js/utils/indicators.js"></script>
+    <script src="/static/js/utils/audio.js"></script>
+    <script src="/static/js/utils/export.js"></script>
+    
+    <!-- 布局管理 -->
+    <script src="/static/js/layouts/presets.js"></script>
+    <script src="/static/js/layouts/grid-manager.js"></script>
+    
+    <!-- 组件 -->
+    <script src="/static/js/components/base-component.js"></script>
+    <script src="/static/js/components/timeline-chart.js"></script>
+    <script src="/static/js/components/kline-chart.js"></script>
+    <script src="/static/js/components/money-flow.js"></script>
+    <script src="/static/js/components/orderbook-depth.js"></script>
+    <script src="/static/js/components/buysell-pressure.js"></script>
+    <script src="/static/js/components/l2-analysis.js"></script>
+    <script src="/static/js/components/multi-symbol.js"></script>
+    <script src="/static/js/components/ranking-panel.js"></script>
+    <script src="/static/js/components/alert-system.js"></script>
+    <script src="/static/js/components/technical-indicators.js"></script>
+    <script src="/static/js/components/factor-selector.js"></script>
+    <script src="/static/js/components/parameter-panel.js"></script>
+    <script src="/static/js/components/signal-editor.js"></script>
+    <script src="/static/js/components/range-breakout-chart.js"></script>
+    
+    <!-- 主应用 -->
+    <script src="/static/js/dashboard-main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,113 @@
+{
+  "date": "2025-10-15",
+  "thresholds": {
+    "watch_to_alert": {
+      "T1": {
+        "gain_pct": 0.5,
+        "volume_ratio": 2.0
+      },
+      "T2": {
+        "gain_pct": 0.8,
+        "volume_ratio": 1.8
+      },
+      "T3": {
+        "gain_pct": 1.0,
+        "volume_ratio": 1.5
+      },
+      "T4": {
+        "gain_pct": 1.2,
+        "volume_ratio": 1.3
+      },
+      "T5": {
+        "gain_pct": 1.5,
+        "volume_ratio": 1.2
+      },
+      "T6": {
+        "gain_pct": 1.0,
+        "volume_ratio": 1.2
+      }
+    },
+    "alert_to_pump": {
+      "T1": {
+        "gain_pct": 1.0,
+        "volume_ratio": 3.0,
+        "acceleration": 0.0005
+      },
+      "T2": {
+        "gain_pct": 1.5,
+        "volume_ratio": 2.5,
+        "big_order_inflow": 0
+      },
+      "T3": {
+        "gain_pct": 2.0,
+        "volume_ratio": 2.0,
+        "breakout": true
+      },
+      "T4": {
+        "gain_pct": 2.5,
+        "volume_ratio": 1.8
+      },
+      "T5": {
+        "gain_pct": 3.0,
+        "volume_ratio": 1.5
+      },
+      "T6": {
+        "gain_pct": 2.0,
+        "volume_ratio": 1.3
+      }
+    },
+    "hold_to_slow": {
+      "T1": {
+        "volume_drop": 0.4,
+        "acceleration": -0.0003
+      },
+      "T2": {
+        "volume_drop": 0.5,
+        "price_drop": 0.3
+      },
+      "T3": {
+        "gain_speed_drop": true,
+        "big_order_outflow": true
+      },
+      "T4": {
+        "stagnation_sec": 30
+      },
+      "T5": {
+        "price_from_peak": -0.5
+      },
+      "T6": {
+        "gain_speed_negative": true
+      }
+    },
+    "slow_to_sell": {
+      "T1": {
+        "price_drop": 0.5,
+        "volume_crash": true
+      },
+      "T2": {
+        "price_drop": 0.8,
+        "rsi_drop": true
+      },
+      "T3": {
+        "price_above_buy": 1.0
+      },
+      "T4": {
+        "trend_negative": true,
+        "below_ma": true
+      },
+      "T5": {
+        "price_from_peak": -3.0
+      },
+      "T6": {
+        "momentum_negative": true
+      }
+    }
+  },
+  "metrics": {
+    "score": 0,
+    "total_trades": 0,
+    "total_return": 0,
+    "win_rate": 0
+  },
+  "saved_at": "2025-12-09T16:52:37.261091"
+}

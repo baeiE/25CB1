@@ -1,0 +1,168 @@
+# 因子参数统一配置文件
+# 用于Module 3批量计算和Module 2.5流式计算
+# 调整参数后需要重新加载（API: POST /api/params/reload）
+
+# ==================== 价格动能因子（3个） ====================
+
+InstantReturn:
+  lookback_seconds: 10  # 回看秒数
+  enabled: true
+  category: price
+  description: "瞬时收益率 - 短期价格变化率"
+  
+Acceleration:
+  window: 10  # 滚动窗口大小
+  enabled: true
+  category: price
+  description: "加速度 - 价格变化的二阶导数"
+  
+PriceBreakout:
+  window: 20  # 滚动窗口大小
+  enabled: true
+  category: price
+  description: "价格突破 - 创新高次数"
+
+# ==================== 量能特征因子（3个） ====================
+
+BigOrderInflow:
+  big_order_threshold: 500000  # 大单阈值（元）
+  window: 20  # 滚动窗口
+  enabled: true
+  category: volume
+  description: "大单流入率 - 大资金流入比例"
+  
+VolumeConcentration:
+  window: 20  # 滚动窗口
+  enabled: true
+  category: volume
+  description: "量能聚集度 - 成交量波动性"
+  
+VPDivergence:
+  window: 20  # 滚动窗口
+  enabled: true
+  category: volume
+  description: "量价背离度 - 价格与成交量背离程度"
+
+# ==================== 订单流因子（3个） ====================
+
+OrderEatingSpeed:
+  window: 10  # 滚动窗口
+  enabled: true
+  category: orderflow
+  description: "吃单速度 - 主动成交速度"
+  
+OrderWallStability:
+  window: 20  # 滚动窗口
+  enabled: true
+  category: orderflow
+  description: "订单墙稳定性 - 挂单稳定程度"
+  
+BigOrderRatio:
+  big_order_threshold: 1000000  # 大单阈值（元）
+  window: 10  # 滚动窗口
+  enabled: true
+  category: orderflow
+  description: "大单比例 - 大单占比"
+
+# ==================== 拉升专用因子（3个） ====================
+
+PulseIntensity:
+  threshold_amount: 500000  # 大单金额阈值（元）
+  interval_sec: 1  # 时间间隔阈值（秒）
+  consecutive: 3  # 连续次数
+  enabled: true
+  category: surge
+  description: "脉冲强度 - 连续大单脉冲信号"
+  
+VolumeImpulse:
+  window_sec: 10  # 当前窗口（秒）
+  baseline_sec: 300  # 基准窗口（秒）
+  enabled: true
+  category: surge
+  description: "量能冲击 - 成交量突增程度"
+  
+ExhaustionCounter:
+  window_seconds: 30  # 重采样窗口（秒）
+  enabled: true
+  category: surge
+  description: "衰竭计数 - 量价背离连续次数"
+
+# ==================== 市场情绪因子（2个） ====================
+
+FollowStrength:
+  small_order_threshold: 50000  # 中小单阈值（元）
+  window: 20  # 滚动窗口
+  enabled: true
+  category: composite
+  description: "跟随强度 - 中小单买入占比"
+  
+ChaseRisk:
+  atr_period: 14  # ATR周期
+  vwap_window: 20  # VWAP窗口
+  enabled: true
+  category: composite
+  description: "追涨风险 - 追高风险程度"
+
+# ==================== 技术指标因子（4个） ====================
+
+VWAP:
+  window: 20  # 计算窗口
+  enabled: true
+  category: technical
+  description: "成交量加权均价"
+  
+BigOrderWithdraw:
+  big_order_threshold: 1000000  # 大单阈值（元）
+  window: 10  # 滚动窗口
+  enabled: true
+  category: technical
+  description: "大单撤单 - 大单撤单比例"
+  
+RSI14:
+  period: 14  # RSI周期
+  enabled: true
+  category: technical
+  description: "RSI相对强弱指标"
+  
+Momentum:
+  period: 20  # 动量周期
+  enabled: true
+  category: technical
+  description: "动量 - N期收益率"
+
+# ==================== 辅助因子（不在18个核心因子中） ====================
+
+BidAskRatio:
+  window: 20
+  enabled: false
+  category: composite
+  description: "买卖比 - 买卖盘力量对比"
+  
+MoneyFlow:
+  window: 20
+  enabled: false
+  category: composite
+  description: "资金流向 - 净资金流入"
+
+# ==================== 全局配置 ====================
+
+global_settings:
+  # 默认禁用的因子
+  disabled_factors: []
+  
+  # 批量计算配置
+  batch_calculation:
+    default_window_minutes: 5  # 默认计算最近5分钟
+    parallel_workers: 4  # 并行计算线程数
+    
+  # 流式计算配置
+  streaming_calculation:
+    buffer_size: 30  # 滑动窗口大小（秒）
+    flush_interval: 1  # 写入数据库间隔（秒）
+    
+  # 数据源优先级
+  data_source_priority:
+    - L10  # 订单簿（优先）
+    - L2   # 逐笔成交
+    - L1   # 分钟K线（备选）
+

@@ -1,0 +1,220 @@
+backtest:
+  commission_rate: 0.0003
+  initial_capital: 100000
+  max_position_pct: 0.3
+  slippage: 0.0001
+  stop_loss: -0.02
+  take_profit: 0.05
+daily_training:
+  enabled: true
+  min_samples_per_day: 10
+  split_by_date: true
+  test_ratio: 0.15
+  train_ratio: 0.7
+  val_ratio: 0.15
+data_quality:
+  gap_tolerance: 30
+  min_daily_completeness: 10
+  min_segment_duration: 180
+database:
+  config_path: ../../../configs/database.yaml
+factors:
+  core_factors:
+  - InstantReturn
+  - Acceleration
+  - PriceBreakout
+  - BigOrderInflow
+  - VolumeConcentration
+  - VPDivergence
+  - OrderEatingSpeed
+  - OrderWallStability
+  - BigOrderWithdraw
+  - FollowStrength
+  - ChaseRisk
+  - PulseIntensity
+  - ExhaustionCounter
+  - VWAP
+  - BigOrderRatio
+  - VolumeImpulse
+  - RSI14
+  - Momentum
+  # 区间趋势因子（新增）
+  trend_factors:
+  - Trend_40s
+  - Trend_90s
+  - Trend_1m
+  - Trend_5m
+  - Trend_15m
+  - Trend_30m
+  - Trend_1h
+  - HierarchicalTrend
+  - Pullback_1m
+  - Pullback_5m
+  - Pullback_15m
+labeling:
+  big_order_threshold: 0.25
+  end_retreat_threshold: 0.002
+  exhaustion_threshold: 2
+  lookforward_window: 60
+  surge_threshold: 0.003
+  volume_surge_ratio: 1.5
+logging:
+  file: logs/module8.log
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  level: INFO
+model:
+  attention_dim: 32
+  dropout: 0.3
+  hidden_dim: 64
+  input_dim: 18
+  num_layers: 2
+  seq_length: 30
+model_comparison:
+  enabled: true
+  metrics:
+  - accuracy
+  - precision
+  - recall
+  - f1_score
+  - sharpe_ratio
+  - max_drawdown
+  models_to_compare:
+  - lstm_attention
+  - xgboost_daily
+  test_days: 30
+realtime:
+  feature_cache_size: 100
+  max_concurrent_symbols: 30
+  prediction_threshold:
+    end_prob: 0.55
+    surge_prob: 0.65
+  update_interval: 5
+scoring:
+  auto_restart_on_failure: true
+  auto_start: true
+  enabled: true
+  factor_groups:
+    order_flow:
+    - OrderEatingSpeed
+    - OrderWallStability
+    - BigOrderRatio
+    price_momentum:
+    - InstantReturn
+    - Acceleration
+    - PriceBreakout
+    sentiment:
+    - FollowStrength
+    - ChaseRisk
+    surge_factors:
+    - PulseIntensity
+    - VolumeImpulse
+    - ExhaustionCounter
+    volume:
+    - BigOrderInflow
+    - VolumeConcentration
+    - VPDivergence
+    # 区间趋势因子（新增）
+    trend_factors:
+    - Trend_40s
+    - Trend_90s
+    - Trend_1m
+    - Trend_5m
+    - Trend_15m
+    - Trend_30m
+    - Trend_1h
+    - HierarchicalTrend
+  factor_sources:
+    fallback_to_batch: true
+    max_factor_age: 60
+    prefer_realtime: true
+  # 流式因子配置（Module 2.5 实时计算）
+  use_streaming_factors: true
+  streaming_factor_max_age: 30   # 流式因子有效期（秒）
+  health_check_interval: 60
+  interval_seconds: 5      # 缩短到5秒（原30秒）
+  max_symbols: 50
+  min_score_threshold: 75  # 降低阈值（原90）
+  resonance:
+    enabled: true
+    min_factor_threshold: 1.0
+    min_positive_factors: 3
+  # 组权重配置（含区间因子）
+  group_weights:
+    model_confidence: 0.20
+    price_momentum: 0.15
+    volume: 0.15
+    order_flow: 0.12
+    surge_factors: 0.13
+    sentiment: 0.05
+    trend_factors: 0.20    # 区间趋势因子20%
+  # 区间因子独立权重
+  trend_factor_weights:
+    Trend_40s: 0.015
+    Trend_90s: 0.015
+    Trend_1m: 0.025
+    Trend_5m: 0.04         # 核心确认周期
+    Trend_15m: 0.03
+    Trend_30m: 0.02
+    Trend_1h: 0.015
+    HierarchicalTrend: 0.04
+  weights:
+    composite_score: 0.8
+    prob_surge: 0.1
+    signal_strength: 0.1
+  optimized_weights:
+    prob_surge: 0.1
+    signal_strength: 0.1
+    composite_score: 0.8
+  use_optimized: true
+  use_factor_weights: true  # 启用独立因子权重模式
+training:
+  batch_size: 64
+  early_stopping_patience: 15
+  epochs: 100
+  learning_rate: 0.0005
+  lr_scheduler:
+    factor: 0.5
+    min_lr: 1.0e-05
+    patience: 7
+  test_split: 0.15
+  use_scaler: false
+  validation_split: 0.15
+web:
+  debug: false
+  host: 0.0.0.0
+  port: 8008
+xgboost:
+  colsample_bytree: 0.8
+  gamma: 0
+  learning_rate: 0.05
+  max_depth: 6
+  min_child_weight: 1
+  n_estimators: 200
+  reg_alpha: 0
+  reg_lambda: 1
+  subsample: 0.8
+
+optimization:
+  trend_weights_range:
+    Trend_5m_min: 0.02
+    Trend_5m_max: 0.08
+    Trend_15m_min: 0.01
+    Trend_15m_max: 0.05
+    HierarchicalTrend_min: 0.02
+    HierarchicalTrend_max: 0.08
+  min_confirm_count_range: [2, 4]
+  optimization_metric: sharpe_ratio
+  constraints:
+    min_win_rate: 0.55
+    min_trades: 10
+  n_trials: 30
+
+hierarchical_signal:
+  enabled: true
+  interval_seconds: 5
+  lookback_minutes: 60
+  use_factor_values: true
+  strong_buy_threshold: 70
+  buy_threshold: 60
+  sell_threshold: 40
+  min_up_trends: 2

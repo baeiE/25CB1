@@ -1,0 +1,365 @@
+/**
+ * 因子面板样式
+ */
+
+.factor-selector-container {
+    padding: 15px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.factor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #30363d;
+}
+
+.factor-header h5 {
+    margin: 0;
+    color: #c9d1d9;
+}
+
+.factor-actions button {
+    margin-left: 5px;
+}
+
+.display-mode-selector {
+    margin-bottom: 15px;
+}
+
+.display-mode-selector .form-label {
+    color: #8b949e;
+    font-size: 0.875rem;
+    margin-bottom: 5px;
+}
+
+.factor-groups {
+    margin-bottom: 15px;
+}
+
+.factor-group {
+    margin-bottom: 10px;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.factor-group.collapsed .group-content {
+    display: none;
+}
+
+.factor-group.collapsed .group-icon {
+    transform: rotate(-90deg);
+}
+
+.group-header {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-left: 3px solid #58a6ff;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px 6px 0 0;
+    transition: background 0.2s;
+}
+
+.group-header:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.group-title {
+    display: flex;
+    align-items: center;
+    color: #c9d1d9;
+}
+
+.group-icon {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 0.75rem;
+    transition: transform 0.2s;
+}
+
+.group-content {
+    padding: 8px 12px;
+}
+
+.factor-item {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+}
+
+.factor-item:last-child {
+    border-bottom: none;
+}
+
+.factor-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+    color: #c9d1d9;
+    font-size: 0.875rem;
+}
+
+.factor-label:hover {
+    color: #58a6ff;
+}
+
+.factor-checkbox {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.factor-name {
+    flex: 1;
+}
+
+.factor-unit {
+    margin-left: 5px;
+    font-size: 0.75rem;
+}
+
+.selected-count {
+    text-align: center;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+}
+
+.hover-info-card {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    background: rgba(13, 17, 23, 0.65);
+}
+
+.hover-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: #8b949e;
+}
+
+.hover-factor-values {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #c9d1d9;
+}
+
+.hover-factor-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(48, 54, 61, 0.4);
+}
+
+.hover-factor-row:last-child {
+    border-bottom: none;
+}
+
+.factor-name-label {
+    font-weight: 600;
+}
+
+.factor-value-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.hover-placeholder {
+    text-align: center;
+    color: #6e7681;
+    padding: 6px 0;
+}
+
+.imputed-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: #ffb347;
+    border: 1px solid rgba(255, 179, 71, 0.5);
+    border-radius: 3px;
+    padding: 0 4px;
+    line-height: 1.2;
+}
+
+/* 参数调整面板 */
+.parameter-panel-container {
+    padding: 15px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.parameter-panel-container h5 {
+    color: #c9d1d9;
+    margin-bottom: 15px;
+}
+
+.factor-param {
+    margin-bottom: 20px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 6px;
+    border: 1px solid #30363d;
+}
+
+.factor-param label {
+    display: block;
+    color: #8b949e;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+}
+
+.param-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.param-controls input[type="range"] {
+    flex: 1;
+}
+
+.param-controls input[type="number"] {
+    width: 80px;
+    padding: 4px 8px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    color: #c9d1d9;
+}
+
+.param-controls .unit {
+    color: #8b949e;
+    font-size: 0.875rem;
+}
+
+.param-actions {
+    margin-top: 20px;
+}
+
+.param-actions button {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.backtest-results {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(88, 166, 255, 0.1);
+    border-radius: 6px;
+    border: 1px solid #58a6ff;
+}
+
+.backtest-results h6 {
+    color: #58a6ff;
+    margin-bottom: 10px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    color: #c9d1d9;
+    font-size: 0.875rem;
+}
+
+.result-item .label {
+    color: #8b949e;
+}
+
+.result-item .value {
+    font-weight: 600;
+}
+
+.result-item .value.positive {
+    color: #3fb950;
+}
+
+.result-item .value.negative {
+    color: #f85149;
+}
+
+/* 信号编辑器 */
+.signal-editor-container {
+    padding: 15px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.signal-editor-container h5 {
+    color: #c9d1d9;
+    margin-bottom: 15px;
+}
+
+.signal-section {
+    margin-bottom: 20px;
+}
+
+.signal-section h6 {
+    color: #8b949e;
+    font-size: 0.875rem;
+    margin-bottom: 10px;
+}
+
+.signal-rule {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+}
+
+.signal-rule select,
+.signal-rule input {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    color: #c9d1d9;
+    padding: 4px 8px;
+}
+
+.signal-rule .factor-select {
+    flex: 1;
+}
+
+.signal-rule .operator-select {
+    width: 60px;
+}
+
+.signal-rule .threshold-input {
+    width: 80px;
+}
+
+.signal-rule .remove-btn {
+    padding: 2px 8px;
+    font-size: 0.75rem;
+}
+
+.add-rule-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.logic-selector {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.logic-selector .btn-group {
+    width: 100%;
+}
+

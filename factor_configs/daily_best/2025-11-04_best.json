@@ -1,0 +1,100 @@
+{
+  "symbol": "127096.SZ",
+  "weights": {
+    "InstantReturn": 0.07085565286398549,
+    "VolumeImpulse": 0.056684522291188394,
+    "Momentum": 0.08502678343678258,
+    "Acceleration": 0.07085565286398549,
+    "PriceAccelRate": 0.07085565286398549,
+    "PriceBreakout": 0.0512428081512343,
+    "RSI14": 0.04251339171839129,
+    "KDJ": 0.036136382960632596,
+    "MACD": 0.04818184394751013,
+    "MA5": 0.03542782643199274,
+    "MA10": 0.03542782643199274,
+    "RealizedVol": 0.028342261145594197,
+    "OrderFlowDiverge": 0.04959895700478985,
+    "OrderEatingSpeed": 0.04959895700478985,
+    "BigOrderWithdraw": 0.04251339171839129,
+    "MoneyFlow": 0.04251339171839129,
+    "VPR": 0.04251339171839129,
+    "VPR_1m": 0.03542782643199274,
+    "VPDivergence": 0.03542782643199274,
+    "JumpFlag": 0.03542782643199274,
+    "ExhaustionCounter": 0.03542782643199274
+  },
+  "score": 51.42574316990918,
+  "stats": {
+    "total_trades": 1,
+    "winning_trades": 1,
+    "losing_trades": 0,
+    "win_rate": 1.0,
+    "total_pnl": 10833.30504409736,
+    "total_return_pct": 0.01083330504409736,
+    "max_drawdown_pct": 0.0003794515927353641,
+    "sharpe_ratio": 0,
+    "avg_pnl": 10833.30504409736,
+    "trades": [
+      {
+        "type": "BUY",
+        "timestamp": "2025-11-04T09:54:46",
+        "price": 159.1699154,
+        "quantity": 5960,
+        "commission": 284.5958087352,
+        "score": 57.00463852495954
+      },
+      {
+        "type": "SELL",
+        "timestamp": "2025-11-04T14:56:16",
+        "price": 161.052,
+        "quantity": 5960,
+        "commission": 287.9321799023999,
+        "pnl": 10833.30504409736,
+        "pnl_pct": 0.011419674547115828,
+        "score": 0,
+        "forced_close": true
+      }
+    ],
+    "equity_curve": [
+      {
+        "timestamp": "2025-11-04T09:30:22",
+        "equity": 1000000,
+        "cash": 1000000,
+        "position_value": 0
+      },
+      {
+        "timestamp": "2025-11-04T09:30:46",
+        "equity": 1000000,
+        "cash": 1000000,
+        "position_value": 0
+      },
+      {
+        "timestamp": "2025-11-04T09:34:10",
+        "equity": 1000000,
+        "cash": 1000000,
+        "position_value": 0
+      },
+      {
+        "timestamp": "2025-11-04T09:54:46",
+        "equity": 999620.5484072646,
+        "cash": 51062.70840726467,
+        "position_value": 948557.84
+      },
+      {
+        "timestamp": "2025-11-04T09:54:47",
+        "equity": 999715.9084072646,
+        "cash": 51062.70840726467,
+        "position_value": 948653.2
+      },
+      {
+        "timestamp": "2025-11-04T10:05:46",
+        "equity": 1006355.3484072646,
+        "cash": 51062.70840726467,
+        "position_value": 955292.6399999999
+      }
+    ]
+  },
+  "iteration": 14,
+  "date": "2025-11-04",
+  "saved_at": "2025-12-06T07:49:39.663269"
+}

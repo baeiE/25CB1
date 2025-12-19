@@ -1,0 +1,379 @@
+{
+  "success": true,
+  "stats": {
+    "date_range": "2025-10-30 ~ 2025-12-10",
+    "trading_days": 9,
+    "total_trades": 14,
+    "win_trades": 6,
+    "lose_trades": 8,
+    "win_rate": 42.9,
+    "cumulative_return": -6.44,
+    "final_equity": 98068.23,
+    "total_return_pct": -1.93,
+    "sharpe_ratio": -5.42,
+    "max_drawdown_pct": 2.84,
+    "avg_win": 1.047,
+    "avg_lose": -1.59,
+    "profit_factor": 0.49,
+    "avg_daily_trades": 0.9
+  },
+  "daily_results": [
+    {
+      "date": "2025-10-30",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-10-31",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-11-04",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-11-05",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-11-06",
+      "trades_count": 1,
+      "total_pnl_pct": 3.123,
+      "win_rate": 100.0,
+      "trades": [
+        {
+          "symbol": "123234.SZ",
+          "entry_time": "2025-11-06 09:32:11",
+          "exit_time": "2025-11-06 09:37:10",
+          "entry_price": 192.835,
+          "exit_price": 198.974,
+          "pnl": 3.183,
+          "net_pnl": 3.123,
+          "reason": "timeout",
+          "hold_seconds": 299.0
+        }
+      ]
+    },
+    {
+      "date": "2025-11-07",
+      "trades_count": 2,
+      "total_pnl_pct": -0.198,
+      "win_rate": 50.0,
+      "trades": [
+        {
+          "symbol": "113687.SH",
+          "entry_time": "2025-11-07 09:42:31",
+          "exit_time": "2025-11-07 09:47:31",
+          "entry_price": 426.9,
+          "exit_price": 428.019,
+          "pnl": 0.262,
+          "net_pnl": 0.202,
+          "reason": "timeout",
+          "hold_seconds": 300.0
+        },
+        {
+          "symbol": "123259.SZ",
+          "entry_time": "2025-11-07 09:57:23",
+          "exit_time": "2025-11-07 10:02:22",
+          "entry_price": 147.571,
+          "exit_price": 147.068,
+          "pnl": -0.34,
+          "net_pnl": -0.4,
+          "reason": "timeout",
+          "hold_seconds": 299.0
+        }
+      ]
+    },
+    {
+      "date": "2025-11-08",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-11-09",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-11-10",
+      "trades_count": 1,
+      "total_pnl_pct": -2.39,
+      "win_rate": 0.0,
+      "trades": [
+        {
+          "symbol": "123234.SZ",
+          "entry_time": "2025-11-10 09:34:01",
+          "exit_time": "2025-11-10 09:37:31",
+          "entry_price": 200.573,
+          "exit_price": 195.899,
+          "pnl": -2.33,
+          "net_pnl": -2.39,
+          "reason": "stop_loss",
+          "hold_seconds": 210.0
+        }
+      ]
+    },
+    {
+      "date": "2025-11-11",
+      "trades_count": 1,
+      "total_pnl_pct": 1.978,
+      "win_rate": 100.0,
+      "trades": [
+        {
+          "symbol": "113575.SH",
+          "entry_time": "2025-11-11 09:33:39",
+          "exit_time": "2025-11-11 09:38:39",
+          "entry_price": 216.843,
+          "exit_price": 221.262,
+          "pnl": 2.038,
+          "net_pnl": 1.978,
+          "reason": "timeout",
+          "hold_seconds": 300.0
+        }
+      ]
+    },
+    {
+      "date": "2025-11-13",
+      "trades_count": 2,
+      "total_pnl_pct": -3.491,
+      "win_rate": 0.0,
+      "trades": [
+        {
+          "symbol": "113575.SH",
+          "entry_time": "2025-11-13 09:37:30",
+          "exit_time": "2025-11-13 09:41:18",
+          "entry_price": 258.621,
+          "exit_price": 252.724,
+          "pnl": -2.28,
+          "net_pnl": -2.34,
+          "reason": "stop_loss",
+          "hold_seconds": 228.0
+        },
+        {
+          "symbol": "113593.SH",
+          "entry_time": "2025-11-13 09:37:42",
+          "exit_time": "2025-11-13 09:42:39",
+          "entry_price": 145.221,
+          "exit_price": 143.637,
+          "pnl": -1.091,
+          "net_pnl": -1.151,
+          "reason": "timeout",
+          "hold_seconds": 297.0
+        }
+      ]
+    },
+    {
+      "date": "2025-11-18",
+      "trades_count": 2,
+      "total_pnl_pct": -2.153,
+      "win_rate": 50.0,
+      "trades": [
+        {
+          "symbol": "127019.SZ",
+          "entry_time": "2025-11-18 09:53:38",
+          "exit_time": "2025-11-18 09:57:59",
+          "entry_price": 232.38,
+          "exit_price": 226.936,
+          "pnl": -2.343,
+          "net_pnl": -2.403,
+          "reason": "stop_loss",
+          "hold_seconds": 261.0
+        },
+        {
+          "symbol": "127070.SZ",
+          "entry_time": "2025-11-18 09:53:39",
+          "exit_time": "2025-11-18 09:58:13",
+          "entry_price": 289.988,
+          "exit_price": 290.888,
+          "pnl": 0.31,
+          "net_pnl": 0.25,
+          "reason": "timeout",
+          "hold_seconds": 274.0
+        }
+      ]
+    },
+    {
+      "date": "2025-12-04",
+      "trades_count": 1,
+      "total_pnl_pct": 0.096,
+      "win_rate": 100.0,
+      "trades": [
+        {
+          "symbol": "113575.SH",
+          "entry_time": "2025-12-04 09:31:48",
+          "exit_time": "2025-12-04 09:36:48",
+          "entry_price": 232.289,
+          "exit_price": 232.651,
+          "pnl": 0.156,
+          "net_pnl": 0.096,
+          "reason": "timeout",
+          "hold_seconds": 300.0
+        }
+      ]
+    },
+    {
+      "date": "2025-12-08",
+      "trades_count": 0,
+      "total_pnl_pct": 0,
+      "win_rate": 0,
+      "trades": []
+    },
+    {
+      "date": "2025-12-09",
+      "trades_count": 2,
+      "total_pnl_pct": -0.692,
+      "win_rate": 50.0,
+      "trades": [
+        {
+          "symbol": "113575.SH",
+          "entry_time": "2025-12-09 09:34:22.746291",
+          "exit_time": "2025-12-09 09:39:20",
+          "entry_price": 259.015,
+          "exit_price": 255.742,
+          "pnl": -1.263,
+          "net_pnl": -1.323,
+          "reason": "timeout",
+          "hold_seconds": 297.253709
+        },
+        {
+          "symbol": "128116.SZ",
+          "entry_time": "2025-12-09 09:34:22.723530",
+          "exit_time": "2025-12-09 09:39:20",
+          "entry_price": 158.235,
+          "exit_price": 159.328,
+          "pnl": 0.691,
+          "net_pnl": 0.631,
+          "reason": "timeout",
+          "hold_seconds": 297.27647
+        }
+      ]
+    },
+    {
+      "date": "2025-12-10",
+      "trades_count": 2,
+      "total_pnl_pct": -2.709,
+      "win_rate": 0.0,
+      "trades": [
+        {
+          "symbol": "113672.SH",
+          "entry_time": "2025-12-10 09:34:33.709397",
+          "exit_time": "2025-12-10 09:37:38",
+          "entry_price": 177.78,
+          "exit_price": 173.983,
+          "pnl": -2.136,
+          "net_pnl": -2.196,
+          "reason": "stop_loss",
+          "hold_seconds": 184.290603
+        },
+        {
+          "symbol": "128116.SZ",
+          "entry_time": "2025-12-10 09:42:52.162151",
+          "exit_time": "2025-12-10 09:47:52",
+          "entry_price": 142.569,
+          "exit_price": 141.924,
+          "pnl": -0.453,
+          "net_pnl": -0.513,
+          "reason": "timeout",
+          "hold_seconds": 299.837849
+        }
+      ]
+    }
+  ],
+  "equity_curve": [
+    {
+      "date": "2025-10-30",
+      "equity": 100000.0,
+      "cumulative_pnl": 0
+    },
+    {
+      "date": "2025-10-31",
+      "equity": 100000.0,
+      "cumulative_pnl": 0
+    },
+    {
+      "date": "2025-11-04",
+      "equity": 100000.0,
+      "cumulative_pnl": 0
+    },
+    {
+      "date": "2025-11-05",
+      "equity": 100000.0,
+      "cumulative_pnl": 0
+    },
+    {
+      "date": "2025-11-06",
+      "equity": 100936.9,
+      "cumulative_pnl": 3.12
+    },
+    {
+      "date": "2025-11-07",
+      "equity": 100876.94,
+      "cumulative_pnl": 2.93
+    },
+    {
+      "date": "2025-11-08",
+      "equity": 100876.94,
+      "cumulative_pnl": 2.93
+    },
+    {
+      "date": "2025-11-09",
+      "equity": 100876.94,
+      "cumulative_pnl": 2.93
+    },
+    {
+      "date": "2025-11-10",
+      "equity": 100153.66,
+      "cumulative_pnl": 0.54
+    },
+    {
+      "date": "2025-11-11",
+      "equity": 100747.97,
+      "cumulative_pnl": 2.51
+    },
+    {
+      "date": "2025-11-13",
+      "equity": 99692.83,
+      "cumulative_pnl": -0.98
+    },
+    {
+      "date": "2025-11-18",
+      "equity": 99048.92,
+      "cumulative_pnl": -3.13
+    },
+    {
+      "date": "2025-12-04",
+      "equity": 99077.44,
+      "cumulative_pnl": -3.04
+    },
+    {
+      "date": "2025-12-08",
+      "equity": 99077.44,
+      "cumulative_pnl": -3.04
+    },
+    {
+      "date": "2025-12-09",
+      "equity": 98871.76,
+      "cumulative_pnl": -3.73
+    },
+    {
+      "date": "2025-12-10",
+      "equity": 98068.23,
+      "cumulative_pnl": -6.44
+    }
+  ]
+}

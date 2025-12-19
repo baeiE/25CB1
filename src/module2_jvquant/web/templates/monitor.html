@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: jvQuant实时数据采集监控</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .status-card {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            background: white;
+        }
+        .step-card {
+            border-left: 4px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .step-card.success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .step-card.error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .step-card.warning {
+            border-left-color: #ffc107;
+            background: #fff3cd;
+        }
+        .step-card.pending {
+            border-left-color: #6c757d;
+            background: #e9ecef;
+        }
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .step-detail {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .status-pending { background: #6c757d; color: white; }
+        .status-success { background: #28a745; color: white; }
+        .status-error { background: #dc3545; color: white; }
+        .status-warning { background: #ffc107; color: black; }
+        .status-normal { background: #17a2b8; color: white; }
+        .status-abnormal { background: #ff6b6b; color: white; }
+        .status-info { background: #17a2b8; color: white; }  /* info状态用蓝色（提示性质） */
+        .data-level-table {
+            font-size: 0.9em;
+        }
+        .data-level-table td {
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand">
+                <i class="fas fa-chart-line"></i> Module 2: jvQuant实时数据采集监控
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- 自动调度器状态栏 -->
+        <div class="row mb-3" id="schedulerStatusBar" style="display: none;">
+            <div class="col-12">
+                <div class="alert alert-info" role="alert">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            <i class="fas fa-clock"></i> <strong>自动调度器</strong>
+                        </div>
+                        <div class="col-md-2">
+                            状态: <span class="badge bg-success" id="schedulerMode">自动</span>
+                        </div>
+                        <div class="col-md-3">
+                            <i class="fas fa-calendar-check"></i> 下次执行: <strong id="nextActionTime">-</strong>
+                        </div>
+                        <div class="col-md-3">
+                            <i class="fas fa-history"></i> 上次启动: <span id="lastStartTime">-</span>
+                        </div>
+                        <div class="col-md-2">
+                            采集中: <span class="badge" id="collectingStatus">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="row mb-3">
+            <div class="col-12 text-center">
+                <button class="btn btn-success btn-lg" id="startBtn" onclick="startCollection()">
+                    <i class="fas fa-play"></i> 启动采集
+                </button>
+                <button class="btn btn-danger btn-lg" id="stopBtn" onclick="stopCollection()" disabled>
+                    <i class="fas fa-stop"></i> 停止采集
+                </button>
+                <button class="btn btn-info btn-lg" onclick="loadSubscriptions()">
+                    <i class="fas fa-refresh"></i> 刷新订阅
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧：详细状态步骤 -->
+            <div class="col-md-6">
+                <div class="status-card">
+                    <h5><i class="fas fa-tasks"></i> 系统运行状态 (详细7步)</h5>
+                    <hr>
+                    
+                    <!-- 步骤1: 订阅标的 -->
+                    <div class="step-card pending" id="step1">
+                        <div class="step-title">
+                            <i class="fas fa-database"></i> 1. 订阅标的获取
+                            <span class="status-badge status-pending float-end" id="step1Status">待启动</span>
+                        </div>
+                        <div class="step-detail" id="step1Detail">
+                            标的数量: <strong id="step1Count">0</strong> | 
+                            来源: <span id="step1Source">-</span> | 
+                            时间: <span id="step1Time">-</span>
+                        </div>
+                        <div class="step-detail mt-1" id="step1Message"></div>
+                    </div>
+
+                    <!-- 步骤2: 服务器地址 -->
+                    <div class="step-card pending" id="step2">
+                        <div class="step-title">
+                            <i class="fas fa-server"></i> 2. WebSocket服务器连接
+                            <span class="status-badge status-pending float-end" id="step2Status">待启动</span>
+                        </div>
+                        <div class="step-detail" id="step2Detail">
+                            服务器IP: <code id="step2IP">-</code> | 
+                            时间: <span id="step2Time">-</span> |
+                            可用额度: <span id="availableQuota" style="font-weight: bold;">-</span>
+                        </div>
+                        <div class="step-detail mt-1" id="step2Message"></div>
+                    </div>
+
+                    <!-- 步骤3: 发送订阅 -->
+                    <div class="step-card pending" id="step3">
+                        <div class="step-title">
+                            <i class="fas fa-paper-plane"></i> 3. 订阅命令发送 (3独立通道)
+                            <span class="status-badge status-pending float-end" id="step3Status">待启动</span>
+                        </div>
+                        <div class="step-detail" id="step3Detail">
+                            已发送: <strong id="step3Count">0</strong> 个订阅 | 
+                            时间: <span id="step3Time">-</span>
+                        </div>
+                        <div class="step-detail mt-1" id="step3Message"></div>
+                        
+                        <!-- 3独立通道状态 -->
+                        <div class="mt-3" id="channelsContainer" style="display: none;">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <div class="card border-primary">
+                                        <div class="card-body p-2">
+                                            <h6 class="card-title mb-1">
+                                                <i class="fas fa-layer-group text-primary"></i> L1通道
+                                                <span class="badge" id="channelL1Status">-</span>
+                                            </h6>
+                                            <small class="text-muted">
+                                                <div><strong>连接:</strong> <span id="channelL1Connected">-</span></div>
+                                                <div><strong>接收:</strong> <span id="channelL1Received">0</span></div>
+                                                <div><strong>解析:</strong> <span id="channelL1Parsed">0</span></div>
+                                                <div><strong>写入:</strong> <span id="channelL1Written">0</span></div>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card border-success">
+                                        <div class="card-body p-2">
+                                            <h6 class="card-title mb-1">
+                                                <i class="fas fa-layer-group text-success"></i> L2通道
+                                                <span class="badge" id="channelL2Status">-</span>
+                                            </h6>
+                                            <small class="text-muted">
+                                                <div><strong>连接:</strong> <span id="channelL2Connected">-</span></div>
+                                                <div><strong>接收:</strong> <span id="channelL2Received">0</span></div>
+                                                <div><strong>解析:</strong> <span id="channelL2Parsed">0</span></div>
+                                                <div><strong>写入:</strong> <span id="channelL2Written">0</span></div>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card border-warning">
+                                        <div class="card-body p-2">
+                                            <h6 class="card-title mb-1">
+                                                <i class="fas fa-layer-group text-warning"></i> L10通道
+                                                <span class="badge" id="channelL10Status">-</span>
+                                            </h6>
+                                            <small class="text-muted">
+                                                <div><strong>连接:</strong> <span id="channelL10Connected">-</span></div>
+                                                <div><strong>接收:</strong> <span id="channelL10Received">0</span></div>
+                                                <div><strong>解析:</strong> <span id="channelL10Parsed">0</span></div>
+                                                <div><strong>写入:</strong> <span id="channelL10Written">0</span></div>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 步骤4: 接收推送 -->
+                    <div class="step-card pending" id="step4">
+                        <div class="step-title">
+                            <i class="fas fa-download"></i> 4. 数据推送接收
+                            <span class="status-badge status-pending float-end" id="step4Status">待启动</span>
+                        </div>
+                        <div class="step-detail" id="step4Detail">
+                            已接收: <strong id="step4Count">0</strong> 条消息 | 
+                            最后接收: <span id="step4LastTime">-</span>
+                        </div>
+                        <div class="step-detail mt-1" id="step4Message"></div>
+                    </div>
+
+                    <!-- 步骤5: 解析数据 -->
+                    <div class="step-card pending" id="step5">
+                        <div class="step-title">
+                            <i class="fas fa-cogs"></i> 5. 数据解析处理
+                        </div>
+                        <table class="table table-sm data-level-table mt-2 mb-0">
+                            <thead>
+                                <tr>
+                                    <th>级别</th>
+                                    <th>已解析</th>
+                                    <th>错误</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>L1</strong></td>
+                                    <td id="parse_L1_count">0</td>
+                                    <td id="parse_L1_errors">0</td>
+                                    <td><span class="status-badge status-pending" id="parse_L1_status">待启动</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L2</strong></td>
+                                    <td id="parse_L2_count">0</td>
+                                    <td id="parse_L2_errors">0</td>
+                                    <td><span class="status-badge status-pending" id="parse_L2_status">待启动</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L10</strong></td>
+                                    <td id="parse_L10_count">0</td>
+                                    <td id="parse_L10_errors">0</td>
+                                    <td><span class="status-badge status-pending" id="parse_L10_status">待启动</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 步骤6: 数据库写入 -->
+                    <div class="step-card pending" id="step6">
+                        <div class="step-title">
+                            <i class="fas fa-save"></i> 6. 数据库写入
+                        </div>
+                        <table class="table table-sm data-level-table mt-2 mb-0">
+                            <thead>
+                                <tr>
+                                    <th>类型</th>
+                                    <th>已写入</th>
+                                    <th>错误</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>L1主数据</strong></td>
+                                    <td id="db_L1_count">0</td>
+                                    <td id="db_L1_errors">0</td>
+                                    <td><span class="status-badge status-pending" id="db_L1_status">待启动</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L2逐笔</strong></td>
+                                    <td id="db_L2_count">0</td>
+                                    <td id="db_L2_errors">0</td>
+                                    <td><span class="status-badge status-pending" id="db_L2_status">待启动</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L10主数据</strong></td>
+                                    <td id="db_L10_count">0</td>
+                                    <td id="db_L10_errors">0</td>
+                                    <td><span class="status-badge status-pending" id="db_L10_status">待启动</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>档位数据</strong></td>
+                                    <td id="db_order_book_count">0</td>
+                                    <td id="db_order_book_errors">0</td>
+                                    <td><span class="status-badge status-pending" id="db_order_book_status">待启动</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 步骤7: 缓存状态 -->
+                    <div class="step-card pending" id="step7">
+                        <div class="step-title">
+                            <i class="fas fa-memory"></i> 7. 缓存状态
+                            <span class="status-badge status-pending float-end" id="step7Status">待启动</span>
+                        </div>
+                        <div class="step-detail" id="step7Detail">
+                            缓存大小: <strong id="step7BufferSize">0</strong> 条 | 
+                            刷新次数: <strong id="step7FlushCount">0</strong>
+                        </div>
+                        <div class="step-detail mt-1" id="step7Message"></div>
+                        
+                        <!-- L2快速通道状态 -->
+                        <div class="step-detail mt-2" style="padding-top: 10px; border-top: 1px solid #ddd;">
+                            <i class="fas fa-bolt text-warning"></i> <strong>L2快速通道:</strong> 
+                            <span id="l2BufferSize">0</span>条缓存 | 
+                            平均延迟: <span id="l2AvgLatency">0</span>ms |
+                            刷新: <span id="l2FlushCount">0</span>次
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：统计和订阅列表 -->
+            <div class="col-md-6">
+                <!-- 总体统计 -->
+                <div class="status-card">
+                    <h5><i class="fas fa-chart-bar"></i> 总体数据统计</h5>
+                    <hr>
+                    <div class="row text-center">
+                        <div class="col-6 mb-3">
+                            <h3 id="msgReceived">0</h3>
+                            <p>接收消息数</p>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h3 id="dataSaved">0</h3>
+                            <p>保存数据量</p>
+                        </div>
+                        <div class="col-6">
+                            <h3 id="parseRate">0%</h3>
+                            <p>解析成功率</p>
+                        </div>
+                        <div class="col-6">
+                            <h3 id="uptime">0:00:00</h3>
+                            <p>运行时长</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 订阅列表 -->
+                <div class="status-card">
+                    <h5><i class="fas fa-table"></i> 订阅列表</h5>
+                    <hr>
+                    <div id="subscriptionList" class="table-responsive">
+                        <p class="text-muted">正在加载...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 状态样式映射
+        const statusClassMap = {
+            'pending': 'pending',
+            'success': 'success',
+            'error': 'error',
+            'warning': 'warning',
+            'normal': 'normal',
+            'abnormal': 'abnormal',
+            'auto_configured': 'success',
+            'info': 'info'  // info状态显示为蓝色（提示性质）
+        };
+
+        const statusTextMap = {
+            'pending': '待启动',
+            'success': '成功',
+            'error': '错误',
+            'warning': '警告',
+            'normal': '正常',
+            'abnormal': '异常',
+            'auto_configured': '自动配置',
+            'auto_added': '自动添加',  // 自动添加标的
+            'manual': '手动',
+            'database': '数据库',
+            'info': '提示'  // 非交易时间的正常状态
+        };
+
+        // 加载订阅列表
+        function loadSubscriptions() {
+            fetch('/api/subscriptions')
+                .then(r => r.json())
+                .then(d => {
+                    if (d.status === 'success') {
+                        displaySubscriptions(d.data);
+                    } else {
+                        document.getElementById('subscriptionList').innerHTML = 
+                            `<p class="text-danger">加载失败: ${d.message || '未知错误'}</p>`;
+                    }
+                })
+                .catch(err => {
+                    console.error('Failed to load subscriptions:', err);
+                    document.getElementById('subscriptionList').innerHTML = 
+                        `<p class="text-danger">加载失败: ${err.message}</p>`;
+                });
+        }
+
+        // 显示订阅列表
+        function displaySubscriptions(subs) {
+            if (subs.length === 0) {
+                document.getElementById('subscriptionList').innerHTML = 
+                    '<p class="text-muted">暂无订阅数据，请在Module 1中添加标的</p>';
+                return;
+            }
+
+            let html = '<table class="table table-hover table-sm"><thead><tr>' +
+                       '<th>标的代码</th><th>标的名称</th><th>订阅级别</th></tr></thead><tbody>';
+            
+            subs.forEach(sub => {
+                let levels = sub.levels.map(l => 
+                    `<span class="badge bg-primary">${l}</span>`
+                ).join(' ');
+                
+                html += `<tr>
+                    <td><code>${sub.symbol}</code></td>
+                    <td>${sub.name}</td>
+                    <td>${levels}</td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table>';
+            document.getElementById('subscriptionList').innerHTML = html;
+        }
+
+        // 启动数据采集
+        function startCollection() {
+            if (confirm('确定要启动数据采集吗？')) {
+                fetch('/api/start', {method: 'POST'})
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d.status === 'success') {
+                            alert(d.message + '\n\n正在建立WebSocket连接，请稍候...');
+                            document.getElementById('startBtn').disabled = true;
+                            document.getElementById('stopBtn').disabled = false;
+
+                            // 等待8秒让WebSocket连接建立，然后更新状态
+                            setTimeout(() => {
+                                updateStatus();
+                            }, 8000);
+                        } else {
+                            alert('启动失败: ' + d.message);
+                        }
+                    })
+                    .catch(err => alert('启动失败: ' + err.message));
+            }
+        }
+
+        // 停止数据采集
+        function stopCollection() {
+            if (confirm('确定要停止数据采集吗？')) {
+                fetch('/api/stop', {method: 'POST'})
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d.status === 'success') {
+                            alert(d.message);
+                            document.getElementById('startBtn').disabled = false;
+                            document.getElementById('stopBtn').disabled = true;
+                            updateStatus();
+                        } else {
+                            alert('停止失败: ' + d.message);
+                        }
+                    })
+                    .catch(err => alert('停止失败: ' + err.message));
+            }
+        }
+
+        // 更新详细状态
+        function updateDetailedStatus(detailed) {
+            if (!detailed) return;
+            
+            // 步骤1: 订阅标的
+            updateStepStatus('step1', detailed.subscription.status);
+            document.getElementById('step1Status').textContent = statusTextMap[detailed.subscription.status] || detailed.subscription.status;
+            document.getElementById('step1Status').className = `status-badge status-${statusClassMap[detailed.subscription.status] || 'pending'} float-end`;
+            document.getElementById('step1Count').textContent = detailed.subscription.count;
+            
+            // 特殊处理来源显示
+            const sourceText = detailed.subscription.source === 'auto_added' ? '🤖 自动添加' : 
+                              detailed.subscription.source === 'manual' ? '手动' : 
+                              detailed.subscription.source === 'database' ? '数据库' :
+                              detailed.subscription.source || '-';
+            document.getElementById('step1Source').textContent = sourceText;
+            
+            document.getElementById('step1Time').textContent = detailed.subscription.timestamp || '-';
+            
+            // 如果是自动添加，用特殊样式高亮
+            const messageEl = document.getElementById('step1Message');
+            messageEl.textContent = detailed.subscription.message || '';
+            if (detailed.subscription.source === 'auto_added') {
+                messageEl.style.fontWeight = 'bold';
+                messageEl.style.color = '#28a745';
+            } else {
+                messageEl.style.fontWeight = 'normal';
+                messageEl.style.color = '#666';
+            }
+            
+            // 步骤2: 服务器连接
+            updateStepStatus('step2', detailed.server.status);
+            document.getElementById('step2Status').textContent = statusTextMap[detailed.server.status] || detailed.server.status;
+            document.getElementById('step2Status').className = `status-badge status-${statusClassMap[detailed.server.status] || 'pending'} float-end`;
+            document.getElementById('step2IP').textContent = detailed.server.ip || '-';
+            document.getElementById('step2Time').textContent = detailed.server.timestamp || '-';
+            document.getElementById('step2Message').textContent = detailed.server.message || '';
+            
+            // 步骤3: 订阅发送
+            updateStepStatus('step3', detailed.subscribe_send.status);
+            document.getElementById('step3Status').textContent = statusTextMap[detailed.subscribe_send.status] || detailed.subscribe_send.status;
+            document.getElementById('step3Status').className = `status-badge status-${statusClassMap[detailed.subscribe_send.status] || 'pending'} float-end`;
+            document.getElementById('step3Count').textContent = detailed.subscribe_send.sent_count;
+            document.getElementById('step3Time').textContent = detailed.subscribe_send.timestamp || '-';
+            document.getElementById('step3Message').textContent = detailed.subscribe_send.message || '';
+            
+            // 步骤4: 数据接收
+            updateStepStatus('step4', detailed.data_receive.status);
+            document.getElementById('step4Status').textContent = statusTextMap[detailed.data_receive.status] || detailed.data_receive.status;
+            document.getElementById('step4Status').className = `status-badge status-${statusClassMap[detailed.data_receive.status] || 'pending'} float-end`;
+            document.getElementById('step4Count').textContent = detailed.data_receive.total_received;
+            document.getElementById('step4LastTime').textContent = detailed.data_receive.last_receive_time || '-';
+            document.getElementById('step4Message').textContent = detailed.data_receive.message || '';
+            
+            // 步骤5: 数据解析
+            ['L1', 'L2', 'L10'].forEach(level => {
+                const data = detailed.parsing[level];
+                document.getElementById(`parse_${level}_count`).textContent = data.parsed;
+                document.getElementById(`parse_${level}_errors`).textContent = data.errors;
+                const statusEl = document.getElementById(`parse_${level}_status`);
+                statusEl.textContent = statusTextMap[data.status] || data.status;
+                statusEl.className = `status-badge status-${statusClassMap[data.status] || 'pending'}`;
+            });
+            
+            // 步骤6: 数据库写入
+            ['L1', 'L2', 'L10', 'order_book'].forEach(type => {
+                const data = detailed.database[type];
+                document.getElementById(`db_${type}_count`).textContent = data.written;
+                document.getElementById(`db_${type}_errors`).textContent = data.errors;
+                const statusEl = document.getElementById(`db_${type}_status`);
+                statusEl.textContent = statusTextMap[data.status] || data.status;
+                statusEl.className = `status-badge status-${statusClassMap[data.status] || 'pending'}`;
+            });
+            
+            // 步骤7: 缓存状态
+            updateStepStatus('step7', detailed.cache.status);
+            document.getElementById('step7Status').textContent = statusTextMap[detailed.cache.status] || detailed.cache.status;
+            document.getElementById('step7Status').className = `status-badge status-${statusClassMap[detailed.cache.status] || 'pending'} float-end`;
+            document.getElementById('step7BufferSize').textContent = detailed.cache.buffer_size;
+            document.getElementById('step7FlushCount').textContent = detailed.cache.flush_count;
+            document.getElementById('step7Message').textContent = detailed.cache.message || '';
+        }
+        
+        // 更新L2快速通道状态
+        function updateL2FastTrack(batch_stats) {
+            if (!batch_stats) return;
+            
+            document.getElementById('l2BufferSize').textContent = batch_stats.buffer_l2 || 0;
+            document.getElementById('l2AvgLatency').textContent = (batch_stats.l2_avg_latency || 0).toFixed(1);
+            document.getElementById('l2FlushCount').textContent = batch_stats.l2_flush_count || 0;
+            
+            // 延迟颜色提示
+            const latencyEl = document.getElementById('l2AvgLatency');
+            const latency = batch_stats.l2_avg_latency || 0;
+            if (latency > 50) {
+                latencyEl.style.color = 'red';
+                latencyEl.style.fontWeight = 'bold';
+            } else if (latency > 20) {
+                latencyEl.style.color = 'orange';
+            } else {
+                latencyEl.style.color = 'green';
+            }
+        }
+
+        // 更新步骤卡片样式
+        function updateStepStatus(stepId, status) {
+            const el = document.getElementById(stepId);
+            el.className = `step-card ${statusClassMap[status] || 'pending'}`;
+        }
+
+        // 更新调度器状态
+        function updateSchedulerStatus(scheduler) {
+            if (!scheduler || !scheduler.enabled) {
+                document.getElementById('schedulerStatusBar').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('schedulerStatusBar').style.display = 'block';
+            
+            // 更新模式
+            const modeText = {
+                'auto': '自动',
+                'manual': '手动',
+                'always': '常开'
+            };
+            const modeEl = document.getElementById('schedulerMode');
+            modeEl.textContent = modeText[scheduler.mode] || scheduler.mode;
+            modeEl.className = 'badge ' + (scheduler.mode === 'auto' ? 'bg-success' : 
+                                           scheduler.mode === 'manual' ? 'bg-secondary' : 'bg-warning');
+            
+            // 更新下次执行时间
+            const nextTime = scheduler.stats?.next_action_time || '-';
+            document.getElementById('nextActionTime').textContent = nextTime;
+            
+            // 更新上次启动时间
+            const lastStart = scheduler.stats?.last_start_time || '-';
+            document.getElementById('lastStartTime').textContent = lastStart;
+            
+            // 更新采集状态
+            const collectingEl = document.getElementById('collectingStatus');
+            collectingEl.textContent = scheduler.is_collecting ? '是' : '否';
+            collectingEl.className = 'badge ' + (scheduler.is_collecting ? 'bg-success' : 'bg-secondary');
+        }
+
+        // 更新状态
+        function updateStatus() {
+            fetch('/api/status')
+                .then(r => r.json())
+                .then(d => {
+                    // 更新总体统计
+                    document.getElementById('msgReceived').textContent = d.messages_received || 0;
+                    document.getElementById('dataSaved').textContent = d.data_saved || 0;
+                    document.getElementById('uptime').textContent = d.uptime || '0:00:00';
+                    
+                    // 计算成功率
+                    if (d.messages_received > 0) {
+                        const rate = ((d.data_saved / d.messages_received) * 100).toFixed(1);
+                        document.getElementById('parseRate').textContent = rate + '%';
+                    }
+                    
+                    // 更新详细状态
+                    if (d.detailed) {
+                        updateDetailedStatus(d.detailed);
+                    }
+                    
+                    // 更新可用额度
+                    if (d.available_quota !== undefined && d.available_quota !== null) {
+                        const quotaEl = document.getElementById('availableQuota');
+                        quotaEl.textContent = d.available_quota.toLocaleString();
+                        
+                        // 小于500时红色警告
+                        if (d.available_quota < 500) {
+                            quotaEl.style.color = '#dc3545';  // 红色
+                            quotaEl.style.fontWeight = 'bold';
+                        } else {
+                            quotaEl.style.color = '#28a745';  // 绿色
+                            quotaEl.style.fontWeight = 'bold';
+                        }
+                    }
+                    
+                    // 更新3独立通道状态
+                    if (d.channels && Object.keys(d.channels).length > 0) {
+                        document.getElementById('channelsContainer').style.display = 'block';
+                        updateChannelsStatus(d.channels);
+                    } else {
+                        document.getElementById('channelsContainer').style.display = 'none';
+                    }
+                    
+                    // 更新L2快速通道状态
+                    if (d.batch_stats) {
+                        updateL2FastTrack(d.batch_stats);
+                    }
+                    
+                    // 更新调度器状态
+                    if (d.scheduler) {
+                        updateSchedulerStatus(d.scheduler);
+                    }
+                    
+                    // 显示交易时间状态（如果不在交易时间）
+                    if (d.is_trading_time !== undefined && !d.is_trading_time && d.status === 'running') {
+                        // 在调度器状态栏显示提示
+                        const schedulerBar = document.getElementById('schedulerStatusBar');
+                        if (schedulerBar && schedulerBar.style.display !== 'none') {
+                            const alertDiv = schedulerBar.querySelector('.alert');
+                            if (alertDiv && !alertDiv.classList.contains('alert-warning')) {
+                                alertDiv.classList.remove('alert-info');
+                                alertDiv.classList.add('alert-warning');
+                                // 添加交易时间提示
+                                let tradingInfo = alertDiv.querySelector('.trading-time-info');
+                                if (!tradingInfo) {
+                                    tradingInfo = document.createElement('div');
+                                    tradingInfo.className = 'col-12 mt-2 trading-time-info';
+                                    alertDiv.querySelector('.row').appendChild(tradingInfo);
+                                }
+                                tradingInfo.innerHTML = `<i class="fas fa-info-circle"></i> <strong>当前状态:</strong> ${d.trading_reason || '非交易时间'} - 数据推送可能较少或无推送`;
+                            }
+                        }
+                    } else if (d.is_trading_time && d.status === 'running') {
+                        // 在交易时间，恢复正常颜色
+                        const schedulerBar = document.getElementById('schedulerStatusBar');
+                        if (schedulerBar) {
+                            const alertDiv = schedulerBar.querySelector('.alert');
+                            if (alertDiv) {
+                                alertDiv.classList.remove('alert-warning');
+                                alertDiv.classList.add('alert-info');
+                                const tradingInfo = alertDiv.querySelector('.trading-time-info');
+                                if (tradingInfo) {
+                                    tradingInfo.remove();
+                                }
+                            }
+                        }
+                    }
+                    
+                    // 更新按钮状态
+                    if (d.status === 'running') {
+                        document.getElementById('startBtn').disabled = true;
+                        document.getElementById('stopBtn').disabled = false;
+                    } else {
+                        document.getElementById('startBtn').disabled = false;
+                        document.getElementById('stopBtn').disabled = true;
+                    }
+                });
+        }
+        
+        // 智能获取统计数据（兼容两种格式）
+        function getChannelStat(channelData, key) {
+            // 格式1: SubscriptionManagerV2 - 直接字段
+            if (channelData[key] !== undefined) {
+                return channelData[key];
+            }
+            // 格式2: SubscriptionManager - stats嵌套
+            if (channelData.stats && channelData.stats[key] !== undefined) {
+                return channelData.stats[key];
+            }
+            return 0;
+        }
+        
+        // 更新3独立通道状态
+        function updateChannelsStatus(channels) {
+            const levels = ['L1', 'L2', 'L10'];
+            levels.forEach(level => {
+                const channelData = channels[level];
+                if (channelData) {
+                    // 使用兼容函数获取统计数据
+                    const messagesReceived = getChannelStat(channelData, 'messages_received');
+                    const dataParsed = getChannelStat(channelData, 'data_parsed');
+                    const dataWritten = getChannelStat(channelData, 'data_written');
+                    
+                    // 更新连接状态（优化：不只看connected，也看是否有数据）
+                    const connectedEl = document.getElementById(`channel${level}Connected`);
+                    if (connectedEl) {
+                        const hasData = messagesReceived > 0;
+                        const isWorking = hasData || channelData.connected;
+                        connectedEl.textContent = isWorking ? '✓' : '✗';
+                        connectedEl.style.color = isWorking ? '#28a745' : '#dc3545';
+                    }
+                    
+                    // 更新统计数据
+                    const receivedEl = document.getElementById(`channel${level}Received`);
+                    if (receivedEl) receivedEl.textContent = messagesReceived.toLocaleString();
+                    
+                    const parsedEl = document.getElementById(`channel${level}Parsed`);
+                    if (parsedEl) parsedEl.textContent = dataParsed.toLocaleString();
+                    
+                    const writtenEl = document.getElementById(`channel${level}Written`);
+                    if (writtenEl) writtenEl.textContent = dataWritten.toLocaleString();
+                    
+                    // 更新状态badge（基于数据接收情况）
+                    const statusEl = document.getElementById(`channel${level}Status`);
+                    if (statusEl) {
+                        const hasData = messagesReceived > 0;
+                        const recentData = dataWritten > 0;
+                        
+                        if (hasData && recentData) {
+                            statusEl.textContent = '正常';
+                            statusEl.className = 'badge bg-success';
+                        } else if (hasData) {
+                            statusEl.textContent = '运行中';
+                            statusEl.className = 'badge bg-info';
+                        } else if (channelData.connected) {
+                            statusEl.textContent = '已连接';
+                            statusEl.className = 'badge bg-warning';
+                        } else {
+                            statusEl.textContent = '断开';
+                            statusEl.className = 'badge bg-secondary';
+                        }
+                    }
+                }
+            });
+        }
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSubscriptions();
+            updateStatus();
+            
+            // 定时刷新状态（每2秒）
+            setInterval(updateStatus, 2000);
+        });
+    </script>
+</body>
+</html>

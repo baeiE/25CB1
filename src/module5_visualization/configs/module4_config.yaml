@@ -1,0 +1,106 @@
+# Module 4: K线图可视化交互模块配置文件
+
+# 数据库配置
+database:
+  host: "localhost"
+  port: 5432
+  database: "financial_data"
+  user: "postgres"
+  password: "postgres"
+
+# K线配置
+kline:
+  supported_intervals:
+    - "1m"    # 1分钟
+    - "5m"    # 5分钟
+    - "15m"   # 15分钟
+    - "30m"   # 30分钟
+    - "1h"    # 1小时
+    - "1d"    # 日K
+  
+  default_interval: "1m"
+  max_data_points: 5000  # 单次最多返回K线数量
+  
+# L2成交流配置
+l2_config:
+  display_count: 6          # 固定显示条数
+  big_order_threshold: 500  # 大单阈值（股）
+  max_buffer: 100           # 最大缓存条数
+  
+# L1/L10订单簿配置
+orderbook_config:
+  default_level: "L1"       # 默认档位
+  refresh_rate: 50          # 刷新率（Hz）
+  
+# 因子配置
+factors:
+  # 可叠加在主图的因子
+  main_chart_factors:
+    - MA5
+    - MA10
+    - MA20
+  
+  # 需要独立副图的因子
+  sub_chart_factors:
+    RSI14:
+      chart_height: 100
+      y_range: [0, 100]
+      color: "#9c27b0"
+    
+    VPR:
+      chart_height: 120
+      color: "#ff9800"
+    
+    MACD:
+      chart_height: 100
+      color: "#2196f3"
+  
+  # 仅在Tooltip显示的因子
+  tooltip_only_factors:
+    - BigOrderInflow
+    - VolumeConcentration
+    - BidAskRatio
+    - MoneyFlow
+
+# 图表配置
+chart:
+  theme: "dark"  # dark / light
+  colors:
+    dark:
+      background: "#1a1a1a"
+      text: "#e0e0e0"
+      grid: "#2a2a2a"
+      candle_up: "#ef5350"      # 涨（红）
+      candle_down: "#26a69a"    # 跌（绿）
+      volume_up: "#ef535080"
+      volume_down: "#26a69a80"
+      ma5: "#ffeb3b"
+      ma10: "#00bcd4"
+      ma20: "#ff4081"
+    
+    light:
+      background: "#ffffff"
+      text: "#424242"
+      grid: "#e0e0e0"
+      candle_up: "#f44336"
+      candle_down: "#4caf50"
+      volume_up: "#f4433680"
+      volume_down: "#4caf5080"
+      ma5: "#ff9800"
+      ma10: "#2196f3"
+      ma20: "#e91e63"
+
+# WebSocket配置（可选）
+websocket:
+  enabled: false
+  host: "0.0.0.0"
+  port: 8004
+  ping_interval: 30
+
+# Web服务配置
+web:
+  host: "0.0.0.0"
+  port: 8005
+  debug: true
+  auto_reload: true
+

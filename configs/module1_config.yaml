@@ -1,0 +1,46 @@
+# ====================================
+# 模块1：标的订阅管理 配置文件
+# ====================================
+
+tushare:
+  token: "YOUR_TUSHARE_TOKEN"  # 改为实际Token
+  api_retry: 3
+  api_delay: 0.5
+
+subscription:
+  max_symbols: 2                    # 最大标的数量
+  hot_threshold: 0.0               # 热度阈值
+  subscription_levels:             # 订阅级别
+    - L1
+    - L2
+    - L10
+
+schedule:
+  enabled: true
+  time: "08:10"                     # 每天8:10执行
+  default_symbols:                  # 默认标的列表
+    - code: "113039.SH"
+      name: "嘉泽转债"
+      hot_value: 85.5
+      levels: ["L1", "L2"]
+    - code: "113040.SH"
+      name: "海澜转债"
+      hot_value: 78.3
+      levels: ["L1", "L10"]
+
+hot_value:
+  volume_weight: 0.4               # 成交量权重
+  change_weight: 0.3               # 涨跌幅权重
+  turnover_weight: 0.3             # 成交额权重
+
+web:
+  host: "0.0.0.0"
+  port: 8001
+  debug: false
+
+logging:
+  level: INFO
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  file: 'logs/module1.log'
+  max_bytes: 10485760
+  backup_count: 5

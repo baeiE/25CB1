@@ -1,0 +1,113 @@
+{
+  "thresholds": {
+    "watch_to_alert": {
+      "T1": {
+        "gain_pct": 0.39,
+        "volume_ratio": 0.84
+      },
+      "T2": {
+        "gain_pct": 0.21,
+        "volume_ratio": 1.02
+      },
+      "T3": {
+        "gain_pct": 0.3,
+        "volume_ratio": 1.2
+      },
+      "T4": {
+        "gain_pct": 0.3,
+        "volume_ratio": 1.2
+      },
+      "T5": {
+        "gain_pct": 0.3,
+        "volume_ratio": 1.2
+      },
+      "T6": {
+        "gain_pct": 0.3,
+        "volume_ratio": 1.2
+      }
+    },
+    "alert_to_pump": {
+      "T1": {
+        "gain_pct": 0.585,
+        "volume_ratio": 1.092,
+        "acceleration": 3.8760591331634275e-05
+      },
+      "T2": {
+        "gain_pct": 0.315,
+        "volume_ratio": 1.326,
+        "big_order_inflow": 0,
+        "acceleration": 3.8760591331634275e-05
+      },
+      "T3": {
+        "gain_pct": 0.5,
+        "volume_ratio": 1.5,
+        "breakout": true,
+        "acceleration": 3.8760591331634275e-05
+      },
+      "T4": {
+        "gain_pct": 0.5,
+        "volume_ratio": 1.5,
+        "acceleration": 0.00013339170919764423
+      },
+      "T5": {
+        "gain_pct": 0.5,
+        "volume_ratio": 1.5,
+        "acceleration": 0.00020282648521324065
+      },
+      "T6": {
+        "gain_pct": 0.5,
+        "volume_ratio": 1.5,
+        "acceleration": 0.00010141324260662033
+      }
+    },
+    "hold_to_slow": {
+      "T1": {
+        "volume_drop": 0.4,
+        "acceleration": -0.0003
+      },
+      "T2": {
+        "volume_drop": 0.5,
+        "price_drop": 0.3
+      },
+      "T3": {
+        "gain_speed_drop": true,
+        "big_order_outflow": true
+      },
+      "T4": {
+        "stagnation_sec": 30
+      },
+      "T5": {
+        "price_from_peak": -0.5
+      },
+      "T6": {
+        "gain_speed_negative": true
+      }
+    },
+    "slow_to_sell": {
+      "T1": {
+        "price_drop": 0.5,
+        "volume_crash": true
+      },
+      "T2": {
+        "price_drop": 0.8,
+        "rsi_drop": true
+      },
+      "T3": {
+        "price_above_buy": 1.0
+      },
+      "T4": {
+        "trend_negative": true,
+        "below_ma": true
+      },
+      "T5": {
+        "price_from_peak": -3.0
+      },
+      "T6": {
+        "momentum_negative": true
+      }
+    }
+  },
+  "score": 33.39831803701145,
+  "ideal_points_count": 7,
+  "updated_at": "2025-12-09T16:28:23.655389"
+}
