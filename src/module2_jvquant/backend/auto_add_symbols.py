@@ -46,7 +46,7 @@ class AutoAddSymbols:
             conn = psycopg2.connect(
                 host=self.db_config.get('host', 'localhost'),
                 port=self.db_config.get('port', 5432),
-                database=self.db_config.get('database', 'financial_data'),
+                database=self.db_config.get('database', 'trading_db'),
                 user=self.db_config.get('user', 'postgres'),
                 password=self.db_config.get('password', 'postgres')
             )

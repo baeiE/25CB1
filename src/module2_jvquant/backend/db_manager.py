@@ -54,7 +54,7 @@ class DatabaseManager:
         return {
             'host': 'localhost',
             'port': 5432,
-            'database': 'financial_data',
+            'database': 'trading_db',
             'user': 'postgres',
             'password': 'postgres'
         }

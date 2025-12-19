@@ -1,0 +1,16 @@
+[Unit]
+Description=可转债量化交易系统
+After=network.target postgresql.service
+
+[Service]
+Type=forking
+User=ubuntu
+WorkingDirectory=/home/ubuntu/25CB1
+ExecStart=/home/ubuntu/25CB1/start_all.sh
+ExecStop=/home/ubuntu/25CB1/stop_all.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+

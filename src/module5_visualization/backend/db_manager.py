@@ -130,19 +130,20 @@ class DatabaseManager:
 
     def get_daily_strategy_params(self, trade_date: str) -> Dict[str, Any]:
         """按日期读取策略参数记录"""
-        self._ensure_connection()
-        with self.conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-            cur.execute(
-                "SELECT trade_date, params_json, metrics_json, created_at FROM daily_strategy_params WHERE trade_date=%s",
-                (trade_date,)
-            )
-            row = cur.fetchone()
-            return dict(row) if row else {}
+        try:
+            self._ensure_connection()
+            with self.conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                cur.execute(
+                    "SELECT trade_date, params_json, metrics_json, created_at FROM daily_strategy_params WHERE trade_date=%s",
+                    (trade_date,)
+                )
+                row = cur.fetchone()
+                return dict(row) if row else {}
         except Exception as e:
-            logger.error(f"✗ 数据库连接失败（未知错误）: {e}")
+            logger.error(f"✗ 获取策略参数失败: {e}")
             import traceback
             logger.error(traceback.format_exc())
-            raise
+            return {}
     
     def _ensure_connection(self):
         """确保数据库连接有效，如果断开则重连"""
